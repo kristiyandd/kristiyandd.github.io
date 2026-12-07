@@ -135,7 +135,7 @@ export function AskForm({ copy, busy, hidden, voice, onAsk, onType }: AskFormPro
           onChange={edit}
           placeholder={copy.placeholder}
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-fg placeholder:text-dim focus:outline-none"
+          className="w-0 min-w-0 flex-1 bg-transparent text-fg placeholder:text-dim focus:outline-none"
         />
         {voice.canListen ? <MicButton voice={voice} copy={copy.voice} onHear={hear} describedBy={statusId} /> : null}
         <button type="submit" className="telemetry border border-signal/60 px-3 py-1.5 text-signal hover:bg-signal/10">

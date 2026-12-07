@@ -158,7 +158,7 @@ function AskHeroBody({ children, ...props }: AskHeroProps) {
   }
 
   return (
-    <div ref={rootRef} className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+    <div ref={rootRef} className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="lg:col-start-1">{children}</div>
       <figure className="m-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <AgentMap
