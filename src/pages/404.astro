@@ -1,0 +1,19 @@
+---
+import { labelsCopy } from '@shared/content/entries';
+import Base from '../layouts/Base.astro';
+
+const labels = await labelsCopy();
+const copy = labels.notFound;
+---
+
+<Base title={copy.title} description={copy.text} noindex>
+  <main class="gutter grid min-h-svh place-items-center">
+    <div class="plate grid max-w-xl gap-4 p-10">
+      <h1 class="m-0 text-[clamp(2rem,6vw,3rem)] leading-tight font-semibold">{copy.title}</h1>
+      <p class="m-0 text-lg">{copy.text}</p>
+      <a class="telemetry justify-self-start border border-signal bg-signal px-4 py-2.5 text-void" href="/">
+        {copy.back}
+      </a>
+    </div>
+  </main>
+</Base>

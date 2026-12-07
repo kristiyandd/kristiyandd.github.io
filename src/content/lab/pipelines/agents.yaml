@@ -1,0 +1,43 @@
+name: Agents
+title: Agents and multi-agent systems
+intro: >-
+  Models that plan, call tools and act. The hard part is not getting an agent to act; it is making sure it acts only when it should and
+  costs what you planned.
+where:
+  - HubKonnect
+  - WarehouseAI
+  - Veloveto planner
+insight:
+  title: Isolation enforced in CI
+  text: >-
+    The WarehouseAI agent engine sits behind dependency-injection ports, with that isolation enforced in CI, and an evaluation harness
+    checks approval safety.
+stages:
+  - name: Plan
+    hard: One long prompt cannot run a 20-step job reliably.
+    did: 'Plan-and-execute flow in LangGraph: the agent writes a plan, then executes and.'
+  - name: Tools
+    hard: Loose tool definitions produce malformed calls.
+    did: 100+ typed tools with Zod schemas for inventory, dispatch, invoicing and analytics such as stockout prediction.
+  - name: Guardrails
+    hard: Users and documents will try to steer the agent.
+    did: Input sanitizing, prompt-injection detection, role-hijack and system-prompt-leak protection, PII redaction on output.
+    mission: inject
+  - name: Human approval
+    hard: An agent that writes data can do damage quickly.
+    did: Every write needs a person to approve it, with role-based permissions and tenant isolation.
+  - name: Memory
+    hard: Remembering everything is as bad as remembering nothing.
+    did: >-
+      Short and long-term conversation memory. In WarehouseAI, a low-cost model extracts facts after each turn and keeps only those above a
+      confidence threshold.
+  - name: Multi-agent
+    hard: Specialists beat a generalist, but someone has to route the work and merge the answers.
+    did: >-
+      A supervisor routing work to route, place, lodging and weather sub-agents over an MCP server, with streaming refinement. This is the
+      next phase of Veloveto, for both the batch parts and live planning.
+  - name: Runtime + cost
+    hard: Agents loop, and loops burn money.
+    did: >-
+      AWS AgentCore Runtime and Gateway, Step Functions and WAF for HubKonnect. Four providers behind one layer with a monthly budget per
+      tenant in WarehouseAI.

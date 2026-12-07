@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import { labelsCopy } from '@shared/content/entries';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import { INCIDENTS_ANCHOR } from '@shared/state/incidents';
+import { MissionControl } from './MissionControl';
+
+const [rounds, labels] = await Promise.all([getCollection('incidents'), labelsCopy()]);
+const l = labels.incidents;
+const data = rounds.map((r) => r.data).sort((a, b) => a.order - b.order);
+---
+
+<div id={INCIDENTS_ANCHOR} class="mt-24 scroll-mt-16">
+  <SectionHeading title={l.title} intro={l.intro} />
+  <MissionControl client:visible rounds={data} labels={l} />
+</div>

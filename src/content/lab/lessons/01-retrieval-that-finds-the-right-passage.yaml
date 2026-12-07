@@ -1,0 +1,37 @@
+order: 1
+name: Retrieval that finds the right passage
+cards:
+  - title: Search with keywords and vectors together
+    problem: Vectors miss exact terms like store IDs or formula names. Keywords miss paraphrases. Hybrid search covers both.
+    steps:
+      - text: Run keyword (BM25) and vector search
+        ref: rag/Retrieve
+      - text: Fuse both rankings
+        ref: rag/Retrieve
+      - text: Rerank the top candidates
+        ref: rag/Rerank
+      - text: Keep the final set diverse with MMR
+        ref: rag/Rerank
+    where: Math-exercise RAG at InMindIT, and OpenSearch hybrid search with reranking for HubKonnect.
+    mission: search
+    alternatives: search
+  - title: Attach metadata to every chunk
+    problem: Retrieval can only filter on what you stored with the chunk. Structure lost at ingestion is hard to recover later.
+    steps:
+      - text: Ingest the source material
+        ref: rag/Ingest
+      - text: Extract metadata
+        ref: rag/Ingest
+      - text: Chunk with the metadata attached
+        ref: rag/Chunk
+      - text: Filter on it at query time
+        ref: rag/Retrieve
+    where: Ingestion pipelines with metadata extraction for HubKonnect.
+  - title: Sometimes you need no vector store
+    problem: When the facts already live in structured data, assemble them for the model instead of searching for them.
+    steps:
+      - text: Collect routes, live weather, climate context and places
+      - text: Assemble a fact pack for each page
+      - text: Compute a grounding confidence per field
+      - text: Write the page from the fact pack
+    where: The Veloveto content engine.

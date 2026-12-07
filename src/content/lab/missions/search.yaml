@@ -1,0 +1,57 @@
+order: 1
+'n': '01'
+concept: Retrieval
+title: Find the right passage
+time: 1 min
+project: InMindIT, HubKonnect
+blurb: Keyword search misses meaning, vectors miss the details. Mix them and add a reranker to get the right answer first.
+idea: >-
+  BM25 scores exact words. Embeddings score meaning. A hybrid fuses both, and a cross-encoder reranker then reads the query and each top hit
+  together, which is slower but much sharper.
+steps:
+  - Keyword search (BM25) scores passages that share the query's exact words.
+  - Vector search scores passages by meaning, so “kid-friendly” can match “family”.
+  - A reranker reads the query and each of the top 3 hits together and reorders them.
+used: >-
+  Hybrid BM25 + vectors with MMR and reranking for the math-exercise RAG at InMindIT, and OpenSearch, hybrid search and reranking for
+  HubKonnect.
+goal: 'Put passage **A**, the one that actually answers the question, at rank #1.'
+win: Recall comes from vectors, precision from the reranker. Pure keywords never even put A in the top 3.
+data:
+  query: family bike trip from munich to venice in one week
+  answer: A
+  stopwords: [from, to, in, the, a, one, by, of, and]
+  documents:
+    - id: A
+      text: 'Via Claudia Augusta: seven stages from Bavaria to the Adriatic, kid-friendly, mostly car-free paths.'
+      vector: 0.78
+      rerank: 0.95
+    - id: B
+      text: 'Munich to Venice by train: about 7 hours with one change in Verona.'
+      vector: 0.62
+      rerank: 0.21
+    - id: C
+      text: Week-long family cycling holidays in Bavaria and the Dolomites, bike hire included.
+      vector: 0.81
+      rerank: 0.58
+    - id: D
+      text: 'Brenner cycle path: a gentle Alpine crossing that children can ride.'
+      vector: 0.69
+      rerank: 0.64
+    - id: E
+      text: 'Venice hotels near the station: prices for December.'
+      vector: 0.41
+      rerank: 0.06
+    - id: F
+      text: Which bike size fits a child of 8? A family guide by age.
+      vector: 0.44
+      rerank: 0.11
+  labels:
+    query: Query
+    keyword: Keyword (BM25)
+    vector: Vector
+    slider: Weight
+    weight: vector weight
+    rerank: Cross-encoder reranker on top 3
+    results: Ranked passages
+    legend: 'Bars: BM25 (computed live) · vector similarity · rerank score. Vector and rerank scores are fixed sample values for this demo.'

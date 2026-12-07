@@ -1,0 +1,59 @@
+order: 5
+name: When a multi-agent system pays off
+cards:
+  - title: Multi-agent is never free
+    problem: Anthropic reports that agents use about 4× the tokens of a chat, and multi-agent systems about 15×.
+    steps:
+      - text: Every sub-agent reads its own prompt and context
+      - text: A coordinator plans the work and merges it
+      - text: Results are summarized again at every hand-off
+      - text: It pays only when the gain beats this cost
+    whereLabel: Source
+    where: Anthropic, "How we built our multi-agent research system" (2025).
+    checklist: multi-agent
+  - title: Where the gain comes from
+    problem: >-
+      Gain: tokens the lead agent never re-reads, a cheaper model, fewer retries, less time. It has to beat the cost: coordinator,
+      duplicated prompts, hand-off summaries.
+    steps:
+      - text: 'Independent parts run in parallel: N × t becomes about t, at about the same cost'
+      - text: Routine work, about 80% of it, runs on a small model
+      - text: Only decisions and the final text need a large model
+      - text: 'A narrow prompt with 3 tools instead of 11: fewer wrong calls and retries'
+    whereLabel: Example
+    where: 'A 7-day tour: lodging, water, food and climbs for each stage could be searched by seven sub-agents at once.'
+    checklist: multi-agent
+  - title: Context isolation, with a caveat
+    problem: A sub-agent can read a large GPX file, hundreds of places or a long attachment, and hand back only what matters.
+    steps:
+      - text: The sub-agent reads 30,000 tokens
+      - text: It returns a 500-token summary
+      - text: The lead agent never carries those 30,000 tokens again
+      - text: Prompt caching cuts the cost of re-reads by about 90%, so measure first
+    whereLabel: Example
+    where: Large route files and place lists in tour planning.
+    checklist: multi-agent
+  - title: Writer, checker, repair
+    problem: For offline work where an error is expensive, quality matters more than latency.
+    steps:
+      - text: A writer drafts
+        ref: llm/Writer + reviewer
+      - text: A checker sees only the result, not the writer’s reasoning
+        ref: llm/Writer + reviewer
+      - text: A repair step fixes what failed
+        ref: rag/Output guardrails
+      - text: A separate judge only where code cannot catch the error
+        ref: llm/Safety gate
+    where: 'The Veloveto content engine: a whole-page contradiction check caught 6 of 6 problems in a blind test, against 0 of 6 without it.'
+    mission: gate
+    checklist: multi-agent
+  - title: When it does not pay
+    problem: The overhead becomes larger than the work itself.
+    steps:
+      - text: Steps that wait on each other
+      - text: Short tasks with little context
+      - text: Hard limits on budget or time
+      - text: Work that code can do deterministically
+    whereLabel: Example
+    where: Under hard limits, like the Veloveto planner’s 120 s and 16–20 calls, every coordinator step has to earn its place.
+    checklist: multi-agent

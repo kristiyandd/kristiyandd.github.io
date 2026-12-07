@@ -1,0 +1,36 @@
+name: Kristiyan Dimitrov
+role: Senior AI and Full-Stack Engineer
+availability: Open to senior AI Engineer, ML Engineer and Data Engineer roles, and project work
+location: Varna, Bulgaria
+summary: >-
+  12+ years designing and delivering complete applications: frontend, backend services, APIs, databases, cloud
+  infrastructure and production deployments. 8+ years in AI, from computer vision to production LLM agents and RAG.
+facts:
+  - { label: Based in, value: 'Varna, Bulgaria' }
+  - { label: Experience, value: '12+ years, 8+ in AI' }
+  - { label: Focus, value: 'LLM agents, RAG, computer vision' }
+stats:
+  - { value: 8+ years, text: 'in AI: computer vision since 2018, generative AI since 2023, LLM agents since 2024' }
+  - { value: 5–10×, text: lower search latency after re-architecting the Veloveto search layer }
+  - { value: 10+ TB, text: mail backlog processed at launch by the Java converter I wrote for NETMAIL }
+  - { value: 90%, text: 'defect-detection rate for automotive sensors, Sensata' }
+education:
+  - {
+      degree: "Master's degree, Artificial Intelligence and Robotics",
+      school: Burgas Free University,
+      years: 2017 – 2018,
+    }
+  - {
+      degree: "Bachelor's degree, Informatics and Computer Science",
+      school: Burgas Free University,
+      years: 2011 – 2016,
+    }
+contact:
+  email: kristiyandd@gmail.com
+  booking: https://script.google.com/macros/s/AKfycbwOpLZ9PfeRS93WESd4AQlZHGACy8nS0u0s9So6ipCleI4GrgsYyIF6sY5I-_Dovk0f2A/exec
+  linkedin: https://www.linkedin.com/in/kristiyan-dimitrov-a910965a/
+  github: https://github.com/kristiyandd
+  heading: Have a role or a product that needs AI built properly?
+  text: Book a call at a time that suits you, or send a few lines about the problem. I work from Varna, Bulgaria.
+  glanceLink: Read the full CV
+footer: Static site on GitHub Pages. The AI core, the agents, the search and the missions all run in your browser.

@@ -1,0 +1,58 @@
+order: 4
+name: The harness around the model
+cards:
+  - title: A graph, not a free loop
+    problem: A model that picks every next step on its own is hard to test and hard to predict.
+    steps:
+      - text: Load the message and the chat state
+      - text: Classify what the user wants
+      - text: A router sends it to one of 24 nodes
+      - text: Write the answer, then finalize it
+    where: 'HubKonnect: a LangGraph state machine on AWS Lambda, behind a WebSocket API.'
+  - title: Intent in three layers
+    problem: An LLM alone misreads short replies like “yes” or “the second one”.
+    steps:
+      - text: Simple rules catch empty, abusive or locked replies
+      - text: One LLM classifier reads the message with the chat state
+      - text: Code checks its choice against that state
+      - text: A pending question is dropped once the user changes topic
+    where: 'HubKonnect: one shared intent classifier, with rules that run before and after it.'
+  - title: Say no to the right things
+    problem: An assistant that tries to answer everything ends up answering badly.
+    steps:
+      - text: Off-topic questions get a 1–2 sentence refusal
+      - text: It points back to what the assistant can do
+      - text: Plans are created only through the objective flow, never from free chat
+    where: 'HubKonnect: an out-of-scope prompt and hard rules in the system prompts.'
+  - title: Memory that stays small
+    problem: Sending the whole chat every turn raises cost and buries what matters.
+    steps:
+      - text: The last 8 messages stay word for word
+      - text: After 16 messages, older ones become a summary
+      - text: Every 10 new messages, the summary is refreshed
+      - text: The new summary is merged with the old one
+    where: 'HubKonnect: a memory summarizer that runs after the reply.'
+  - title: Never leave the screen silent
+    problem: A long wait with no sign of life looks like a crash.
+    steps:
+      - text: Progress messages while the nodes run
+      - text: A heartbeat until the first token arrives
+      - text: Tokens are sent in small batches over the WebSocket
+    where: 'HubKonnect: streaming over API Gateway WebSockets.'
+  - title: Models are configuration
+    problem: A model name written into the code turns every model change into a release.
+    steps:
+      - text: Two tiers, mini and standard
+      - text: Separate settings for reasoning and for writing
+      - text: OpenAI and Anthropic in one catalog
+      - text: The tier is set in AWS SSM, not in the code
+    where: 'HubKonnect: a shared LLM layer used by the agent Lambdas.'
+  - title: Code computes, the model writes
+    problem: Asked for numbers, a model will produce some, even when they are wrong.
+    steps:
+      - text: Lift and performance numbers are computed in code
+      - text: The model gets them with approved phrases
+      - text: No causal claims, and hedged wording for average-check changes
+      - text: Code rewrites causal words the model still uses
+      - text: Every idea in a plan must exist in the database
+    where: 'HubKonnect: performance analysis and plan generation.'

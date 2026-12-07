@@ -1,0 +1,81 @@
+.lesson-pick[aria-current='true'] {
+  box-shadow: inset 3px 0 0 var(--color-signal);
+}
+
+.lesson-bar {
+  position: relative;
+  height: 2px;
+  overflow: hidden;
+  background: var(--color-hairline);
+}
+
+.lesson-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-signal);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+}
+
+.lesson-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--color-hairline-strong);
+  background: rgb(11 40 70 / 0.55);
+  color: var(--color-fg);
+  text-align: left;
+}
+
+button.lesson-step {
+  cursor: pointer;
+}
+
+button.lesson-step:hover,
+button.lesson-step[aria-expanded='true'] {
+  border-color: var(--color-signal);
+}
+
+.lesson-steps > li {
+  animation: step-in 0.5s var(--ease-orbit) both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.lesson-panel {
+  border: 1px solid var(--color-hairline);
+  padding: 0.8rem 1rem;
+}
+
+.lesson-panel > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.lesson-nav {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-hairline-strong);
+  background: none;
+  color: var(--color-fg);
+  cursor: pointer;
+}
+
+.lesson-nav:hover {
+  border-color: var(--color-signal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-steps > li {
+    animation: none;
+  }
+}

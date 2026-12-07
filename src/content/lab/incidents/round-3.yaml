@@ -1,0 +1,79 @@
+order: 3
+round: LLMs, RAG and agents
+items:
+  - symptom: A RAG app retrieves the correct document but generates a wrong answer.
+    right: Score retrieval and generation separately
+    wrong:
+      - Raise top-k to retrieve more documents
+      - Switch to a bigger LLM
+    parts:
+      - title: Retrieval
+        points:
+          - Measured context relevance and recall (Ragas, TruLens) to confirm the retrieved context holds the exact facts needed.
+      - title: Generation
+        points:
+          - Measured faithfulness (groundedness) and answer relevance.
+  - symptom: An AI agent calls the same tool again and again and gets stuck in a loop.
+    right: Cap the steps and detect repeated identical tool calls
+    wrong:
+      - Raise the timeout so it can finish
+      - Remove the tool from the agent
+    parts:
+      - title: Prevention
+        points:
+          - Enforced a maximum execution depth and step limit.
+          - Kept a tool-call history and detected identical input and output signatures.
+      - title: Recovery
+        points:
+          - >-
+            Interrupted the agent on duplicate sequential calls, added a system notification to the prompt and fell back to a baseline
+            action.
+  - symptom: A RAG system passes 100 test questions and then fails after deployment.
+    right: Build a much larger evaluation set and keep evaluating in production
+    wrong:
+      - Add 10 more test questions
+      - Keep tuning the prompt against the same 100 questions
+    parts:
+      - title: Golden dataset
+        points:
+          - Grew the evaluation set with synthetic Q&A pairs and real user queries.
+      - title: Continuous evaluation
+        points:
+          - >-
+            Ran the RAG triad (context precision, faithfulness, answer relevance) with LLM-as-a-judge in CI/CD on pull requests and in
+            post-deployment monitoring.
+      - title: Feedback loop
+        points:
+          - Implicit and explicit user signals (thumbs up or down, edits) with semantic logging.
+  - symptom: The company wants an internal AI assistant over confidential documents.
+    right: Keep it private and filter retrieval by the user's access rights
+    wrong:
+      - One shared index, with a prompt telling the model not to reveal secrets
+      - A public API with a strict system prompt
+    parts:
+      - title: Architecture
+        points:
+          - Models and vector indexes inside an isolated VPC with non-public endpoints.
+      - title: Security and access control
+        points:
+          - >-
+            Role-based access control: the user's identity token reaches the retrieval layer, which filters by metadata at search time so
+            users only retrieve what their ACL allows.
+          - PII masking before indexing and generation, no third-party data retention, encryption in transit and at rest.
+  - symptom: An agent needs access to a CRM, a SQL database and external APIs.
+    right: A typed tool layer with validation, least privilege and approvals
+    wrong:
+      - One admin database connection and raw SQL
+      - Let the agent call any URL it finds
+    parts:
+      - title: Tool layer
+        points:
+          - Exposed the services as MCP servers or standard tool interfaces with strict schemas (Pydantic, OpenAPI).
+      - title: Validation and security
+        points:
+          - >-
+            Strict argument validation, parameterized SQL so injected prompt text cannot become SQL, and least-privilege API tokens per
+            session.
+      - title: Human in the loop
+        points:
+          - Manual approval for write or high-impact actions, such as changing CRM state or mutating tables.

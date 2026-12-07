@@ -1,0 +1,102 @@
+.projects {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+}
+
+.project {
+  position: relative;
+}
+
+.project[data-feature='true'] {
+  grid-column: 1 / -1;
+}
+
+.glyph {
+  --p: var(--color-signal);
+  position: absolute;
+  top: 1.75rem;
+  right: 1.75rem;
+  width: 6rem;
+  height: 3rem;
+  overflow: visible;
+}
+
+.glyph-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--p) 45%, transparent);
+  stroke-width: 1.25;
+}
+
+.glyph-packet {
+  fill: none;
+  stroke: var(--p);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 6 94;
+  opacity: 0;
+}
+
+.glyph circle {
+  fill: var(--color-deep);
+  stroke: var(--p);
+  stroke-width: 1.5;
+}
+
+.glyph[data-hue='1'] {
+  --p: var(--color-lane-genai);
+}
+
+.glyph[data-hue='2'] {
+  --p: var(--color-ice);
+}
+
+.glyph[data-hue='3'] {
+  --p: var(--color-lane-ml);
+}
+
+.glyph[data-hue='4'] {
+  --p: var(--color-teal);
+}
+
+.glyph[data-hue='5'] {
+  --p: var(--color-sky);
+}
+
+/* The packet runs only while the visitor is on the card, so a page of cards repaints nothing at rest. */
+@media (prefers-reduced-motion: no-preference) {
+  .project:is(:hover, :focus-within) .glyph-packet {
+    opacity: 1;
+    animation: glyph-packet 2.4s linear infinite;
+  }
+}
+
+@keyframes glyph-packet {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.flow li {
+  display: flex;
+  align-items: center;
+  color: var(--color-fg);
+}
+
+.flow li + li::before {
+  content: '';
+  width: 1.4rem;
+  margin-inline: 0.4rem;
+  border-top: 1px dashed var(--color-signal);
+}
+
+.system[data-next='true'] {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--color-flare) 45%, transparent);
+}
+
+.system[data-next='true'] .flow li + li::before {
+  border-top-color: var(--color-flare);
+}

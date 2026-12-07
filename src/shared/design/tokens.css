@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import './controls.css';
+
+@theme {
+  --color-void: #020a18;
+  --color-deep: #061429;
+  --color-ink: #0b2846;
+  --color-fg: #eaf6ff;
+  --color-mute: #93a8c3;
+  --color-dim: #5d7391;
+  --color-signal: #5ee6f0;
+  --color-ice: #cdefff;
+  --color-flare: #ffb547;
+  --color-hairline: rgb(143 216 255 / 0.16);
+  --color-hairline-strong: rgb(143 216 255 / 0.32);
+  --color-lane-agents: #5ee6f0;
+  --color-lane-genai: #5aa9ff;
+  --color-lane-ml: #5be3a1;
+  --color-lane-web: #a9b8d6;
+  --color-teal: #2fc4d6;
+  --color-sky: #7fb2ff;
+  --color-abyss: #02060f;
+  --color-white: #ffffff;
+
+  --font-display: var(--astro-display), 'Space Grotesk', sans-serif;
+  --font-body: var(--astro-body), Inter, system-ui, sans-serif;
+  --font-mono: var(--astro-mono), 'JetBrains Mono', monospace;
+  --font-serif: var(--astro-serif), 'Instrument Serif', serif;
+
+  --text-telemetry: 0.75rem;
+  --text-telemetry--line-height: 1.4;
+
+  --ease-orbit: cubic-bezier(0.6, 0, 0.3, 1);
+  --duration-quick: 180ms;
+  --duration-calm: 600ms;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    padding-top: env(safe-area-inset-top, 0);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-void);
+    color: var(--color-mute);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-fg);
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* An engraved plate: hairline frame, corner ticks, no rounded card. */
+  .plate {
+    position: relative;
+    border: 1px solid var(--color-hairline);
+    background:
+      radial-gradient(
+        var(--spot) circle at var(--mx, 50%) var(--my, 50%),
+        color-mix(in srgb, var(--color-signal) 20%, transparent),
+        transparent 70%
+      ),
+      linear-gradient(180deg, rgb(11 40 70 / 0.42), rgb(6 20 41 / 0.5));
+    backdrop-filter: blur(6px);
+  }
+
+  .plate::before,
+  .plate::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--color-signal);
+    border-style: solid;
+    pointer-events: none;
+  }
+
+  .plate::before {
+    top: -1px;
+    left: -1px;
+    border-width: 1px 0 0 1px;
+  }
+
+  .plate::after {
+    right: -1px;
+    bottom: -1px;
+    border-width: 0 1px 1px 0;
+  }
+
+  .telemetry {
+    font-family: var(--font-mono);
+    font-size: var(--text-telemetry);
+    line-height: var(--text-telemetry--line-height);
+    letter-spacing: 0.02em;
+    color: var(--color-mute);
+  }
+
+  .caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--color-mute);
+  }
+
+  .gutter {
+    padding-inline: max(1rem, env(safe-area-inset-left, 0)) max(1rem, env(safe-area-inset-right, 0));
+  }
+}
+
+@layer components {
+  [data-lane='agents'] {
+    --lane: var(--color-lane-agents);
+  }
+
+  [data-lane='genai'] {
+    --lane: var(--color-lane-genai);
+  }
+
+  [data-lane='ml'] {
+    --lane: var(--color-lane-ml);
+  }
+
+  [data-lane='web'] {
+    --lane: var(--color-lane-web);
+  }
+
+  .lane-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--lane);
+    box-shadow: 0 0 10px var(--lane);
+  }
+}

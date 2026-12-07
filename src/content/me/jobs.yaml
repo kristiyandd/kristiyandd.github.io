@@ -1,0 +1,97 @@
+- id: wiara-8
+  order: 1
+  company: WIARA
+  role: Senior Software Engineer / AI / Web3
+  when: Mar 2025 – present
+  lane: agents
+  items:
+    - title: Veloveto
+      text: 'sole engineer of a cycling-tour platform: Django API, Next.js web app, LLM and ETL pipelines, OpenTofu/Hetzner infrastructure.'
+    - title: HubKonnect
+      text: 'sole engineer of an AI marketing platform for franchise networks: LangGraph agents, RAG, AWS AgentCore/Bedrock.'
+    - title: Asvoria
+      text: >-
+        built the front-end apps, multi-chain wallet connections, on-chain data feeds and AWS backend services for a Web3 platform, in a
+        team of about 20.
+- id: inmindit-7
+  order: 2
+  company: InMindIT
+  role: Senior Software Engineer / AI
+  when: Sep 2024 – Mar 2025
+  lane: agents
+  items:
+    - title: AI-powered adaptive learning platform
+      text: 'sole engineer of an AI math-exercise generator: RAG, hybrid search (FAISS, Weaviate), LangChain/LangGraph.'
+- id: orbis-digital-services-6
+  order: 3
+  company: ORBIS Digital Services
+  role: Senior Software Engineer / AI
+  when: Feb 2023 – Aug 2024
+  lane: genai
+  items:
+    - title: Arcana Labs
+      text: 'technical lead of a generative AI image platform: Stable Diffusion, LoRA fine-tuning, GPU inference; web app and Discord bot.'
+- id: pontech-5
+  order: 4
+  company: Pontech
+  role: AI / Machine Learning Engineer
+  when: May 2018 – Jan 2023
+  lane: ml
+  items:
+    - text: >-
+        Owned the full computer-vision ML lifecycle: problem framing, data collection, cleaning and filtering, annotation and labeling,
+        dataset versioning and train/validation/test splits, preprocessing and augmentation, training, hyperparameter tuning, transfer
+        learning and fine-tuning
+    - text: >-
+        Evaluated models with precision, recall, F1, mAP, IoU and confusion matrices; ran error analysis to drive new data and labels;
+        tracked experiments across training runs
+    - text: >-
+        Built classification, detection and OCR models with PyTorch, TensorFlow, OpenCV, YOLO, ResNet and Tesseract; optimized them
+        (quantization, pruning, ONNX, TensorRT) and deployed to servers, edge devices and Android (Java), with monitoring, data-drift checks
+        and retraining loops
+    - title: Classical ML and research
+      text: >-
+        predictive analytics, stochastic methods, fuzzy logic, evolutionary algorithms, scikit-learn, KNIME, Orange; structured and
+        presented products and ideas for sales pitches
+    - title: GPU training
+      text: >-
+        physical multi-GPU rigs with CUDA, cuDNN and Tensor Cores (mixed precision), maximizing GPU utilization; Darknet (YOLO),
+        tensorflow-gpu, Keras, Detectron2, Theano, PyCUDA, CuPy, Numba, RAPIDS (cuDF, cuML), OpenCV CUDA
+    - title: Python & data
+      text: >-
+        NumPy, Pandas and Matplotlib for data exploration, charts and model reports; TensorFlow Object Detection API (Faster R-CNN, SSD);
+        dataset formats COCO, Pascal VOC, TFRecord and YOLO
+    - title: Also delivered
+      text: drone power-line inspection (insulator defect detection) and energy forecasting (grid-loss cost, solar output) models
+- id: inmindit-4
+  order: 5
+  company: InMindIT
+  role: Senior Software Engineer
+  when: May 2018 – Jan 2023
+  lane: web
+  items: []
+- id: structmedia-3
+  order: 6
+  company: StructMedia
+  role: Software Engineer (JavaScript)
+  when: Apr 2016 – Apr 2018
+  lane: web
+  items:
+    - text: >-
+        Developed interactive web applications and integrations using JavaScript (ES5-ES7), React, Angular, Electron, Node.js. Worked on
+        responsive UI design, API integrations and animation libraries (Pixi.js, Three.js, GSAP)
+- id: nexgen-burgas-2
+  order: 7
+  company: NexGen, Burgas
+  role: Software Engineer (JavaScript, AngularJS)
+  when: Dec 2015 – Mar 2016
+  lane: web
+  items: []
+- id: business-management-system-ltd-neftochim-bulgaria-1
+  order: 8
+  company: Business Management System LTD. Neftochim Bulgaria
+  role: Documentum support and database administration
+  when: Jul 2014 – Jan 2015
+  lane: web
+  items:
+    - text: Maintained enterprise document management systems (Java, SQL, DQL).

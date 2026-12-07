@@ -1,0 +1,57 @@
+order: 3
+'n': '03'
+concept: Computer vision
+title: Inspect a power line
+time: 1 min
+project: Drone inspection
+blurb: Find the damaged insulators yourself, then set the model's confidence threshold so it catches every defect without false alarms.
+idea: >-
+  A detection model marks every suspect spot with a confidence score, and the threshold you choose decides the trade between false alarms
+  and missed defects.
+steps:
+  - The model draws a box around every possible defect, each with a confidence score.
+  - A threshold decides which boxes count. Higher means fewer false alarms but more misses.
+  - Precision and recall show whether the threshold is in the right place.
+used: >-
+  Insulator defect detection for drone power-line inspection with a custom CNN. Separately, a supervised sensor-defect model for Sensata
+  reached a 90% detection rate.
+goal: Click every damaged insulator, press **Run the model**, then move the threshold until the model's **F1 reaches 1.00**.
+win: A threshold of {threshold} keeps every real defect and drops the false alarms. In production that number is chosen on a validation set, never on one image.
+data:
+  seed: 20260214
+  line:
+    strings: 6
+    discs: 7
+    x0: 100
+    dx: 112
+    y0: 128
+    dy: 26
+  defects:
+    count: 3
+    confidence: [0.6, 0.94]
+    kinds:
+      - { id: crack, label: crack }
+      - { id: burn, label: burn mark }
+      - { id: shed, label: broken shed }
+  falseAlarms:
+    count: 2
+    confidence: [0.3, 0.52]
+    label: defect
+  clouds: 4
+  threshold:
+    min: 0.2
+    max: 0.95
+    step: 0.01
+    start: 0.25
+  text:
+    scene: Power line with glass insulators. Click the damaged ones.
+    disc: 'String {string}, disc {disc}'
+    run: Run the model
+    again: New power line
+    hintBefore: Look for cracks, soot marks and chipped discs. Click each one.
+    hintAfter: White dashed boxes are the real defects. Amber boxes are what the model reports above the threshold.
+    threshold: Confidence threshold
+    thresholdInput: Threshold
+    you: You · precision / recall
+    model: Model · precision / recall
+    f1: Model F1

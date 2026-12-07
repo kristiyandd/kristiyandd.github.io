@@ -1,0 +1,8 @@
+firstYear: 2014
+lanes:
+  - { id: agents, label: LLM agents and RAG }
+  - { id: genai, label: Generative AI }
+  - { id: ml, label: Computer vision and ML }
+  - { id: web, label: Software and systems }
+jumpLabel: show details
+lanesLabel: Lanes

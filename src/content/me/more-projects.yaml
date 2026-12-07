@@ -1,0 +1,70 @@
+- id: asvoria
+  order: 1
+  name: Asvoria
+  role: Senior Software Engineer, 6 months
+  summary: >-
+    Web3 platform for multi-chain projects: token launchpad, NFT marketplace and crypto gig marketplace on Solana and EVM. Front-end apps,
+    wallet connections, on-chain data feeds, AWS backend and Terraform.
+  url: https://asvoria.app
+- id: everymatrix-casino-portal
+  order: 2
+  name: EveryMatrix casino portal
+  role: Senior Software Engineer, 6 months
+  summary: >-
+    Backend for managing white labels, providers, casinos and games: VIP levels, promotions, rakebacks, RTP statistics, deposits and
+    withdrawals. NestJS, Prisma, Kafka, RabbitMQ, microservices.
+- id: cez-bulgaria-meter-reader
+  order: 3
+  name: ČEZ Bulgaria meter reader
+  role: AI / Machine Learning Engineer, 8 months
+  summary: Android app with a model that recognizes digits on electricity meters through glare and low light, and works offline.
+- id: drone-power-line-inspection
+  order: 4
+  name: Drone power-line inspection
+  role: AI / Machine Learning Engineer
+  summary: Locates insulators and detects broken sheds, cracks, flashover and burn marks, and contamination, with a custom four-layer CNN.
+- id: sensata
+  order: 5
+  name: Sensata
+  role: AI / Machine Learning Engineer, 8 months
+  summary: >-
+    Supervised model detecting automotive sensor defects; feature engineering, hyperparameter tuning and model selection to a 90% detection
+    rate.
+- id: power-grid-loss-forecasting
+  order: 6
+  name: Power grid loss forecasting
+  role: AI / Machine Learning Engineer
+  summary: Regression models predicting the cost of electricity losses in the power grid.
+- id: solar-output-forecasting
+  order: 7
+  name: Solar output forecasting
+  role: AI / Machine Learning Engineer
+  summary: Forecast of solar panel output from weather data (Python, Pandas, Matplotlib, weather APIs).
+- id: thyssenkrupp
+  order: 8
+  name: thyssenKrupp
+  role: Senior Engineer
+  summary: Platform for gathering and analysing sensor data, with IoT and WebUSB integration on AWS.
+- id: wbc
+  order: 9
+  name: WBC
+  role: Senior Full Stack Engineer, 8 months
+  summary: E-commerce and order management for a UK packaging wholesaler. React, GraphQL, NestJS, AWS.
+  url: https://wbc.co.uk
+- id: liv-ex
+  order: 10
+  name: Liv-ex
+  role: Senior Full Stack Engineer, 7 months
+  summary: E-commerce platform where wine producers, distributors and buyers trade wine worldwide.
+  url: https://liv-ex.com
+- id: washtec-ag
+  order: 11
+  name: WashTec AG
+  role: Desktop sales app, 4 months
+  summary: Electron app for sales representatives to build sales agreements and estimates, with cross-platform PDF generation.
+- id: tagspaces
+  order: 12
+  name: TagSpaces
+  role: Open source, 2 years and 4 months
+  summary: File manager that organizes local files with tags, on Windows, Linux, Mac, Android, iPhone, Firefox and Chrome.
+  url: https://tagspaces.org

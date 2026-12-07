@@ -1,0 +1,188 @@
+/* The board's moods and the agent a visitor points at. Still states sit outside the motion query, so reduced
+   motion still shows the gate and the shield, only without the movement. */
+
+.agent-name {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.agent-name:focus-visible {
+  border-color: var(--color-signal);
+}
+
+@media (hover: hover) {
+  .agent-name:hover {
+    border-color: var(--color-signal);
+  }
+}
+
+/* What the pointed agent does, read out at the top of the board, clear of every agent label. */
+.agent-role {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  translate: -50% 0;
+  width: max-content;
+  max-width: min(26rem, 72%);
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-hairline-strong);
+  background: rgb(2 10 24 / 0.85);
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-fg);
+}
+
+/* On a narrow board the top is taken by the agent labels: the readout sits over the core instead. */
+@container (max-width: 30rem) {
+  .agent-role {
+    top: 50%;
+    translate: -50% -50%;
+    max-width: 62%;
+    font-size: 0.75rem;
+  }
+}
+
+.agent-role b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-signal);
+}
+
+/* The guard holds the question: every other trace goes dark until it lets the question through. */
+.trace {
+  transition: opacity var(--duration-quick);
+}
+
+.agent-map[data-gated='true'] .trace:not([data-agent='guard']) {
+  opacity: 0.2;
+}
+
+/* The CV passages in play stand out of the memory ring, joined by beams to whoever reads them. */
+.agent-map .passage[data-focus='true'] {
+  fill: var(--color-flare);
+  opacity: 1;
+  filter: drop-shadow(0 0 6px var(--color-flare));
+}
+
+.beam {
+  stroke: var(--color-flare);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+
+/* The answer's source flowing into the core. */
+.beams[data-to='core'] .beam {
+  stroke: var(--trace);
+  stroke-width: 1.8;
+}
+
+/* An agent busy with a background task between questions. */
+.trace[data-pinged='true'] .trace-node {
+  stroke: var(--color-signal);
+}
+
+/* An attack: a shield of amber closes round the core. */
+.shield {
+  fill: none;
+  stroke: var(--color-flare);
+  stroke-width: 2;
+  stroke-dasharray: 4 2;
+  opacity: 0;
+  filter: drop-shadow(0 0 8px var(--color-flare));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.agent-map[data-mood='alert'] .shield {
+  opacity: 0.9;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent-map .passage[data-focus='true'] {
+    animation: none;
+  }
+
+  .beam {
+    stroke-dasharray: 100;
+    animation: beam-draw 0.55s ease-out both;
+    animation-delay: calc(var(--k, 0) * 0.12s);
+  }
+
+  .trace[data-pinged='true'] .trace-halo {
+    animation: halo 1.2s ease-out 3;
+  }
+
+  .agent-map[data-mood='alert'] .shield {
+    animation:
+      shield-close 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      spin 9s linear 0.6s infinite;
+  }
+
+  /* The board flinches once when the attack lands. */
+  .agent-map[data-mood='alert'] > svg {
+    animation: glitch 0.42s steps(1) 1;
+  }
+
+  /* Thinking: the core pulses harder and faster. */
+  .agent-map[data-mood='think'] .chip-glow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: core-pulse 0.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes shield-close {
+  from {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    translate: 3px -2px;
+    filter: hue-rotate(-25deg);
+  }
+
+  25% {
+    translate: -4px 1px;
+  }
+
+  50% {
+    translate: 2px 2px;
+    filter: none;
+  }
+
+  75% {
+    translate: -1px -1px;
+  }
+
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes core-pulse {
+  from {
+    opacity: 0.25;
+    scale: 0.95;
+  }
+
+  to {
+    opacity: 0.6;
+    scale: 1.2;
+  }
+}
+
+@keyframes beam-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}

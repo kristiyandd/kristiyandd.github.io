@@ -1,0 +1,82 @@
+order: 4
+round: AI system design
+items:
+  - symptom: A RAG system for millions of documents and thousands of concurrent users.
+    right: Async ingestion, hybrid retrieval with a reranker, caching and batched serving
+    wrong:
+      - One vector index on a single node, no cache
+      - Put whole documents into a long context window
+    parts:
+      - title: Ingestion
+        points:
+          - >-
+            Async ingestion with distributed semantic chunking and parallel embedding into a scalable vector database (Pinecone, Qdrant, an
+            OpenSearch cluster).
+      - title: Retrieval
+        points:
+          - 'Two stages: hybrid search (BM25 + dense vectors), then a cross-encoder reranker.'
+      - title: Serving
+        points:
+          - A Redis cache for frequent queries and retrieved context.
+          - Load-balanced LLM inference with continuous batching (vLLM, TensorRT-LLM).
+  - symptom: An agent that researches a topic, calls several tools, verifies the facts and writes a report.
+    right: Separate planner, researcher, fact-checker and writer in a state machine
+    wrong:
+      - One large prompt that does everything
+      - A writer agent without a verification step
+    parts:
+      - title: Architecture
+        points:
+          - A multi-agent state machine (LangGraph, AutoGen) with separate planner, researcher, fact-checker and writer.
+      - title: Workflow
+        points:
+          - The planner splits the task into a graph of sub-goals.
+          - The researcher calls the tools.
+          - The fact-checker validates claims against trusted sources.
+          - The writer produces a markdown report with citations.
+  - symptom: The LLM provider suddenly becomes unavailable.
+    right: A gateway with fallback chains and circuit breakers
+    wrong:
+      - Show an error page until it is back
+      - Add a second API key for the same provider
+    parts:
+      - title: Gateway
+        points:
+          - >-
+            Routed requests through a gateway (LiteLLM, Cloudflare AI Gateway) with fallback chains: OpenAI, then Anthropic, then a
+            self-hosted vLLM.
+      - title: Resilience
+        points:
+          - >-
+            Circuit breakers, retries with exponential backoff, rate-limit handling, and graceful degradation to small local models for
+            critical tasks.
+  - symptom: Quality is good, but latency and inference cost are far too high.
+    right: Route by difficulty, cache, trim the context and optimize serving
+    wrong:
+      - Switch to another provider for the same model
+      - Only shorten the answers
+    parts:
+      - title: Models and prompts
+        points:
+          - 'Smaller fine-tuned domain models, and routing: simple tasks to cheap models, hard ones to large models.'
+      - title: Caching and pruning
+        points:
+          - Semantic caching of responses, and context truncation and compression before it reaches the model.
+      - title: Serving
+        points:
+          - Quantization (INT8, FP8), speculative decoding and streaming the response.
+  - symptom: The AI system is in production. What do you monitor?
+    right: Infrastructure, quality and safety, and user behavior together
+    wrong:
+      - Uptime and error rate only
+      - Token cost only
+    parts:
+      - title: Infrastructure
+        points:
+          - Latency (p50, p95, p99), GPU and RAM use, throughput, errors, token consumption and cost.
+      - title: Quality and safety
+        points:
+          - Guardrail violations, toxicity, prompt-injection detection, and sampled LLM-as-a-judge quality scores.
+      - title: Data and behavior
+        points:
+          - User feedback, shifts in the query distribution, and hallucination rates over time.

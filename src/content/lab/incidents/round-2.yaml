@@ -1,0 +1,76 @@
+order: 2
+round: ML and statistics
+items:
+  - symptom: A fraud model has 99% accuracy, but the business says it misses too many fraudulent transactions.
+    right: 'Accuracy is the wrong metric here: look at recall'
+    wrong:
+      - Train longer to push accuracy to 99.5%
+      - Add more features and retrain
+    parts:
+      - title: What was wrong
+        points:
+          - >-
+            The accuracy paradox: when fraud is a tiny share of transactions, predicting "not fraud" for everything already scores high
+            accuracy.
+      - title: What I did
+        points:
+          - Optimized recall at a target precision, PR-AUC or the F2 score, metrics that weight missed fraud.
+          - Adjusted the decision threshold on the output probabilities.
+          - Handled the class imbalance with resampling (SMOTE) or class weights in the loss, such as scale_pos_weight.
+  - symptom: A model does extremely well on training data and poorly in production.
+    right: Check for leakage and compare training and production inputs
+    wrong:
+      - Retrain on the same data for more epochs
+      - Swap in a bigger model
+    parts:
+      - title: How I found it
+        points:
+          - 'Checked for overfitting and data leakage: information from the target or the future leaking into the training features.'
+          - Compared training and production feature distributions with Kolmogorov-Smirnov tests or the Population Stability Index.
+      - title: What I did
+        points:
+          - >-
+            Applied regularization, feature selection and data augmentation, and evaluated on proper out-of-time test splits before
+            deploying.
+  - symptom: Two models have similar accuracy, but one has much better recall. Which one ships?
+    right: Weigh precision, false positives and the business cost of each error
+    wrong:
+      - The one with higher recall, no further checks
+      - The one that trains faster
+    parts:
+      - title: What I compared
+        points:
+          - 'Precision and false-positive rate: high recall can bring many false positives and operational overhead.'
+          - Precision-recall AUC and the F-beta score across all operating thresholds.
+          - 'A business cost matrix: the cost of a false positive against a false negative.'
+  - symptom: Model performance drops after deployment. Data drift, concept drift or a broken pipeline?
+    right: Compare inputs, then the input-to-label relationship, then audit the pipeline
+    wrong:
+      - Retrain on fresh data right away
+      - Lower the threshold until the metrics recover
+    parts:
+      - title: Data drift
+        points:
+          - Compared the current input distribution P(X) with the training distribution.
+      - title: Concept drift
+        points:
+          - 'Compared P(Y | X) over time: stable inputs with changed labels, such as a shift in customer behavior, means concept drift.'
+      - title: Pipeline issue
+        points:
+          - >-
+            Inspected feature generation for schema changes, missing values, broken unit conversions and changed upstream categorical
+            encodings.
+  - symptom: There is very little labelled data. How do you build and evaluate a model?
+    right: Start from pretrained models and add labels where they help most
+    wrong:
+      - Train a large model from scratch
+      - A single random train/test split
+    parts:
+      - title: How I built it
+        points:
+          - Transfer learning on pretrained backbones, or zero-shot and few-shot approaches.
+          - 'Semi-supervised and weak supervision: Snorkel or pseudo-labeling over the unlabeled pool.'
+          - 'Active learning: annotators label the samples the model is least sure about.'
+      - title: How I evaluated it
+        points:
+          - Stratified K-fold cross-validation or bootstrap sampling with tight confidence intervals.

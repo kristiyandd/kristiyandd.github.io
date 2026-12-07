@@ -1,0 +1,254 @@
+name: RAG
+title: Retrieval-augmented generation
+intro: >-
+  Making a model answer from your documents instead of its memory. I built three: curriculum-grounded math exercises, marketing plans held
+  to real store data, and a fact-pack pipeline that deliberately has no vector store.
+where:
+  - Adaptive learning platform
+  - HubKonnect
+  - Veloveto
+insight:
+  title: When not to use a vector store
+  text: >-
+    Veloveto writes from structured data: routes, live weather, climate context, places. The server assembles a fact pack for each page and
+    computes a grounding confidence per field, so no vector store is needed. The trip planner is a separate system and does use pgvector.
+phases:
+  - name: Ingestion
+    cadence: once per document, and again on every change
+    from: 0
+    to: 6
+    result: >-
+      Result: every document is parsed, cleaned, chunked and stored in two tested indexes, a keyword one and a vector one, with its access
+      rights.
+  - name: Query
+    cadence: on every question
+    from: 6
+    to: 14
+    result: 'Result: an answer built only from passages this user may see, with sources, checked before it is shown, or a plain “I don’t know”.'
+  - name: Across both
+    cadence: continuously
+    from: 14
+    to: 17
+    result: 'Result: every answer can be traced to the stage that produced it, and quality, cost and latency are measured on every change.'
+stages:
+  - name: Sync
+    how: Connectors pull new and changed documents, remove deleted ones, and copy each document’s access rights from the source system.
+    hard: A deleted or restricted document that stays in the index keeps being quoted.
+    example: >-
+      The March report for store 1042 lands in the shared drive. The connector picks it up together with its access list: the North region
+      team only.
+  - name: Ingest
+    how: >-
+      Parse PDFs, LaTeX, HTML and tables into clean text with its structure, run OCR on scans, and extract metadata such as source, date,
+      tenant and section.
+    hard: 'Source material is messy: LaTeX, PDFs, business tables. Structure lost here is hard to recover later.'
+    did: >-
+      Ingestion pipelines with metadata extraction for HubKonnect. For the learning platform, LaTeX course material turned into structured,
+      tagged exercises.
+    example: >-
+      The PDF becomes clean text, with the sales table kept as rows and columns. Metadata: store 1042, March 2026, region North, sales
+      report.
+  - name: Screen
+    how: >-
+      Remove duplicates and boilerplate, detect or redact personal data, and flag text that reads like instructions to a model, because
+      retrieved documents can carry injected prompts.
+    hard: Anything that enters the index can later be shown to a model and to a user.
+    example: A second copy of the same file is dropped as a duplicate. A staff phone number in the footer is redacted.
+  - name: Chunk
+    how: >-
+      Split by structure into pieces sized in tokens with the embedding model’s tokenizer, with some overlap. Each chunk keeps its metadata
+      and, optionally, a short header with its document context.
+    hard: >-
+      Chunks that are too big blur several topics into one vector and waste context; too small and the fact loses the sentence that explains
+      it.
+    did: Chunking with metadata attached to every chunk, so retrieval can filter on it later.
+    example: >-
+      The report becomes 14 chunks. The sales table, with its change against February, stays whole in one chunk, headed “Store 1042, sales
+      report, March 2026”.
+  - name: Embed + index
+    how: >-
+      Each chunk goes into two indexes. The keyword index is an inverted index scored with BM25, with exact-match fields for codes such as
+      store IDs. The vector index holds each chunk’s embedding in an HNSW or IVF structure. The embedding model’s version is saved with the
+      vectors.
+    hard: The index decides what can be found at all, and changing the embedding model later means re-embedding every chunk.
+    did: >-
+      FAISS and Weaviate for the learning platform, Amazon OpenSearch with Bedrock embedding models for HubKonnect, pgvector for the
+      Veloveto planner.
+    example: Each chunk goes into the keyword index, with 1042 in an exact-match store-ID field, and into the vector index as an embedding.
+  - name: Index check
+    how: >-
+      Build the new index or embedding model beside the live one, run the fixed test questions against both, switch an alias only if
+      retrieval did not get worse, and keep the old index for rollback.
+    hard: A re-index can silently lower quality for every user at once.
+    example: >-
+      Adding this report is a normal update. Last month, when the index was rebuilt for a new embedding model, the new one answered the
+      fixed test questions at least as well as the live one before the alias moved to it.
+  - name: Access
+    how: Identify the user and tenant, apply rate limits, and work out which documents this person may see.
+    hard: Retrieval that ignores permissions leaks documents through the answer.
+    example: The manager is signed in and belongs to the North region, so only North documents can be searched for them.
+  - name: Input guardrails
+    how: >-
+      Check the length and sanitize the input. Detect prompt injection and attempts to make the model play another role. Redact personal
+      data and block topics the system should not handle.
+    hard: Users try to override the instructions or pull out data they should not see, and blocking here is cheaper than after generation.
+    did: 'HubKonnect: input sanitizing, injection detection, role-hijack and system-prompt-leak protection.'
+    mission: inject
+    example: '“And March?” is short and clean: no injection attempt and no personal data. It passes.'
+  - name: Query rewrite
+    how: >-
+      Decide whether the question needs retrieval at all. Rewrite chat follow-ups into a standalone question, expand or split it, and pull
+      filters such as dates out of it. Check a cache of earlier answers, keyed so it never crosses permissions and cleared when a source
+      document or its access rights change.
+    hard: People ask short, vague or follow-up questions that do not read like the documents.
+    did: Query optimization before retrieval, so the search runs on a clearer question.
+    example: >-
+      With the chat history it becomes “Sales for store 1042 in March 2026”, with the filters store 1042 and March 2026. The cache has no
+      answer for it yet.
+  - name: Retrieve
+    how: >-
+      Run keyword and vector search in parallel, with the same analyzer and embedding model used at indexing and with permission and
+      metadata filters inside the search, then fuse the two lists.
+    hard: Vectors miss exact terms like store IDs or formula names. Keywords miss paraphrases.
+    did: 'Hybrid search: BM25 and vectors fused, plus metadata filters.'
+    mission: search
+    example: >-
+      Keyword search finds the chunks with “1042”. Vector search also finds a chunk that says “turnover” instead of “sales”. Fusion merges
+      both lists into one.
+  - name: Rerank
+    how: >-
+      A cross-encoder reads the question with each top candidate, then MMR removes near-duplicates. If nothing clears a relevance bar tuned
+      on the test set, the system says it does not know instead of guessing.
+    hard: The 20 most similar passages are not the 5 most useful, and near-duplicates crowd out variety.
+    did: A reranker over the candidates, and MMR to keep the final set diverse.
+    example: >-
+      The cross-encoder puts the March table first and drops the North region’s March summary, which only looked similar. Five passages
+      remain.
+  - name: Context
+    how: >-
+      Fit the passages into a token budget, put the strongest at the start and end, where models use them most, tag each with its source for
+      citations, and mark retrieved text as data to read, not instructions to follow.
+    hard: Context costs money and attention, and retrieved text can contain instructions.
+    did: Context-window management and token budgets, and content tagging and delimitation against prompt injection.
+    example: The table goes first and a note about a holiday closure goes last, each tagged with its source and page.
+  - name: Generate
+    how: >-
+      The model answers only from the given passages, at low temperature, with citations. Where code uses the answer, the output follows a
+      schema. Text reaches the user only after the output checks, or sentence by sentence as each one passes. Timeouts, retries and a
+      fallback model cover provider outages, within a latency and cost budget for each request.
+    hard: A model tends to fill gaps with a confident guess, and the provider will sometimes be slow or down.
+    did: Structured output schemas, difficulty scaling and real-time feedback for the exercises.
+    example: “Store 1042 sold €184,300 in March, 6% more than in February [1]. It was closed on 3 March for a holiday [2].”
+  - name: Output guardrails
+    how: >-
+      Check that claims are supported by the passages and citations point to real sources, validate the format, redact personal data and
+      block system-prompt leaks. Then repair, regenerate or refuse: when checks fail, nothing is published.
+    hard: A fluent answer can still use a category that does not exist or a number nobody retrieved.
+    did: Closed taxonomy with validate-and-repair steps, guardrails against invalid categories, PII redaction on the way out.
+    mission: gate
+    example: >-
+      Both numbers and the date appear in the cited passages, and both citations point to real pages, so the answer is shown. A number found
+      in no passage would mean a retry or a refusal.
+  - name: Trace
+    how: >-
+      Log every stage, ingestion included. For ingestion: parse failures, skipped documents and the index version. For each question: the
+      query, retrieved IDs, scores, tokens, cost, latency and guardrail decisions. Logs hold user questions, so they get PII redaction and a
+      retention limit.
+    hard: Without a trace, you cannot tell whether retrieval or generation caused a wrong answer.
+    did: Tokens, cost and latency stored per call.
+    example: >-
+      One record holds the question, the rewritten query, the chunk IDs and scores, tokens, cost, latency and the guardrail results, with
+      the manager’s name removed.
+  - name: Evaluate
+    how: >-
+      A fixed set of questions with known answers scores retrieval and answers, including injection and should-refuse cases, on every
+      prompt, model or index change, in CI before release.
+    hard: Without a fixed test set, every prompt change is a guess.
+    did: Held-out test sets scored with precision, recall, F1, BLEU and BERTScore; LLM-as-a-judge; human review and discrepancy monitoring.
+    example: “Sales for a store in a given month” becomes a test case with the expected numbers, run on every later change.
+  - name: Monitor
+    how: >-
+      Watch quality, latency, cost, guardrail hits and user feedback in production, collect the questions the system failed, and add them to
+      the test set.
+    hard: Real questions drift away from the ones you tested.
+    example: >-
+      When managers start asking “And the margin?”, which the reports do not contain, the “I don’t know” rate rises and those questions go
+      into the test set.
+example: >-
+  A made-up example to show the flow: store 1042’s March sales report is added to a company’s documents. Later a regional manager, chatting
+  about that store, types “And March?”. Each stage shows what happens to the report or to the question.
+glossary:
+  - term: OCR
+    text: Reading the text out of a scanned image.
+    match: \bOCR\b
+    flags: ''
+  - term: Prompt injection
+    text: Text that tries to make the model ignore its instructions, typed by a user or hidden inside a document.
+    match: prompt injection|injected prompts|\binjection\b
+    flags: i
+  - term: Token
+    text: The unit of text a model reads, counts and charges for, roughly three quarters of an English word.
+    match: \btokens?\b|tokenizer
+    flags: i
+  - term: Embedding
+    text: A list of numbers a model produces for a text. Texts with similar meaning get numbers that sit close together.
+    match: embedding
+    flags: i
+  - term: Inverted index
+    text: For every word, the list of passages that contain it, like the index at the back of a book.
+    match: inverted index
+    flags: i
+  - term: BM25
+    text: >-
+      A keyword score: a passage scores high when it contains the query’s words, especially rare ones. Repeats help less and less, and long
+      passages get no bonus just for being long.
+    match: \bBM25\b
+    flags: ''
+  - term: HNSW, IVF
+    text: >-
+      Index structures that find almost exactly the nearest vectors quickly, trading a little accuracy for speed, without comparing the
+      query to every vector.
+    match: \bHNSW\b|\bIVF\b
+    flags: ''
+  - term: Alias
+    text: A fixed name that points to an index. Moving it switches all traffic to a new index in one step, and back again.
+    match: \balias\b
+    flags: i
+  - term: Fusion
+    text: >-
+      Merging two ranked lists into one, usually with reciprocal rank fusion (RRF), which favours passages ranked high in either list, and
+      most of all those ranked high in both.
+    match: \bfuse\b|fusion
+    flags: i
+  - term: Analyzer
+    text: >-
+      The rules that split text into searchable words, for example lower-casing and removing word endings. Indexing and search must use the
+      same ones.
+    match: \banalyzer\b
+    flags: i
+  - term: Schema
+    text: A fixed shape the output must follow, so code can read it.
+    match: \bschema\b
+    flags: i
+  - term: Cross-encoder
+    text: >-
+      A model that reads the question and one passage together and scores how well the passage answers it. Slower than comparing vectors,
+      but more accurate.
+    match: cross-encoder
+    flags: i
+  - term: MMR
+    text: 'Maximal marginal relevance: picks passages that are relevant but do not repeat each other.'
+    match: \bMMR\b
+    flags: ''
+  - term: Temperature
+    text: How much randomness the model uses. Low temperature gives steadier, more repeatable answers.
+    match: temperature
+    flags: i
+  - term: PII
+    text: 'Personally identifiable information: names, emails, phone numbers and the like.'
+    match: \bPII\b
+    flags: ''
+  - term: CI
+    text: 'Continuous integration: automatic checks that run on every change before it is released.'
+    match: \bCI\b
+    flags: ''

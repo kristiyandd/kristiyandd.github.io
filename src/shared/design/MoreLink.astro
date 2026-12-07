@@ -1,0 +1,16 @@
+---
+interface Props {
+  readonly href: string;
+}
+const { href } = Astro.props;
+---
+
+<p class="mt-10 mb-0">
+  <a
+    class="telemetry inline-flex items-center gap-2 border border-hairline-strong px-4 py-2.5 text-fg hover:border-signal"
+    href={href}
+  >
+    <slot />
+    <span aria-hidden="true">→</span>
+  </a>
+</p>

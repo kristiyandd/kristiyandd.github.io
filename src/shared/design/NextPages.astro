@@ -1,0 +1,33 @@
+---
+import Section from './Section.astro';
+
+interface Props {
+  readonly id: string;
+  readonly title: string;
+  readonly pages: readonly { readonly text: string; readonly button: string; readonly href: string }[];
+}
+const { id, title, pages } = Astro.props;
+---
+
+<Section id={id}>
+  <h2 class="m-0 mb-8 text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.05] font-semibold">{title}</h2>
+  <ul class="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
+    {pages.map((p, i) => (
+      <li class="plate grid content-between gap-6 p-7">
+        <p class="m-0 text-lg">{p.text}</p>
+        <a
+          class:list={[
+            'telemetry inline-flex items-center justify-self-start gap-2 border px-4 py-2.5',
+            i === 0
+              ? 'border-hairline-strong text-fg hover:border-signal'
+              : 'border-signal bg-signal text-void hover:bg-ice',
+          ]}
+          href={p.href}
+        >
+          {p.button}
+          <span aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Section>

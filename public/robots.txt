@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kristiyandd.github.io/sitemap-index.xml

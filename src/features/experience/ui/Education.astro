@@ -1,0 +1,16 @@
+---
+import { profileCopy } from '@shared/content/entries';
+
+const profile = await profileCopy();
+---
+
+<ul class="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+  {profile.education.map((e) => (
+    <li class="plate grid gap-1 p-6">
+      <b class="font-semibold text-fg">{e.degree}</b>
+      <span>
+        {e.school}, {e.years}
+      </span>
+    </li>
+  ))}
+</ul>

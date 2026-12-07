@@ -1,0 +1,43 @@
+order: 7
+name: When a model looks good but is not
+cards:
+  - title: Accuracy is the wrong metric for rare events
+    problem: When fraud is a tiny share of transactions, predicting "not fraud" for everything already scores high accuracy.
+    steps:
+      - text: Optimize recall at a target precision
+        ref: inc/2.1
+      - text: Track PR-AUC or the F2 score
+        ref: inc/2.1
+      - text: Adjust the decision threshold
+        ref: inc/2.1
+      - text: Handle the imbalance with resampling or class weights
+        ref: inc/2.1
+    whereLabel: Where I hit it
+    where: A fraud model with 99% accuracy that missed too many fraudulent transactions.
+    incident: '2.1'
+  - title: Great in training, poor in production
+    problem: A model can learn something that will not exist at prediction time.
+    steps:
+      - text: Check for leakage from the target or the future
+        ref: inc/2.2
+      - text: Compare training and production feature distributions
+        ref: inc/2.2
+      - text: Regularize and select features
+        ref: inc/2.2
+      - text: Evaluate on out-of-time test splits
+        ref: inc/2.2
+    whereLabel: Where I hit it
+    where: A model that did extremely well on training data and poorly in production.
+    incident: '2.2'
+  - title: Data drift, concept drift or a broken pipeline
+    problem: The same drop in performance has three different causes, and each needs a different fix.
+    steps:
+      - text: Compare the input distribution with training
+        ref: inc/2.4
+      - text: Compare the input-to-label relationship over time
+        ref: inc/2.4
+      - text: Audit feature generation for schema and encoding changes
+        ref: inc/2.4
+    whereLabel: Where I hit it
+    where: Model performance that dropped after deployment.
+    incident: '2.4'

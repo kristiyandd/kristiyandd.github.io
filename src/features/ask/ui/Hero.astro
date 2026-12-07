@@ -1,0 +1,34 @@
+---
+import { profileCopy } from '@shared/content/entries';
+import { AskHero } from './AskHero';
+import QualityReport from './QualityReport.astro';
+import { loadAsk } from './loadAsk';
+import { loadQuality } from './loadQuality';
+import './agent-map.css';
+import './agent-map-motion.css';
+import './agent-map-moods.css';
+import './agent-map-fx.css';
+import './match.css';
+import './trace.css';
+
+const p = await profileCopy();
+const ask = await loadAsk();
+const quality = await loadQuality(ask.passages, ask.search, ask.routes, ask.copy);
+---
+
+<section id="top" class="gutter mx-auto grid min-h-svh max-w-[92rem] content-center pt-20 pb-16 xl:pl-44">
+  <AskHero client:idle {...ask}>
+    <header class="grid gap-4">
+      <p class="telemetry m-0 flex items-center gap-2 text-fg">
+        <span class="pulse size-2 rounded-full bg-signal" aria-hidden="true"></span>
+        {p.availability}
+      </p>
+      <h1 class="m-0 text-[clamp(2.8rem,6vw,5.4rem)] leading-[0.95] font-semibold">{p.name}</h1>
+      <p class="m-0 font-display text-[clamp(1.15rem,2vw,1.6rem)] text-ice" data-decode>
+        {p.role}
+      </p>
+      <p class="m-0 max-w-[58ch] text-[1.05rem]">{p.summary}</p>
+    </header>
+  </AskHero>
+  <QualityReport quality={quality} />
+</section>

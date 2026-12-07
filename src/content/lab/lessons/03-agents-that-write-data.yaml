@@ -1,0 +1,36 @@
+order: 3
+name: Agents that write data
+cards:
+  - title: Plan first, then act
+    problem: One long prompt cannot run a 20-step job reliably.
+    steps:
+      - text: The agent writes a plan
+      - text: It executes the plan step by step
+      - text: Steps call typed tools with Zod schemas
+        ref: agents/Tools
+    where: 'WarehouseAI: plan-and-execute over 100+ typed tools.'
+  - title: Writes need a person
+    problem: An agent that writes data can do damage quickly.
+    steps:
+      - text: The agent proposes a write
+        ref: agents/Human approval
+      - text: Role-based permissions check it
+        ref: agents/Human approval
+      - text: A person approves it
+        ref: agents/Human approval
+      - text: The write runs inside its tenant
+        ref: agents/Human approval
+    where: WarehouseAI, a multi-tenant warehouse system.
+  - title: Guard what goes in and what comes out
+    problem: Users and documents can try to steer the agent.
+    steps:
+      - text: Sanitize the input
+        ref: agents/Guardrails
+      - text: Detect prompt injection and role hijacks
+        ref: agents/Guardrails
+      - text: Block system-prompt leaks
+        ref: agents/Guardrails
+      - text: Redact PII in the output
+        ref: agents/Guardrails
+    where: 'HubKonnect: input security, PII redaction and output validation.'
+    mission: inject

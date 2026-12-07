@@ -1,0 +1,29 @@
+name: Anomaly detection
+title: Anomaly detection
+intro: 'Finding the rare bad case: a faulty automotive sensor, a damaged insulator, or production data that no longer looks like the training set.'
+where:
+  - Sensata
+  - Drone line inspection
+  - Pontech
+insight:
+  title: Caught early
+  text: >-
+    The Sensata model flags sensor anomalies before they turn into quality issues, which is what makes a 90% detection rate useful for
+    vehicle safety.
+stages:
+  - name: Define normal
+    hard: Defects are rare, so the data is almost all one class.
+    did: Supervised learning on a large set of sensor readings, with a label for each defect type.
+  - name: Features
+    hard: Raw readings rarely separate good from bad on their own.
+    did: Feature engineering on the sensor signals, then hyperparameter tuning and model selection.
+  - name: Threshold
+    hard: Every threshold trades missed defects for false alarms.
+    did: Reached a 90% defect-detection rate, catching sensor faults before they become quality issues.
+    mission: defect
+  - name: Integrate
+    hard: A model on a laptop finds nothing on a production line.
+    did: A pipeline integration plan for running detection on the line.
+  - name: Drift
+    hard: A model can start failing quietly when inputs change.
+    did: Data-drift checks and retraining loops on deployed vision models.

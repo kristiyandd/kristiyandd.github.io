@@ -1,0 +1,13 @@
+---
+import { sectionCopy } from '@shared/content/entries';
+import Section from '@shared/design/Section.astro';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import TimelineChart from './TimelineChart.astro';
+
+const section = await sectionCopy('timeline');
+---
+
+<Section id="timeline">
+  <SectionHeading title={section.title} intro={section.intro} />
+  <TimelineChart mode="detail" />
+</Section>

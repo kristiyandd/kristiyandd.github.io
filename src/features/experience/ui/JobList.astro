@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import { byOrder } from '@shared/content/order';
+
+interface Props {
+  /** Gives every card an id ("job-1" is the newest role) so the timeline can link to it. */
+  readonly anchors?: boolean;
+}
+const { anchors = false } = Astro.props;
+const jobs = (await getCollection('jobs')).sort(byOrder);
+---
+
+<ol class="m-0 grid list-none gap-3 p-0">
+  {jobs.map(({ data: job }, i) => (
+    <li
+      id={anchors ? `job-${String(i + 1)}` : undefined}
+      class="plate grid scroll-mt-20 gap-x-8 gap-y-2 p-6 md:grid-cols-[11rem_minmax(0,1fr)]"
+    >
+      <p class="telemetry m-0 pt-1">{job.when}</p>
+      <div class="grid gap-2">
+        <p class="m-0 font-medium text-ice">{job.company}</p>
+        <h3 class="m-0 text-xl leading-snug font-semibold">{job.role}</h3>
+        {job.items.length > 0 ? (
+          <ul class="m-0 grid list-none gap-1.5 p-0">
+            {job.items.map((item) => (
+              <li>
+                {item.title ? <b class="font-semibold text-fg">{item.title}: </b> : null}
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </li>
+  ))}
+</ol>

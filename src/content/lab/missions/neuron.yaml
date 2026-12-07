@@ -1,0 +1,59 @@
+order: 5
+'n': '05'
+concept: Deep learning
+title: Train a network, live
+time: 1 min
+project: Pontech, fundamentals
+blurb: A real neural network trains in your browser with backpropagation. Give it enough capacity to separate the rings.
+idea: >-
+  A neural network is weights and nonlinear functions, trained by nudging every weight against the gradient of the error. Too few hidden
+  units and it simply cannot draw the shape the data needs.
+steps:
+  - Each hidden unit draws one straight cut through the plane.
+  - Training nudges every weight to reduce the error, a little at a time.
+  - With enough units the cuts combine into curved shapes like a ring.
+used: >-
+  The building block behind the CNNs I trained at Pontech for classification and detection (YOLO, ResNet), on multi-GPU CUDA rigs. This one
+  is just small enough to watch.
+goal: Reach **≥ 95% accuracy** on the **rings** dataset. Start with 2 hidden units and see why it fails.
+win: Two hidden units can only draw two straight cuts. With {units} the network bends the boundary into a closed shape around the inner ring.
+data:
+  datasets:
+    - kind: line
+      label: Line
+    - kind: xor
+      label: XOR
+    - kind: rings
+      label: Rings
+  initialDataset: rings
+  goalDataset: rings
+  targetAccuracy: 0.95
+  points: 240
+  hidden:
+    min: 1
+    max: 12
+    step: 1
+    initial: 2
+  learningRate:
+    min: 0.05
+    max: 3
+    step: 0.05
+    initial: 0.8
+  grid: 32
+  epochsPerFrame: 12
+  historyEvery: 24
+  historyLength: 160
+  reducedMotionFrames: 250
+  text:
+    datasets: Dataset
+    hidden: Hidden units
+    learningRate: Learning rate
+    train: ▶ Train
+    pause: ❚❚ Pause
+    reset: Reset weights
+    epoch: Epoch
+    loss: Loss
+    accuracy: Accuracy
+    empty: –
+    field: Decision boundary of the network
+    curve: Loss curve

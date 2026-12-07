@@ -1,0 +1,309 @@
+- id: ai-and-machine-learning
+  order: 1
+  area: AI and machine learning
+  hint: '8+ years: computer vision since 2018, generative AI since 2023, LLM agents since 2024'
+  rows:
+    - name: ML lifecycle
+      items:
+        - 'End-to-end ownership: data collection'
+        - cleaning
+        - annotation and labeling
+        - dataset versioning
+        - preprocessing and augmentation
+        - training (multi-GPU, CUDA)
+        - hyperparameter tuning
+        - fine-tuning
+        - evaluation and error analysis
+        - experiment tracking
+        - optimization (quantization, pruning, ONNX, TensorRT)
+        - deployment
+        - monitoring and retraining
+      text: >-
+        End-to-end ownership: data collection, cleaning, annotation and labeling, dataset versioning, preprocessing and augmentation, training (multi-GPU, CUDA), hyperparameter tuning, fine-tuning, evaluation and error analysis, experiment tracking, optimization (quantization, pruning, ONNX, TensorRT), deployment, monitoring and retraining
+    - name: Agent frameworks
+      items:
+        - LangGraph
+        - LangChain
+        - CrewAI
+        - LlamaIndex
+        - Strands
+        - multi-agent workflows (supervisor with sub-agents, plan-and-execute)
+        - tool use (100+ typed tools)
+        - structured outputs
+      text: >-
+        LangGraph, LangChain, CrewAI, LlamaIndex, Strands; multi-agent workflows (supervisor with sub-agents, plan-and-execute), tool use (100+ typed tools), structured outputs
+      where:
+        - project: WarehouseAI
+          text: LangGraph agent with a plan-and-execute flow and 100+ typed tools (Zod) for inventory, dispatch, invoicing and analytics
+        - project: Veloveto
+          text: supervisor orchestrating sub-agents (routing, POIs, accommodation, weather) over an MCP server
+    - name: Vector databases
+      items:
+        - pgvector
+        - FAISS
+        - Weaviate
+        - OpenSearch
+      text: pgvector, FAISS, Weaviate, OpenSearch
+      where:
+        - project: Veloveto
+          text: RAG over travel guides and hybrid pgvector + keyword search
+        - project: AI-powered adaptive learning platform
+          text: FAISS/Weaviate for vector search
+    - name: RAG and retrieval
+      items:
+        - knowledge ingestion
+        - chunking
+        - embeddings
+        - hybrid search (BM25 + vectors) with reciprocal rank fusion
+        - learned sparse retrieval (OpenSearch neural sparse)
+        - ColBERT
+        - reranking (Cohere Rerank, Qwen3-Reranker)
+        - MMR
+        - metadata filtering
+      text: >-
+        knowledge ingestion, chunking, embeddings, hybrid search (BM25 + vectors) with reciprocal rank fusion, learned sparse retrieval (OpenSearch neural sparse), ColBERT, reranking (Cohere Rerank, Qwen3-Reranker), MMR, metadata filtering
+      where:
+        - project: HubKonnect
+          text: >-
+            Knowledge Ingestion Pipelines, Chunking, Indexing, Embeddings, Semantic Search, Hybrid Search, Metadata Extraction and Search,
+            Query Optimization, Reranking, Filtering
+        - project: AI-powered adaptive learning platform
+          text: BM25 + embeddings hybrid retrieval, MMR, reranking
+    - name: Evaluation
+      items:
+        - eval harnesses
+        - golden datasets
+        - LLM-as-a-judge
+        - human-in-the-loop review
+        - held-out test sets (precision, recall, F1, BLEU, BERTScore)
+        - feedback loops
+      text: >-
+        eval harnesses, golden datasets, LLM-as-a-judge, human-in-the-loop review, held-out test sets (precision, recall, F1, BLEU, BERTScore), feedback loops
+      where:
+        - project: HubKonnect
+          text: Human-in-the-loop review, LLM-as-a-judge, held-out test sets scored with precision, recall, F1, BLEU and BERTScore
+        - project: Veloveto
+          text: Golden dataset, eval harness, copy-similarity checks
+    - name: Observability
+      items:
+        - token, cost and latency telemetry
+        - discrepancy-rate monitoring
+        - run history and per-stage progress tracking
+        - DataDog
+        - CloudWatch
+        - PostHog
+      text: >-
+        token, cost and latency telemetry, discrepancy-rate monitoring, run history and per-stage progress tracking, DataDog, CloudWatch, PostHog
+      where:
+        - project: Veloveto
+          text: budget caps and DB telemetry (tokens, cost, latency)
+        - project: HubKonnect
+          text: discrepancy-rate monitoring, feedback loops
+    - name: Model platforms
+      items:
+        - Anthropic Claude
+        - OpenAI
+        - Amazon Bedrock
+        - Google Gemini
+        - Groq
+        - HuggingFace
+        - LLM routing with model fallbacks
+        - Batch API
+      text: >-
+        Anthropic Claude, OpenAI, Amazon Bedrock, Google Gemini, Groq, HuggingFace; LLM routing with model fallbacks, Batch API
+      where:
+        - project: WarehouseAI
+          text: Provider-agnostic LLM layer (Anthropic, OpenAI, Google Gemini, Groq) with token and cost tracking
+        - project: HubKonnect
+          text: Model selection across small, large and reasoning models (Bedrock, OpenAI)
+    - name: MCP and interoperability
+      items:
+        - MCP (supervisor and sub-agents over an MCP server)
+        - provider-agnostic LLM layer (pluggable Anthropic and OpenAI adapters)
+        - typed tools (Zod) and Pydantic-validated schemas
+      text: >-
+        MCP (supervisor and sub-agents over an MCP server), provider-agnostic LLM layer (pluggable Anthropic and OpenAI adapters), typed tools (Zod) and Pydantic-validated schemas
+      where:
+        - project: Veloveto
+          text: supervisor orchestrating sub-agents (routing, POIs, accommodation, weather) over an MCP server
+        - project: Veloveto
+          text: Pluggable providers (Anthropic and OpenAI adapter), Pydantic structured outputs
+    - name: Security
+      items:
+        - prompt-injection defense (detection, content tagging and delimitation)
+        - input sanitization
+        - role-hijacking prevention
+        - system-prompt leak protection
+        - PII redaction
+        - input and output guardrails
+        - fail-closed safety gate
+        - AWS WAF
+      text: >-
+        prompt-injection defense (detection, content tagging and delimitation), input sanitization, role-hijacking prevention, system-prompt leak protection, PII redaction, input and output guardrails, fail-closed safety gate, AWS WAF
+      where:
+        - project: HubKonnect
+          text: >-
+            Input Security (Input Sanitization, Prompt Injection Detection, Role Hijacking Prevention, System Prompt Leak Protection), Output
+            Security (PII Redaction, Unsafe Request Detection, Response Validation, Output Guardrails)
+        - project: Veloveto
+          text: claim checks and fail-closed safety gate; content tagging and delimitation against prompt injection
+    - name: Governance
+      items:
+        - human approval for write actions
+        - admin approval workflow
+        - role-based permissions
+        - tenant isolation
+        - prompt and schema versioning
+        - cost budget caps per tenant
+      text: >-
+        human approval for write actions, admin approval workflow, role-based permissions, tenant isolation, prompt and schema versioning, cost budget caps per tenant
+      where:
+        - project: WarehouseAI
+          text: Human approval required for all write actions; role-based permissions and tenant isolation
+        - project: Veloveto
+          text: prompt/schema versioning and admin approval workflow
+    - name: Cloud services
+      items:
+        - AWS (AgentCore Runtime and Gateway, Bedrock, Step Functions, Lambda, OpenSearch, S3)
+        - Azure
+        - Google Cloud
+      text: AWS (AgentCore Runtime and Gateway, Bedrock, Step Functions, Lambda, OpenSearch, S3), Azure, Google Cloud
+      where:
+        - project: HubKonnect
+          text: >-
+            AWS (AgentCore Runtime, AgentCore Gateway, Amazon S3, AWS Step Functions, Amazon OpenSearch, Amazon Bedrock Embedding Models,
+            AWS WAF)
+    - name: Computer vision
+      items:
+        - OpenCV
+        - YOLO
+        - ResNet
+        - Tesseract OCR
+        - CNNs
+        - object detection
+        - image classification
+        - digit recognition
+        - anomaly detection
+        - data augmentation
+        - transfer learning
+      text: >-
+        OpenCV, YOLO, ResNet, Tesseract OCR, CNNs, object detection, image classification, digit recognition, anomaly detection, data augmentation, transfer learning
+    - name: Deep learning and training
+      items:
+        - PyTorch
+        - TensorFlow
+        - scikit-learn
+        - HuggingFace Transformers
+        - multi-GPU training with CUDA
+        - LoRA fine-tuning
+        - RunPod
+        - Jupyter
+        - Colab
+      text: PyTorch, TensorFlow, scikit-learn, HuggingFace Transformers, multi-GPU training with CUDA, LoRA fine-tuning, RunPod, Jupyter, Colab
+    - name: Model deployment
+      items:
+        - ONNX
+        - TensorRT
+        - on-device and offline inference
+      text: ONNX, TensorRT, on-device and offline inference
+    - name: Data and classical ML
+      items:
+        - NumPy
+        - Pandas
+        - predictive analytics
+        - evolutionary algorithms
+        - fuzzy logic
+        - KNIME
+        - Orange
+      text: NumPy, Pandas, predictive analytics, evolutionary algorithms, fuzzy logic, KNIME, Orange
+- id: software-engineering
+  order: 2
+  area: Software engineering
+  hint: 12+ years
+  rows:
+    - name: Languages
+      items:
+        - Python
+        - TypeScript
+        - JavaScript
+        - Java
+      text: Python, TypeScript, JavaScript, Java
+    - name: Backend
+      items:
+        - Django
+        - Django Ninja
+        - FastAPI
+        - Node.js
+        - Express
+        - NestJS
+        - REST
+        - GraphQL
+        - gRPC
+        - Socket.IO
+        - WebSocket
+      text: Django, Django Ninja, FastAPI, Node.js, Express, NestJS; REST, GraphQL, gRPC; Socket.IO, WebSocket
+    - name: Data and messaging
+      items:
+        - PostgreSQL
+        - MySQL
+        - Oracle
+        - Redis
+        - NoSQL
+        - Prisma
+        - Sequelize
+        - Apache Solr
+        - RabbitMQ
+        - Kafka
+      text: PostgreSQL, MySQL, Oracle, Redis, NoSQL, Prisma, Sequelize; Apache Solr; RabbitMQ, Kafka
+    - name: Frontend
+      items:
+        - React
+        - Next.js
+        - Redux Toolkit
+        - RTK Query
+        - Vue.js
+        - Angular
+        - Material UI
+        - shadcn/ui
+        - WebGL
+        - Three.js
+        - Pixi.js
+        - GSAP
+        - Canvas
+        - Electron
+        - web slot games
+      text: >-
+        React, Next.js, Redux Toolkit, RTK Query, Vue.js, Angular, Material UI, shadcn/ui; WebGL, Three.js, Pixi.js, GSAP, Canvas; Electron; web slot games
+    - name: Cloud and DevOps
+      items:
+        - AWS (AgentCore, Bedrock, Lambda, Step Functions, S3, OpenSearch, EC2, API Gateway, RDS, WAF)
+        - Azure
+        - Google Cloud
+        - Hetzner
+        - Terraform/OpenTofu
+        - Docker
+        - GitHub Actions CI/CD
+        - Nginx
+        - Caddy
+      text: >-
+        AWS (AgentCore, Bedrock, Lambda, Step Functions, S3, OpenSearch, EC2, API Gateway, RDS, WAF), Azure, Google Cloud, Hetzner; Terraform/OpenTofu, Docker, GitHub Actions CI/CD, Nginx, Caddy
+    - name: Testing
+      items:
+        - Jest
+        - Vitest
+        - Playwright
+        - Cypress
+        - Selenium
+        - Mocha/Chai
+      text: Jest, Vitest, Playwright, Cypress, Selenium, Mocha/Chai
+    - name: Workflow
+      items:
+        - Git
+        - Agile (Scrum/Kanban)
+        - JIRA
+        - AI-assisted development with Claude
+        - Cursor
+        - Copilot
+        - ChatGPT
+        - Gemini
+      text: Git, Agile (Scrum/Kanban), JIRA; AI-assisted development with Claude, Cursor, Copilot, ChatGPT, Gemini

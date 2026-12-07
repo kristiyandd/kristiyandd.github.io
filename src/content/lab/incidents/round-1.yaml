@@ -1,0 +1,83 @@
+order: 1
+round: Python and problem solving
+items:
+  - symptom: A Python pipeline processes 10 million records and is extremely slow.
+    right: Profile it line by line and read the flamegraph
+    wrong:
+      - Move it to a bigger machine and run it again
+      - Rewrite the whole pipeline in another language
+    parts:
+      - title: How I found it
+        points:
+          - >-
+            Profiled CPU and memory with line-level profilers (cProfile, scalene, py-spy) and flamegraphs to isolate the blocking functions,
+            such as synchronous I/O or non-vectorized CPU loops.
+      - title: What I did
+        points:
+          - Replaced Python for loops with vectorized operations (pandas, polars, numpy).
+          - Moved from single-threaded execution to parallel processing with multiprocessing, or Ray/Dask for distributed compute.
+          - Used async or batched I/O for network calls and DB writes instead of sequential row-by-row queries.
+  - symptom: An API returns duplicate records at random.
+    right: Key every record and keep the seen keys in a fast lookup
+    wrong:
+      - Deduplicate by hand in the client after each call
+      - Retry the call until the duplicates go away
+    parts:
+      - title: When it fits in memory
+        points:
+          - >-
+            Computed unique identifiers (or SHA-256 hashes of the record payload) and kept the seen IDs in a Python set or dict for O(1)
+            lookups.
+      - title: When it does not
+        points:
+          - >-
+            Used a Bloom filter for fast, low-footprint uniqueness checks, followed by exact verification against a key-value store such as
+            Redis.
+  - symptom: ML preprocessing code works locally but crashes on the large production dataset.
+    right: Read the logs to see which kind of failure it is
+    wrong:
+      - Raise the memory limit and redeploy
+      - Wrap the step in try/except and skip the bad rows
+    parts:
+      - title: How I found it
+        points:
+          - Checked container and system logs for out-of-memory errors, unhandled null or NaN edge cases, schema mismatches and timeouts.
+      - title: What I did
+        points:
+          - Sampled the problematic data chunks (or the dead-letter queue) and reproduced the crash locally.
+          - Added defensive data validation with Pydantic or Great Expectations at the key pipeline boundaries.
+          - Processed the data in chunks or streams instead of loading full matrices into memory.
+  - symptom: A dataset does not fit into memory.
+    right: Stream it in chunks or hand it to an out-of-core engine
+    wrong:
+      - Add more RAM to the machine
+      - Downsample until it fits
+    parts:
+      - title: Chunking and streaming
+        points:
+          - >-
+            Iterated over subsets with batch chunking (pandas.read_csv(chunksize=...)) or Polars lazy frames, without loading everything
+            into RAM.
+      - title: Out-of-core engines
+        points:
+          - 'Moved to out-of-core engines: Dask, Apache Spark or DuckDB.'
+      - title: Storage
+        points:
+          - Converted flat CSV and JSON into compressed columnar formats such as Parquet or ORC, so only the needed columns load, lazily.
+  - symptom: An inference API suddenly takes 3 seconds instead of 300 ms.
+    right: Trace one request end to end and see where the time goes
+    wrong:
+      - Move to a larger instance type
+      - Add replicas straight away
+    parts:
+      - title: How I found it
+        points:
+          - >-
+            Used distributed tracing (OpenTelemetry, Datadog) to split latency into API overhead, network, model inference and external
+            dependencies or DB calls.
+          - Watched CPU, GPU utilization, VRAM, queue lengths and garbage-collection pauses on the node.
+      - title: What I checked next
+        points:
+          - >-
+            Whether a recent deployment brought cold starts, unbatched model calls, contention between concurrent requests, or a degraded
+            third-party service.

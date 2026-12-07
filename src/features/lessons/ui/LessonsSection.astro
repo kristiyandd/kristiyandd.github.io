@@ -1,0 +1,16 @@
+---
+import { sectionCopy } from '@shared/content/entries';
+import Section from '@shared/design/Section.astro';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import { Lessons } from './Lessons';
+import { loadLessons } from './loadLessons';
+import './lessons.css';
+
+const section = await sectionCopy('lessons');
+const props = await loadLessons();
+---
+
+<Section id="lessons">
+  <SectionHeading title={section.title} intro={section.intro} />
+  <Lessons client:visible {...props} />
+</Section>

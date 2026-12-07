@@ -1,0 +1,72 @@
+id: search
+byData:
+  - data: Product codes, error codes, IDs, article numbers
+    choice: BM25 on a keyword-analyzed field leads; dense embeddings blur near-identical codes.
+  - data: Users ask in their own words, FAQ or support style
+    choice: Dense embeddings plus a reranker; BM25 misses the synonyms.
+  - data: Internal acronyms and jargon no model has seen
+    choice: BM25 holds up; learned sparse and dense models may not know the terms.
+  - data: In-house jargon with some labelled pairs
+    choice: Fine-tune the embedder or reranker; BM25 covers the gap until then.
+  - data: Queries and documents in different languages
+    choice: Multilingual dense embeddings; BM25 cannot match across languages.
+  - data: A small corpus, thousands of chunks
+    choice: Hybrid search plus a reranker on the top results is enough; skip ColBERT.
+  - data: Millions of chunks and tight memory
+    choice: Sparse plus compressed dense vectors; ColBERT keeps a vector per token.
+  - data: Long, detailed questions
+    choice: A cross-encoder reranker, which reads query and passage together.
+  - data: Short questions over long, answer-like documents
+    choice: HyDE, so the query looks like the documents it should match.
+  - data: Chat follow-ups that depend on earlier turns
+    choice: Query rewriting before any retrieval.
+  - data: Access, tenant or date limits
+    choice: Filters inside the search, not on its results, whatever the retriever.
+howIDecide: >-
+  How I decide: a set of real queries with known answers, recall@k and nDCG@10 for each option, then latency and cost. Chunking often moves
+  recall more than switching retrievers, so it gets tested too.
+groups:
+  - name: Find the candidates
+    items:
+      - tool: BM25
+        used: true
+        useWhen: Exact IDs, codes and rare terms; no GPU and a small budget.
+        skipWhen: Used alone, when users describe the same thing in other words.
+      - tool: OpenSearch neural sparse
+        used: true
+        useWhen: You want keyword-style matching that also expands to related terms, on an index you already run.
+        skipWhen: No budget to run the model over every document, or the jargon is new to it.
+      - tool: Dense embeddings
+        used: true
+        useWhen: Paraphrases, natural-language questions, several languages.
+        skipWhen: Used alone, when exact codes, numbers and names must match.
+      - tool: ColBERT late interaction
+        used: true
+        useWhen: Quality on unfamiliar data matters and queries need token-level matching.
+        skipWhen: 'Memory is tight: a vector per token outweighs one compressed vector per chunk.'
+  - name: Combine the results
+    items:
+      - tool: Reciprocal Rank Fusion
+        used: true
+        useWhen: Two or more retrievers with scores on different scales, and no labelled data to tune weights.
+        skipWhen: One retriever clearly dominates (fusing a weak one can hurt), or labels let you learn weights.
+  - name: Reorder the top results
+    items:
+      - tool: Cohere Rerank
+        used: true
+        useWhen: Top-k precision matters, there is nothing to host, and the data may go to an external API.
+        skipWhen: The latency budget is tight, or no third-party model may see the data.
+      - tool: Qwen3-Reranker
+        used: true
+        useWhen: Self-hosting for privacy or cost, with a GPU available. Smaller sizes for speed, larger for quality.
+        skipWhen: 'No GPU, or the right passage is not in the candidates at all: a reranker cannot fix recall.'
+  - name: Fix the query
+    items:
+      - tool: HyDE
+        used: false
+        useWhen: 'Short questions against long, answer-like documents: embed a drafted answer instead of the question.'
+        skipWhen: Queries carry exact identifiers, or a drafted answer could invent domain facts and steer retrieval off course.
+      - tool: Query rewriting
+        used: false
+        useWhen: Conversational follow-ups such as "and the price?" or vague questions.
+        skipWhen: Queries are already precise; it adds an LLM call to every search.

@@ -1,0 +1,41 @@
+order: 6
+name: Computer vision in the field
+cards:
+  - title: Error analysis decides what to label next
+    problem: One accuracy number hides which errors you make.
+    steps:
+      - text: Measure precision, recall, mAP and IoU
+        ref: vision/Evaluate
+      - text: Read the confusion matrix
+        ref: vision/Evaluate
+      - text: Find the cases the model gets wrong
+        ref: vision/Label
+      - text: Label more of them and retrain
+        ref: vision/Retrain
+    where: Pontech, across the computer-vision models I owned.
+    mission: defect
+  - title: Make the model fit the device
+    problem: A model that runs on a server may not fit a phone or a drone.
+    steps:
+      - text: Train on multi-GPU rigs
+        ref: vision/Train
+      - text: Quantize and prune
+        ref: vision/Optimize
+      - text: Export to ONNX or TensorRT
+        ref: vision/Optimize
+      - text: Deploy to servers, edge devices and Android
+        ref: vision/Deploy
+    where: 'Pontech: models deployed to servers, edge devices and Android. The ČEZ Bulgaria meter reader runs on Android and works offline.'
+  - title: Every threshold is a trade
+    problem: Lower it and you catch more defects with more false alarms. Raise it and defects slip through.
+    steps:
+      - text: Label each sensor reading by defect type
+        ref: anomaly/Define normal
+      - text: Engineer features from the signals
+        ref: anomaly/Features
+      - text: Tune and select the model
+        ref: anomaly/Features
+      - text: Reach a 90% detection rate
+        ref: anomaly/Threshold
+    where: 'Sensata: a 90% defect-detection rate on automotive sensors.'
+    mission: defect

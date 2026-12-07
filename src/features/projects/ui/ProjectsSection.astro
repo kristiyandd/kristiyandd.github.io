@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import { labelsCopy, sectionCopy } from '@shared/content/entries';
+import { byOrder } from '@shared/content/order';
+import MoreLink from '@shared/design/MoreLink.astro';
+import Section from '@shared/design/Section.astro';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import { pathOf } from '@shared/lib/svgPath';
+import { GLYPH_HEIGHT, GLYPH_WIDTH, glyphNodes } from '../domain/flowGlyph';
+import './projects.css';
+
+const [section, projects, more, labelsEntry] = await Promise.all([
+  sectionCopy('projects'),
+  getCollection('projects'),
+  getCollection('moreProjects'),
+  labelsCopy(),
+]);
+const labels = labelsEntry.projects;
+
+interface Props {
+  readonly plain?: boolean;
+  /** Shows only the first projects, without the shorter list, and links to the rest in the full CV. */
+  readonly limit?: number;
+}
+const { plain = false, limit } = Astro.props;
+const shown = projects.sort(byOrder).slice(0, limit);
+---
+
+<Section id="projects" plain={plain}>
+  <SectionHeading title={section.title} intro={limit === undefined ? section.intro : labels.homeIntro} />
+  <ol class="projects m-0 grid list-none gap-4 p-0">
+    {shown.map(({ data: p }, i) => (
+      <li class="plate project grid content-start gap-4 p-7" data-feature={i === 0}>
+        <svg
+          class="glyph"
+          data-hue={i % 6}
+          viewBox={`0 0 ${String(GLYPH_WIDTH)} ${String(GLYPH_HEIGHT)}`}
+          aria-hidden="true"
+        >
+          <path class="glyph-line" d={pathOf(glyphNodes(p.flow.length))} />
+          <path class="glyph-packet" d={pathOf(glyphNodes(p.flow.length))} pathLength="100" />
+          {glyphNodes(p.flow.length).map(([x, y]) => (
+            <circle cx={x} cy={y} r="3.5" />
+          ))}
+        </svg>
+        <header class="grid gap-1 pr-28">
+          <h3 class="m-0 text-[clamp(1.5rem,2.6vw,2.1rem)] leading-tight font-semibold">{p.name}</h3>
+          <p class="m-0 text-sm">{p.role}</p>
+          {p.url ? (
+            <a class="telemetry text-ice hover:text-signal" href={p.url} target="_blank" rel="noopener">
+              {p.urlLabel ?? p.url}
+            </a>
+          ) : null}
+        </header>
+        <p class="m-0">{p.summary}</p>
+        <ol class="flow m-0 flex list-none flex-wrap gap-y-2 p-0" aria-label={labels.flow}>
+          {p.flow.map((stepText) => (
+            <li class="telemetry">{stepText}</li>
+          ))}
+        </ol>
+        {p.systems ? (
+          <section class="grid gap-3" aria-label={labels.systems}>
+            <h4 class="m-0 text-base font-semibold text-fg">{labels.systems}</h4>
+            <ul class="m-0 grid list-none gap-3 p-0 md:grid-cols-2">
+              {p.systems.map((sys) => (
+                <li
+                  class="system grid content-start gap-2 border border-hairline p-4"
+                  data-next={sys.status !== undefined}
+                >
+                  <b class="flex flex-wrap items-baseline gap-x-2 font-semibold text-fg">
+                    {sys.name}
+                    {sys.status ? <small class="telemetry text-flare">{sys.status}</small> : null}
+                  </b>
+                  <p class="m-0 text-sm leading-relaxed">{sys.text}</p>
+                  <ol class="flow m-0 flex list-none flex-wrap gap-y-2 p-0 text-sm" aria-label={labels.flow}>
+                    {sys.flow.map((stepText) => (
+                      <li class="telemetry">{stepText}</li>
+                    ))}
+                  </ol>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        <p class="m-0 border-t border-hairline pt-4">
+          <b class="font-semibold text-fg">{labels.highlight}. </b>
+          {p.highlight}
+        </p>
+      </li>
+    ))}
+  </ol>
+  {limit === undefined ? (
+    <Fragment>
+      <h3 class="mt-14 mb-4 text-2xl font-semibold">{labels.more}</h3>
+      <ul class="m-0 grid list-none gap-3 p-0 md:grid-cols-2 xl:grid-cols-3">
+        {more.sort(byOrder).map(({ data: p }) => (
+          <li class="plate grid content-start gap-1.5 p-5">
+            <b class="font-display text-lg font-semibold text-fg">
+              {p.url ? (
+                <a class="hover:text-signal" href={p.url} target="_blank" rel="noopener">
+                  {p.name}
+                </a>
+              ) : (
+                p.name
+              )}
+            </b>
+            <p class="m-0">{p.summary}</p>
+            <small class="telemetry">{p.role}</small>
+          </li>
+        ))}
+      </ul>
+    </Fragment>
+  ) : (
+    <MoreLink href="/cv/#projects">{labels.all}</MoreLink>
+  )}
+</Section>

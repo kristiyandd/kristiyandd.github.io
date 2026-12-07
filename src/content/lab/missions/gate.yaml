@@ -1,0 +1,72 @@
+order: 4
+'n': '04'
+concept: LLM quality
+title: Publish or block
+time: 2 min
+project: Veloveto
+blurb: A model wrote a tour stage. Catch the false claims before the gate does, then repair it so it can publish.
+idea: >-
+  One model writes and a cheaper one reviews. Deterministic validators check every number against the facts. The gate fails closed: if any
+  check fails or errors, the page is not published.
+steps:
+  - A writer model drafts the text from a fact pack, not from memory.
+  - Validators check every number; a reviewer model checks every claim.
+  - 'The gate fails closed: one failed check and nothing is published.'
+used: >-
+  Veloveto content pipeline: a writer model drafts, a separate reviewer model checks, validators run claim checks, and a fail-closed safety gate sits before
+  publishing. Prompts and schemas are versioned and checked against a golden set.
+goal: Click the sentences you think are wrong, run the checks, then **repair** the draft until the gate **publishes** it.
+win: Blocked once, repaired from the facts, published on the second pass. Nothing unchecked reached readers.
+data:
+  facts:
+    - key: route
+      value: Bolzano → Trento on the Adige cycle path, mostly flat and car-free
+    - key: distance
+      value: 62 km
+    - key: climb
+      value: 380 m
+    - key: weather
+      value: tomorrow 14 °C, rain from 15:00
+    - key: poi
+      value: 'Castello del Buonconsiglio, Trento: closed on Mondays'
+    - key: train
+      value: Trento → Bolzano every 30 min, bikes allowed
+  known: [62km, 380m, 14°c, '15:00', 30min]
+  draft:
+    - text: Stage 3 follows the Adige cycle path for 62 km, almost all of it away from cars.
+    - text: Expect about 850 m of climbing, most of it on the last stretch into Trento.
+      bad: validator
+      why: 850 m is not in the fact pack (climb = 380 m).
+      fix: There is only 380 m of climbing, spread gently along the valley.
+    - text: Rain is forecast from mid-afternoon, so an early start keeps you dry.
+    - text: In Trento the Castello del Buonconsiglio is open every day, a good reward after the ride.
+      bad: reviewer
+      why: 'Contradicts the fact pack: closed on Mondays.'
+      fix: In Trento the Castello del Buonconsiglio is worth a stop, except on Mondays when it is closed.
+    - text: Trains back to Bolzano run every half hour and take bikes.
+    - text: Locals call it the most beautiful ride in all of Europe.
+      bad: reviewer
+      why: 'Unsupported claim: no source in the fact pack.'
+      fix: Vineyards line the valley floor for most of the way.
+  labels:
+    facts: Fact pack · grounding
+    draft: Draft from the writer model · click to flag
+    check: Run validators + reviewer
+    repair: Repair flagged sentences
+    gate: Gate
+    waiting: Waiting for checks.
+    repaired: Draft repaired. Run the checks again.
+    blocked: Gate · Blocked (fail-closed)
+    passed: Gate · Passed · published
+    passedNote: All figures match the fact pack and the reviewer found no unsupported claims.
+    validator: Validator
+    reviewer: Reviewer
+    validatorLine: 'validator · sentence {n}: unknown figure {figures}'
+    reviewerLine: 'reviewer · sentence {n}: {why}'
+    caughtIt: you caught it
+    missedIt: you missed it
+    falseAlarm: False alarm · this one is supported by the facts
+    rewritten: Rewritten from the fact pack
+    score: 'You caught **{caught} of {total}**{alarms}.'
+    alarmOne: ', with {count} false alarm'
+    alarmMany: ', with {count} false alarms'

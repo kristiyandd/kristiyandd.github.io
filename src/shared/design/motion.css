@@ -1,0 +1,94 @@
+/*
+ * Site-wide motion, all of it decorative progressive enhancement: browsers without a feature, and visitors who
+ * ask for reduced motion, get the same page standing still.
+ */
+
+/* The light that follows a mouse across a panel; its size is registered so it can grow in and out. */
+@property --spot {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plate:hover {
+    --spot: 18rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plate {
+    transition: --spot var(--duration-calm) ease-out;
+  }
+
+  /* The old page lifts away, then the new one rises in, while the top bar and the dock stay where they are. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .topbar {
+    view-transition-name: topbar;
+  }
+
+  .dock {
+    view-transition-name: dock;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out calc(var(--duration-calm) * 0.4) cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in var(--duration-calm) cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--duration-calm) * 0.3) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Each block of a section rises into place as it scrolls into view. */
+    .reveal > * {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    /* A thin line under the top bar that fills as the page is read. */
+    .scroll-progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 41;
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-signal), var(--color-ice));
+      box-shadow: 0 0 10px var(--color-signal);
+      transform-origin: 0 50%;
+      animation: fill-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    translate: 0 -1.5rem;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+    scale: 0.97;
+  }
+}
+
+@keyframes fill-progress {
+  from {
+    scale: 0 1;
+  }
+}

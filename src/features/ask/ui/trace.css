@@ -1,0 +1,130 @@
+/* The trace under an answer: the words searched for, then each scored passage as a split bar. */
+.trace {
+  border-top: 1px solid var(--color-hairline);
+  padding-top: 0.75rem;
+}
+
+.trace-word {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.8rem;
+  padding: 0.15rem 0.45rem;
+  border: 1px solid var(--color-hairline-strong);
+  color: var(--color-fg);
+}
+
+.trace-word[data-dropped='true'] {
+  color: var(--color-mute);
+  text-decoration: line-through;
+  border-style: dashed;
+}
+
+.trace-word[data-added='true'] {
+  color: var(--color-signal);
+  border-color: color-mix(in srgb, var(--color-signal) 45%, transparent);
+}
+
+.trace-row {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(4rem, 1fr) 2.6rem 5.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.trace-source {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-fg);
+}
+
+.trace-bar {
+  display: flex;
+  gap: 2px;
+  height: 0.55rem;
+  background: var(--color-hairline);
+}
+
+/* The two shares differ in pattern as well as colour: keywords solid, spelling striped. */
+.trace-keyword {
+  background: var(--color-signal);
+}
+
+.trace-spelling {
+  background: repeating-linear-gradient(135deg, var(--color-sky) 0 3px, transparent 3px 5px);
+}
+
+.trace-bar > .trace-keyword {
+  width: var(--keyword);
+}
+
+.trace-bar > .trace-spelling {
+  width: var(--spelling);
+}
+
+.trace-score {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  text-align: end;
+  color: var(--color-fg);
+}
+
+.trace-fate {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.75rem;
+  color: var(--color-mute);
+}
+
+.trace-row[data-fate='answer'] .trace-fate {
+  color: var(--color-signal);
+}
+
+.trace-row[data-fate='out'] .trace-bar,
+.trace-row[data-fate='weak'] .trace-bar {
+  opacity: 0.55;
+}
+
+.trace-swatch {
+  display: inline-block;
+  border: 1px solid var(--color-sky);
+  width: 0.7rem;
+  height: 0.7rem;
+  vertical-align: -0.05rem;
+}
+
+@media (width < 40rem) {
+  .trace-row {
+    grid-template-columns: minmax(0, 1fr) 2.6rem 5rem;
+  }
+
+  .trace-bar {
+    grid-column: 1 / -1;
+    order: 4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opening the trace: each bar grows from the left, best passage first. */
+  .trace[open] .trace-bar > span {
+    transform-origin: left;
+    animation: trace-grow var(--duration-calm) var(--ease-orbit) both;
+    animation-delay: calc(var(--n, 0) * 70ms);
+  }
+
+  .trace[open] .trace-row {
+    animation: trace-in var(--duration-calm) ease-out both;
+    animation-delay: calc(var(--n, 0) * 70ms);
+  }
+}
+
+@keyframes trace-grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    translate: -0.5rem 0;
+  }
+}

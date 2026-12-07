@@ -1,0 +1,19 @@
+---
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+
+const [profile, labels] = await Promise.all([profileCopy(), labelsCopy()]);
+---
+
+<ul class="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 xl:grid-cols-4" aria-label={labels.profile.stats}>
+  {profile.stats.map((s) => (
+    <li class="plate grid content-start gap-2 p-5">
+      <b
+        class="font-display text-[clamp(1.8rem,3vw,2.6rem)] leading-none font-semibold text-signal"
+        data-count={s.value}
+      >
+        {s.value}
+      </b>
+      <span class="text-sm">{s.text}</span>
+    </li>
+  ))}
+</ul>

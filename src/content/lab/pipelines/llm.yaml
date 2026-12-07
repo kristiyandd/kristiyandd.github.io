@@ -1,0 +1,38 @@
+name: LLM engineering
+title: LLMs as a production component
+intro: >-
+  The layer under every AI feature: providers, schemas, prompts, cost and safety. Most of this is from the Veloveto content engine, which
+  writes grounded pages in English and German.
+where:
+  - Veloveto
+  - HubKonnect
+insight:
+  title: Two models, two jobs
+  text: >-
+    One model writes and a second one reviews. The reviewer checks claims against the facts instead of writing, and every run records its tokens, cost
+    and latency.
+stages:
+  - name: Providers
+    hard: Tie yourself to one vendor and their outages and price changes become yours.
+    did: >-
+      Pluggable providers: Anthropic plus an OpenAI-compatible adapter. In HubKonnect, routing with model fallbacks across small, large and
+      reasoning models.
+  - name: Prompts as code
+    hard: A prompt edit changes behavior like a code change, but no compiler checks it.
+    did: Versioned prompt rules and schemas, with an admin approval workflow.
+  - name: Structured output
+    hard: Free text breaks the code that has to consume it.
+    did: Native structured outputs validated by Pydantic schemas.
+  - name: Writer + reviewer
+    hard: A model grading its own work misses its own mistakes.
+    did: 'Two-model flow: a writer model drafts, a separate reviewer model checks, deterministic validators run claim checks.'
+    mission: gate
+  - name: Safety gate
+    hard: Half-failed runs tend to publish anyway.
+    did: A fail-closed safety gate, plus content tagging and delimitation against prompt injection.
+  - name: Cost + telemetry
+    hard: Token spend grows quietly until the invoice arrives.
+    did: Versioned pricing and token limits, budget caps, and tokens, cost and latency stored per call. Batch API for bulk runs.
+  - name: Evals
+    hard: Model output drifts with every prompt and model change.
+    did: Golden dataset, eval harness and copy-similarity checks.

@@ -1,0 +1,41 @@
+- order: 1
+  id: timeline
+  page: home
+  nav: Timeline
+  title: Career timeline
+  intro: Every role since my first job in 2014. Pick a role to see the details.
+- order: 2
+  id: deep
+  page: lab
+  nav: Deep dive
+  title: 'Deep dive: the RAG pipeline'
+- order: 3
+  id: lessons
+  page: lab
+  nav: Lessons
+  title: Lessons from the systems I built
+  intro: One idea per card, each from a system I built. Pick a lesson, then use the arrows to move between cards.
+- order: 4
+  id: experience
+  page: cv
+  nav: Experience
+  title: Experience
+  intro: Employers and roles, as in my CV. Client and product work is under projects.
+- order: 5
+  id: projects
+  page: home
+  nav: Projects
+  title: Projects
+  intro: What I built, with the stack. The first six show how data moves through each system.
+- order: 6
+  id: skills
+  page: home
+  nav: Skills
+  title: Skills
+  intro: 'AI and machine learning for 8+ years: computer vision since 2018, generative AI since 2023, LLM agents since 2024.'
+- order: 7
+  id: play
+  page: lab
+  nav: Play
+  title: Play with the ideas I work with
+  intro: Five short missions, each built around a technique from my real projects. Pick one and it runs right here.

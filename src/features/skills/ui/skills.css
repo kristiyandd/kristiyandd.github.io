@@ -1,0 +1,48 @@
+.cs-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.5rem;
+}
+
+.cs-cell {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    opacity var(--duration-calm),
+    border-color var(--duration-quick);
+}
+
+.cs-cell:hover,
+.cs-cell:focus-visible,
+.cs-cell[data-state='on'] {
+  border-color: var(--color-hairline);
+}
+
+.cs-cell[data-state='off'] {
+  opacity: 0.4;
+}
+
+.cs-lines line {
+  stroke: var(--color-signal);
+  stroke-opacity: 0.35;
+  transition: stroke-opacity var(--duration-calm);
+}
+
+.cs-cell[data-state='on'] .cs-lines line {
+  stroke-opacity: 0.9;
+}
+
+.cs-star {
+  fill: var(--color-white);
+  filter: drop-shadow(0 0 4px var(--color-signal)) drop-shadow(0 0 9px var(--color-signal));
+}
+
+.cs-star:hover {
+  fill: var(--color-signal);
+}

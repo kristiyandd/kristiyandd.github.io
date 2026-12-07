@@ -1,0 +1,23 @@
+title: Does multi-agent pay for your task?
+gains:
+  - Parts can run in parallel and the wait matters
+  - A subtask reads far more than it returns
+  - Most of the work fits a cheaper model
+  - Narrower prompts with fewer tools would cut wrong calls and retries
+  - It runs offline and an error is expensive
+against:
+  - Each step waits on the one before
+  - The tasks are short, with little context
+  - There is a hard limit on budget or time
+codeItem: Code can solve it deterministically
+conflict:
+  gain: Parts can run in parallel and the wait matters
+  against: Each step waits on the one before
+  note: 'Check the parallel item: steps that wait on each other cannot run at once.'
+verdicts:
+  code: Use code for this. It is cheaper and more predictable than an agent.
+  empty: Tick what is true for your task.
+  single: Stay with one agent. The overhead will likely cost more than you gain.
+  borderline: Borderline. Build one agent first, then test the split on real tasks.
+  pays: Likely pays off. Measure tokens, time and errors against a single agent before you commit.
+  weak: One gain rarely covers the overhead. Start with one agent and measure.

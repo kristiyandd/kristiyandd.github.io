@@ -1,0 +1,28 @@
+---
+import { sectionCopy } from '@shared/content/entries';
+import Section from '@shared/design/Section.astro';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import { DeepDive } from './DeepDive';
+import { loadDeepDive } from './loadDeepDive';
+import './deep.css';
+
+const section = await sectionCopy('deep');
+const { intro, where, insight, ...props } = await loadDeepDive();
+---
+
+<Section id="deep">
+  <SectionHeading title={section.title} intro={intro}>
+    <ul class="telemetry m-0 flex list-none flex-wrap gap-2 p-0">
+      {where.map((w) => (
+        <li class="border border-hairline px-2.5 py-1">{w}</li>
+      ))}
+    </ul>
+  </SectionHeading>
+  <DeepDive client:visible {...props} />
+  {insight ? (
+    <aside class="plate mt-6 grid gap-2 p-7">
+      <h3 class="m-0 text-2xl font-semibold">{insight.title}</h3>
+      <p class="m-0 max-w-[70ch]">{insight.text}</p>
+    </aside>
+  ) : null}
+</Section>

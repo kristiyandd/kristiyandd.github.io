@@ -1,0 +1,18 @@
+---
+import { sectionCopy } from '@shared/content/entries';
+import Section from '@shared/design/Section.astro';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import { MISSIONS_ANCHOR } from '@shared/state/missions';
+import { Missions } from './Missions';
+import { loadMissions } from './loadMissions';
+import './missions.css';
+
+const section = await sectionCopy(MISSIONS_ANCHOR);
+const props = await loadMissions();
+---
+
+<Section id={MISSIONS_ANCHOR}>
+  <SectionHeading title={section.title} intro={section.intro} />
+  <Missions client:visible {...props} />
+  <slot />
+</Section>

@@ -1,0 +1,153 @@
+/* Shared interactive controls: tabs, panels, meters, buttons, choices and results used by every feature. */
+
+.tab {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-hairline-strong);
+  background: none;
+  color: var(--color-mute);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+/* A framed area inside a game. */
+.g-panel {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-hairline);
+  background: rgb(2 10 24 / 0.45);
+}
+
+/* A small caption above a value or control. */
+.g-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--color-dim);
+}
+
+/* A horizontal meter; set --value from 0 to 1 and optionally --tone. */
+.g-meter {
+  height: 0.3rem;
+  background: var(--color-hairline);
+}
+
+.g-meter::after {
+  content: '';
+  display: block;
+  width: calc(var(--value, 0) * 100%);
+  height: 100%;
+  background: var(--tone, var(--color-signal));
+  transition: width var(--duration-calm);
+}
+
+.g-button {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--color-hairline-strong);
+  background: none;
+  color: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  cursor: pointer;
+}
+
+.g-button:hover:not(:disabled) {
+  border-color: var(--color-signal);
+}
+
+.g-button[data-primary='true'] {
+  border-color: var(--color-signal);
+  background: var(--color-signal);
+  color: var(--color-void);
+}
+
+.g-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* A selectable row or chip: set aria-pressed for the selected state, data-state for good / bad results. */
+.g-choice {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-hairline);
+  background: rgb(6 20 41 / 0.5);
+  color: var(--color-fg);
+  text-align: left;
+  cursor: pointer;
+}
+
+.g-choice[aria-pressed='true'] {
+  border-color: var(--color-signal);
+  background: rgb(94 230 240 / 0.07);
+}
+
+.g-choice[data-state='bad'] {
+  border-color: var(--color-flare);
+  background: rgb(255 181 71 / 0.08);
+}
+
+.g-choice[data-state='good'] {
+  border-color: var(--color-lane-ml);
+}
+
+/* A result line: data-state="good" or "bad". */
+.g-out {
+  padding: 0.75rem 1rem;
+  border-left: 2px solid var(--color-hairline-strong);
+  background: rgb(2 10 24 / 0.45);
+  color: var(--color-fg);
+}
+
+.g-out[data-state='good'] {
+  border-color: var(--color-lane-ml);
+}
+
+.g-out[data-state='bad'] {
+  border-color: var(--color-flare);
+}
+
+.g-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-fg);
+  cursor: pointer;
+}
+
+.g-switch input {
+  accent-color: var(--color-signal);
+}
+
+/* A selectable tile: a card-like button. Selected via aria-pressed or aria-current. */
+.tile {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--color-hairline);
+  background: rgb(6 20 41 / 0.55);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-quick),
+    background var(--duration-quick);
+}
+
+.tile:hover {
+  border-color: var(--color-hairline-strong);
+}
+
+.tile[aria-pressed='true'],
+.tile[aria-current='true'] {
+  border-color: var(--color-signal);
+  background: rgb(94 230 240 / 0.07);
+}

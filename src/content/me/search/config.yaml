@@ -1,0 +1,283 @@
+fallbackTopic: Full-stack and cloud
+topics:
+  - name: LLM and agents
+    words:
+      - llm
+      - agent
+      - agents
+      - langgraph
+      - langchain
+      - claude
+      - bedrock
+      - agentcore
+      - prompt
+      - planner
+      - supervisor
+      - mcp
+      - multi-agent
+      - guardrails
+      - judge
+      - sonnet
+      - haiku
+      - openai
+      - crewai
+      - llamaindex
+      - strands
+      - injection
+      - generator
+      - reviewer
+      - eval
+      - golden
+      - tool
+      - observability
+      - telemetry
+      - governance
+      - security
+      - interoperability
+      - pii
+      - gemini
+      - groq
+  - name: RAG and search
+    words:
+      - rag
+      - retrieval
+      - hybrid
+      - faiss
+      - weaviate
+      - opensearch
+      - bm25
+      - embeddings
+      - embedding
+      - pgvector
+      - vector
+      - colbert
+      - solr
+      - search
+      - reranking
+      - mmr
+      - chunking
+      - indexing
+      - knowledge
+  - name: Computer vision
+    words:
+      - vision
+      - yolo
+      - cnn
+      - cnns
+      - detection
+      - image
+      - images
+      - camera
+      - cuda
+      - gpu
+      - insulators
+      - drone
+      - digits
+      - meter
+      - opencv
+      - resnet
+      - tesseract
+      - ocr
+      - diffusion
+      - detectron2
+      - r-cnn
+      - ssd
+      - mixed
+      - labeling
+  - name: Anomaly and quality
+    words:
+      - anomaly
+      - defect
+      - defects
+      - sensor
+      - sensors
+      - drift
+      - fraud
+      - outlier
+      - quality
+      - inspection
+      - flashover
+      - cracks
+      - monitoring
+      - confusion
+      - error
+  - name: Forecasting and ML
+    words:
+      - forecast
+      - forecasting
+      - regression
+      - predicting
+      - predictive
+      - solar
+      - loss
+      - losses
+      - weather
+      - scikit-learn
+      - pandas
+      - numpy
+      - knime
+      - orange
+      - evolutionary
+      - fuzzy
+      - hyperparameter
+      - feature
+  - name: Full-stack and cloud
+    words:
+      - django
+      - next
+      - react
+      - java
+      - kafka
+      - aws
+      - terraform
+      - opentofu
+      - docker
+      - api
+      - apis
+      - microservices
+      - web3
+      - postgresql
+      - nestjs
+      - graphql
+      - electron
+      - frontend
+      - backend
+      - hetzner
+      - ci
+      - typescript
+      - wallet
+      - e-commerce
+synonyms:
+  cv: vision
+  vision: vision camera image detection cnn yolo
+  production: production deployment deployed monitoring
+  agent: agents langgraph
+  agents: agent langgraph multi-agent
+  aws: aws bedrock agentcore
+  migration: migration backlog converts
+  fine: lora fine-tuning
+  tuning: lora fine-tuning hyperparameter
+  evals: eval judge golden harness
+  guardrails: guardrails injection security pii
+  mobile: android mobile offline
+  forecasting: forecast forecasting regression predicting
+  rag: rag retrieval hybrid embeddings
+  search: search hybrid bm25 solr
+  gpu: gpu cuda multi-gpu
+  anomaly: anomaly defect drift
+stopwords:
+  - has
+  - he
+  - the
+  - to
+  - in
+  - 'on'
+  - of
+  - and
+  - a
+  - any
+  - did
+  - does
+  - do
+  - you
+  - with
+  - models
+  - experience
+  - what
+  - have
+  - your
+  - for
+  - is
+jdSynonyms:
+  k8s: kubernetes
+  js: javascript
+  ts: typescript
+  postgres: postgresql
+  nodejs: node
+  genai: generative
+jdStopwords:
+  - years
+  - based
+  - year
+  - experience
+  - experienced
+  - strong
+  - excellent
+  - hands-on
+  - building
+  - build
+  - built
+  - similar
+  - or
+  - as
+  - solid
+  - proven
+  - knowledge
+  - understanding
+  - ability
+  - able
+  - skills
+  - skill
+  - good
+  - great
+  - deep
+  - plus
+  - etc
+  - using
+  - use
+  - work
+  - working
+  - familiarity
+  - familiar
+  - including
+  - requirements
+  - responsibilities
+  - qualifications
+  - preferred
+  - required
+  - must
+  - nice
+  - bonus
+  - ideal
+  - candidate
+  - role
+  - team
+  - teams
+  - we
+  - our
+  - will
+  - about
+  - looking
+  - join
+  - senior
+  - engineer
+  - engineers
+  - developer
+  - least
+  - minimum
+  - background
+  - track
+  - record
+  - demonstrated
+  - practical
+  - professional
+  - environment
+  - environments
+  - other
+  - such
+  - like
+  - related
+  - the
+  - to
+  - in
+  - of
+  - on
+  - an
+  - be
+  - are
+  - who
+  - can
+  - into
+  - from
+  - at
+  - by

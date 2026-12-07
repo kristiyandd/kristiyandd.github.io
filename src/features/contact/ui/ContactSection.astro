@@ -1,0 +1,89 @@
+---
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+import Section from '@shared/design/Section.astro';
+
+const [profile, labelsEntry] = await Promise.all([profileCopy(), labelsCopy()]);
+const { contact, footer } = profile;
+const labels = labelsEntry.contact;
+const key = 'telemetry inline-flex items-center gap-2 border px-4 py-2.5';
+
+interface Props {
+  readonly plain?: boolean;
+}
+const { plain = false } = Astro.props;
+---
+
+<Section id="contact" plain={plain}>
+  <div class="plate grid gap-6 p-8 md:p-12">
+    <h2 class="m-0 max-w-[20ch] text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.05] font-semibold">{contact.heading}</h2>
+    <p class="m-0 max-w-[56ch] text-lg">{contact.text}</p>
+    <div class="flex flex-wrap items-center gap-3">
+      <code class="telemetry border border-hairline px-4 py-2.5 text-fg select-all">{contact.email}</code>
+      <a
+        class={`${key} border-signal bg-signal text-void hover:bg-ice`}
+        href={contact.booking}
+        target="_blank"
+        rel="noopener"
+      >
+        {labels.book}
+      </a>
+      <button
+        type="button"
+        class={`${key} border-hairline-strong text-fg hover:border-signal`}
+        data-copy={contact.email}
+        data-done={labels.copied}
+      >
+        <span>{labels.copy}</span>
+      </button>
+      <a
+        class={`${key} border-hairline-strong text-fg hover:border-signal`}
+        href={contact.linkedin}
+        target="_blank"
+        rel="noopener"
+      >
+        {labels.linkedin}
+      </a>
+      <a
+        class={`${key} border-hairline-strong text-fg hover:border-signal`}
+        href={contact.github}
+        target="_blank"
+        rel="noopener"
+      >
+        {labels.github}
+      </a>
+    </div>
+    <p class="m-0">
+      <a class="text-ice underline decoration-hairline-strong underline-offset-4 hover:text-signal" href="/cv/">
+        {contact.glanceLink}
+      </a>
+    </p>
+  </div>
+  <footer class="telemetry mt-12 pb-10 text-center">{footer}</footer>
+</Section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const label = button.querySelector('span');
+    const original = label?.textContent ?? '';
+    let timer = 0;
+    button.addEventListener('click', () => {
+      const text = button.dataset['copy'] ?? '';
+      navigator.clipboard
+        .writeText(text)
+        .then(() => {
+          if (label) {
+            label.textContent = button.dataset['done'] ?? original;
+          }
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            if (label) {
+              label.textContent = original;
+            }
+          }, 1600);
+        })
+        .catch((err: unknown) => {
+          console.warn('Clipboard unavailable; the address stays selectable', err);
+        });
+    });
+  });
+</script>

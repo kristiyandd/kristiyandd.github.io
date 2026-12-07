@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import { ContactSection } from '@features/contact';
+import { Education, JobList } from '@features/experience';
+import { Stats } from '@features/profile';
+import { ProjectsSection } from '@features/projects';
+import { SkillsSection } from '@features/skills';
+import { TimelineChart } from '@features/timeline';
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import Base from '../layouts/Base.astro';
+
+const [profileEntry, labelsEntry, sections] = await Promise.all([
+  profileCopy(),
+  labelsCopy(),
+  getCollection('sections'),
+]);
+const p = profileEntry;
+const labels = labelsEntry;
+const navOf = (id: string) => sections.find((s) => s.data.id === id)?.data.nav ?? id;
+const nav = [
+  { id: 'about', label: labels.cv.about },
+  { id: 'experience', label: navOf('experience') },
+  { id: 'projects', label: navOf('projects') },
+  { id: 'skills', label: navOf('skills') },
+  { id: 'education', label: labels.experience.education },
+  { id: 'contact', label: labels.cv.contact },
+];
+const key = 'telemetry flex items-center justify-center border px-3 py-2.5';
+---
+
+<Base title={`${p.name}, ${labels.cv.title}`} description={p.summary} path="cv/">
+  <div class="gutter mx-auto grid max-w-[84rem] gap-10 py-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
+    <aside class="plate grid content-start gap-5 self-start p-6 lg:sticky lg:top-6">
+      <p class="telemetry m-0 flex items-center gap-2 text-fg">
+        <span class="size-2 rounded-full bg-signal" aria-hidden="true"></span>
+        {p.availability}
+      </p>
+      <h1 class="m-0 text-4xl leading-tight font-semibold">{p.name}</h1>
+      <p class="m-0 text-ice">{p.role}</p>
+      <dl class="m-0 grid gap-2 border-y border-hairline py-3">
+        {p.facts.map((f) => (
+          <div class="flex justify-between gap-4 text-sm">
+            <dt>{f.label}</dt>
+            <dd class="m-0 text-right font-medium text-fg">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <nav aria-label={labels.cv.nav}>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0 lg:grid lg:gap-1">
+          {nav.map((n) => (
+            <li>
+              <a class="telemetry block px-2 py-1.5 text-fg hover:text-signal" href={`#${n.id}`}>
+                {n.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="grid gap-2">
+        <a class={`${key} border-signal bg-signal text-void`} href={p.contact.booking} target="_blank" rel="noopener">
+          {labels.contact.book}
+        </a>
+        <a class={`${key} border-hairline-strong text-fg hover:border-signal`} href="/">
+          {labels.cv.back}
+        </a>
+      </div>
+    </aside>
+    <main class="min-w-0">
+      <section id="about" class="scroll-mt-6 pb-12">
+        <SectionHeading title={labels.cv.about} intro={p.summary} />
+        <Stats />
+      </section>
+      <section id="experience" class="scroll-mt-6 py-12">
+        <SectionHeading title={navOf('experience')} />
+        <div class="mb-6">
+          <TimelineChart mode="links" />
+        </div>
+        <JobList anchors />
+      </section>
+      <ProjectsSection plain />
+      <SkillsSection plain constellations={false} />
+      <section id="education" class="scroll-mt-6 py-12">
+        <SectionHeading title={labels.experience.education} />
+        <Education />
+      </section>
+      <ContactSection plain />
+    </main>
+  </div>
+</Base>

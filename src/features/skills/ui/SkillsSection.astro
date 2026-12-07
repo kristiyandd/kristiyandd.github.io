@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import { labelsCopy, sectionCopy } from '@shared/content/entries';
+import { byOrder } from '@shared/content/order';
+import MoreLink from '@shared/design/MoreLink.astro';
+import Section from '@shared/design/Section.astro';
+import SectionHeading from '@shared/design/SectionHeading.astro';
+import { layoutConstellation } from '../domain/constellation';
+import { Constellations } from './Constellations';
+import './skills.css';
+
+const [section, skills, labelsEntry] = await Promise.all([
+  sectionCopy('skills'),
+  getCollection('skills'),
+  labelsCopy(),
+]);
+const areas = skills.sort(byOrder).map(({ data }) => data);
+const skyAreas = areas.map((a) => ({
+  area: a.area,
+  rows: a.rows.map((row, i) => ({ ...row, sky: layoutConstellation(row.items, i * 31 + 11) })),
+}));
+
+interface Props {
+  readonly plain?: boolean;
+  /** Shows the interactive constellations above the lists. */
+  readonly constellations?: boolean;
+  /** Shows the skill lists; without them the section links to the lists in the full CV. */
+  readonly lists?: boolean;
+}
+const { plain = false, constellations = true, lists = true } = Astro.props;
+---
+
+<Section id="skills" plain={plain}>
+  <SectionHeading title={section.title} intro={section.intro} />
+  {constellations ? (
+    <Constellations
+      client:visible
+      areas={skyAreas}
+      caption={labelsEntry.skills.caption}
+      areasLabel={labelsEntry.skills.areas}
+    />
+  ) : null}
+  {lists ? null : <MoreLink href="/cv/#skills">{labelsEntry.skills.all}</MoreLink>}
+  {(lists ? areas : []).map((a) => (
+    <section class="mt-12">
+      <h3 class="m-0 mb-4 flex flex-wrap items-baseline gap-x-3 text-2xl font-semibold">
+        {a.area}
+        <small class="telemetry font-normal">{a.hint}</small>
+      </h3>
+      <dl class="m-0 grid gap-3 md:grid-cols-2">
+        {a.rows.map((row) => (
+          <div class="plate grid content-start gap-3 p-5">
+            <dt class="font-semibold text-fg">{row.name}</dt>
+            <dd class="m-0">
+              <ul class="m-0 flex list-none flex-wrap gap-1.5 p-0">
+                {row.items.map((item) => (
+                  <li class="telemetry border border-hairline px-2 py-1 text-fg">{item}</li>
+                ))}
+              </ul>
+            </dd>
+            {row.where ? (
+              <dd class="m-0">
+                <ul class="m-0 grid list-none gap-1.5 p-0 text-sm leading-relaxed text-dim">
+                  {row.where.map((use) => (
+                    <li>
+                      <span class="font-semibold text-fg">{use.project}:</span> {use.text}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            ) : null}
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))}
+</Section>

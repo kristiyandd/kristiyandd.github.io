@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import { ContactSection } from '@features/contact';
+import { DeepDiveSection } from '@features/deep-dive';
+import { LessonsSection } from '@features/lessons';
+import { MissionControlSection } from '@features/mission-control';
+import { MissionsSection } from '@features/missions';
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+import { railOf } from '@shared/content/order';
+import Base from '../layouts/Base.astro';
+
+const [profile, labels, sections] = await Promise.all([profileCopy(), labelsCopy(), getCollection('sections')]);
+const { lab } = labels;
+const rail = railOf(sections, 'lab', { id: 'top', nav: lab.kicker }, { id: 'contact', nav: labels.nav.contact });
+---
+
+<Base title={`${profile.name}, ${lab.kicker}`} description={lab.description} path="lab/" sections={rail}>
+  <main>
+    <header id="top" class="gutter mx-auto grid max-w-[92rem] scroll-mt-16 gap-4 pt-24 pb-4 xl:pl-44">
+      <p class="telemetry m-0 flex items-center gap-2 text-signal">
+        <span class="size-2 rounded-full bg-signal" aria-hidden="true"></span>
+        {lab.kicker}
+      </p>
+      <h1 class="m-0 max-w-[18ch] text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.98] font-semibold">{lab.title}</h1>
+      <p class="m-0 max-w-[58ch] text-[1.05rem]">{lab.intro}</p>
+    </header>
+    <DeepDiveSection />
+    <LessonsSection />
+    <MissionsSection>
+      <MissionControlSection />
+    </MissionsSection>
+    <ContactSection />
+  </main>
+</Base>

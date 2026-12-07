@@ -1,0 +1,12 @@
+---
+import { Trajectory } from './Trajectory';
+import { loadTimeline } from './loadTimeline';
+import './trajectory.css';
+
+interface Props {
+  readonly mode: 'detail' | 'links';
+}
+const timeline = await loadTimeline(Astro.props.mode);
+---
+
+<Trajectory client:visible {...timeline} />

@@ -1,0 +1,106 @@
+/* The job match: a ring for the overall fit and one row per requirement, coloured by how well the CV covers it. */
+[data-fit='strong'] {
+  --level: var(--color-signal);
+}
+
+[data-fit='partial'] {
+  --level: var(--color-ice);
+}
+
+[data-fit='gap'] {
+  --level: var(--color-flare);
+}
+
+.fit-ring {
+  width: 5.5rem;
+  height: 5.5rem;
+  flex-shrink: 0;
+}
+
+.fit-track,
+.fit-arc {
+  fill: none;
+  stroke-width: 7;
+}
+
+.fit-track {
+  stroke: var(--color-hairline);
+}
+
+.fit-arc {
+  stroke: var(--level);
+  stroke-linecap: butt;
+  stroke-dasharray: calc(var(--pct) * 1px) 100px;
+  rotate: -90deg;
+  transform-origin: 50px 50px;
+  filter: drop-shadow(0 0 6px var(--level));
+}
+
+.fit-value {
+  fill: var(--color-fg);
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+}
+
+.match-level {
+  color: var(--level);
+}
+
+.match-row {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-hairline);
+  border-left: 2px solid var(--level);
+  background: color-mix(in srgb, var(--color-void) 60%, transparent);
+}
+
+.match-meter {
+  display: block;
+  height: 3px;
+  background: var(--color-hairline);
+}
+
+.match-meter > span {
+  display: block;
+  height: 100%;
+  width: calc(var(--fit) * 100%);
+  background: var(--level);
+  box-shadow: 0 0 8px var(--level);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fit-arc {
+    animation: fit-fill calc(var(--duration-calm) * 2) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .match-row {
+    animation: row-in var(--duration-calm) ease-out both;
+    animation-delay: calc(var(--i, 0) * var(--duration-quick) / 2);
+  }
+
+  .match-meter > span {
+    transform-origin: left;
+    animation: meter-grow var(--duration-calm) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * var(--duration-quick) / 2 + var(--duration-quick));
+  }
+}
+
+@keyframes fit-fill {
+  from {
+    stroke-dasharray: 0 100px;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes meter-grow {
+  from {
+    scale: 0 1;
+  }
+}

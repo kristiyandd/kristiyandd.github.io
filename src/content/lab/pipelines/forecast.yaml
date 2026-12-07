@@ -1,0 +1,21 @@
+name: Regression + forecasting
+title: Regression and forecasting
+intro: 'Predicting numbers rather than labels: how much a power grid loses, and how much a solar plant will produce tomorrow.'
+where:
+  - Pontech
+stages:
+  - name: Grid-loss cost
+    hard: Losses depend on load, weather and the network itself.
+    did: Regression models predicting the cost of electricity losses in the power grid.
+  - name: Solar output
+    hard: Output follows the weather, which is itself a forecast.
+    did: Forecasts of solar panel output from weather data with Python, Pandas and weather APIs.
+  - name: Methods
+    hard: The best model is often the one people can explain.
+    did: >-
+      Regression models for grid-loss cost and solar output. My classical ML toolkit at Pontech: predictive analytics, stochastic methods,
+      fuzzy logic, evolutionary algorithms, scikit-learn, KNIME and Orange.
+    mission: neuron
+  - name: Report
+    hard: A forecast nobody trusts is not used.
+    did: Charts and model reports with NumPy, Pandas and Matplotlib; I also structured and presented products and ideas for sales pitches.

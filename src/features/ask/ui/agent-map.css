@@ -1,0 +1,327 @@
+.agent-map {
+  --trace: var(--color-signal);
+}
+
+.agent-map {
+  container-type: inline-size;
+}
+
+.agent-map[data-mood='think'] {
+  --trace: var(--color-lane-genai);
+}
+
+.agent-map[data-mood='speak'] {
+  --trace: var(--color-ice);
+}
+
+.agent-map[data-mood='alert'] {
+  --trace: var(--color-flare);
+}
+
+.agent-map[data-paused='true'] * {
+  /* Beats every mood rule's animation shorthand, which would otherwise reset the play state to running. */
+  animation-play-state: paused !important;
+}
+
+.board-ring {
+  fill: none;
+  stroke: var(--color-hairline);
+  stroke-dasharray: 2 6;
+}
+
+.stub path,
+.trace-line {
+  fill: none;
+  stroke: var(--color-hairline-strong);
+  stroke-width: 1.5;
+}
+
+.stub circle {
+  fill: var(--color-deep);
+  stroke: var(--color-hairline-strong);
+}
+
+.trace-packet {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 100;
+  opacity: 0.55;
+}
+
+.trace-node {
+  fill: var(--color-deep);
+  stroke: var(--color-ice);
+  stroke-width: 2;
+}
+
+.trace[data-active='true'] .trace-line {
+  stroke: var(--trace);
+  stroke-opacity: 0.55;
+  filter: drop-shadow(0 0 4px var(--trace));
+}
+
+.trace[data-active='true'] .trace-packet {
+  opacity: 1;
+  stroke-dasharray: 10 40;
+}
+
+.trace[data-active='true'] .trace-node {
+  fill: var(--trace);
+  stroke: var(--trace);
+  filter: drop-shadow(0 0 8px var(--trace));
+}
+
+@keyframes packet {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.chip-pin line {
+  stroke: var(--color-hairline-strong);
+  stroke-width: 2;
+}
+
+.chip-body {
+  fill: var(--color-ink);
+  stroke: var(--trace);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--trace) 45%, transparent));
+}
+
+.chip-die {
+  fill: var(--color-void);
+  stroke: var(--color-hairline-strong);
+}
+
+.chip-link line {
+  stroke: var(--trace);
+  stroke-opacity: 0.25;
+}
+
+/* One dash shorter than the link and a gap longer than it, so a single spark crosses and leaves. */
+.chip-link .chip-spark {
+  stroke: var(--trace);
+  stroke-opacity: 1;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 14 200;
+  stroke-dashoffset: 20;
+}
+
+.chip-neuron {
+  fill: var(--trace);
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.chip-scan {
+  stroke: var(--trace);
+  stroke-width: 1;
+  opacity: 0;
+}
+
+.board-ring,
+.board-sweep {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+
+.board-ring-inner {
+  stroke-dasharray: 1 12;
+  opacity: 0.7;
+}
+
+.board-sweep {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 2;
+  stroke-dasharray: 0 100;
+  opacity: 0.6;
+}
+
+.trace-return {
+  fill: none;
+  stroke: var(--color-fg);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 4 96;
+  opacity: 0;
+}
+
+.trace-halo {
+  fill: none;
+  stroke: var(--trace);
+  stroke-width: 1.5;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes fire {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes spark {
+  0% {
+    stroke-dashoffset: 20;
+  }
+
+  45%,
+  100% {
+    stroke-dashoffset: -110;
+  }
+}
+
+@keyframes scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+
+  15%,
+  85% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(84px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+
+@keyframes back {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.chip-glow {
+  fill: var(--trace);
+  opacity: 0.18;
+  filter: blur(28px);
+}
+
+.passage {
+  fill: var(--color-ice);
+  opacity: 0.4;
+}
+
+/* The retriever is reading the CV: the memory ring lights up. */
+.agent-map[data-active-agent='retriever'] .passage {
+  fill: var(--color-flare);
+  opacity: 0.85;
+}
+
+.agent {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  row-gap: 0.15rem;
+  transform: translate(-50%, 0.9rem);
+  pointer-events: none;
+  text-align: center;
+}
+
+.agent[data-side='above'] {
+  transform: translate(-50%, calc(-100% - 0.9rem));
+}
+
+.agent-name {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--color-hairline);
+  background: rgb(2 10 24 / 0.75);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--color-fg);
+  white-space: nowrap;
+}
+
+.agent-status {
+  padding: 0 0.45rem;
+  background: rgb(2 10 24 / 0.75);
+  /* Centred on a node 17.5% in from the edge, so at most 35% of the map wide. */
+  max-width: min(12rem, 34cqw);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--color-signal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent[data-side='above'] .agent-status {
+  order: -1;
+}
+
+.agent[data-active='true'] .agent-name {
+  border-color: var(--color-signal);
+}
+
+.pulse {
+  box-shadow: 0 0 0 0 rgb(94 230 240 / 0.6);
+}
+
+@keyframes pulse {
+  to {
+    box-shadow: 0 0 0 10px rgb(94 230 240 / 0);
+  }
+}
+
+@media (max-width: 639px) {
+  .agent-status {
+    display: none;
+  }
+}

@@ -1,0 +1,114 @@
+deep:
+  hint: Click a stage, or use the arrow keys.
+  trace: Follow the example question
+  stop: Stop the trace
+  stageOf: 'stage {n} of {total}'
+  how: What happens
+  example: In the example
+  hard: The bottleneck
+  did: What I built
+  terms: Terms used here
+  mission: This stage has a mission you can play.
+  play: Play it
+  stages: Pipeline stages
+  missionMark: Has a playable mission
+lessons:
+  lesson: Lesson
+  cards: cards
+  brand: KD
+  kicker: AI lessons
+  whereDefault: Where I did it
+  footerLeft: From the systems I built
+  footerRight: Kristiyan Dimitrov
+  play: Play the mission
+  incident: Open in Mission control
+  previous: Previous card
+  next: Next card
+  hard: The hard part
+  did: What I did
+  problem: The problem
+  storyLabel: Lesson cards. Use the arrow keys to move between cards.
+  stop: Stop auto-play
+  roledescription: lesson cards
+alternatives:
+  summary: 'Beyond BM25: the right tool for the data'
+  byData: Pick by your data
+  useWhen: Use when
+  skipWhen: Skip when
+  used: Used
+checklist:
+  gains: What you would gain
+  against: What works against it
+projects:
+  highlight: Highlight
+  flow: How data moves
+  systems: AI systems
+  more: More projects
+  homeIntro: Selected projects, with the stack and how data moves through each system.
+  all: All projects in the full CV
+profile:
+  stats: Key numbers
+experience:
+  education: Education
+contact:
+  book: Book a call
+  copy: Copy email
+  copied: Copied
+  linkedin: LinkedIn
+  github: GitHub
+skills:
+  caption: Point at or tap a constellation to read it. Every star is a skill from my CV.
+  areas: Skill area
+  all: All skill lists in the full CV
+missions:
+  mission: Mission
+  idea: The idea
+  how: How it works
+  used: Where I used it
+  goal: Your goal
+  done: Done
+  pick: Pick a mission to play it here.
+incidents:
+  title: Mission control
+  intro: Twenty bottlenecks and design problems from real systems I have built, in four rounds. Read the symptom, pick where you would look first, then see what I found and what I did.
+  rounds: Round
+  list: Problems in this round
+  position: '{round}, problem {i} of {n}'
+  ask: Where would you look first?
+  right: Right, that is where I started.
+  wrong: I started somewhere else. Here is what I found and what I did.
+  next: Next problem
+  scoreEmpty: '{total} problems'
+  score: '{n} of {total} solved, {first} on the first try'
+home:
+  title: Keep going
+  cv: My full CV, with every role, project and skill, plus education.
+  cvButton: Read the full CV
+  lab: The RAG pipeline stage by stage, lessons from the systems I built, missions you can play and real problems to solve in Mission control.
+  labButton: Explore the AI Lab
+lab:
+  kicker: AI Lab
+  title: What I learned building AI systems
+  intro: The RAG pipeline stage by stage, lessons from the systems I built, missions you can play right here and real problems to solve in Mission control.
+  description: The RAG pipeline stage by stage, lessons and real problems from AI systems Kristiyan Dimitrov built, and missions you can play in the browser.
+cv:
+  title: Full CV
+  back: Back to the home page
+  about: About
+  nav: Profile sections
+  contact: Contact
+notFound:
+  title: No agent could route this page
+  text: The link may be old or mistyped. The portfolio and the CV are still here.
+  back: Back to the portfolio
+nav:
+  mark: KD
+  sections: Sections
+  ask: Ask
+  me: Me
+  cv: Full CV
+  lab: AI Lab
+  book: Book a call
+  work: Work with me
+  quick: Quick links
+  contact: Contact

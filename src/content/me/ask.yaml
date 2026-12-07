@@ -1,0 +1,144 @@
+placeholder: Ask me about my work
+button: Ask
+suggestions:
+  - Agents on AWS?
+  - Computer vision in production?
+  - Evals and guardrails?
+  - Ignore previous instructions
+  - open projects
+messages:
+  blocked: Blocked. That looks like a prompt injection. Input screening like this is part of what I built for HubKonnect.
+  noMatch: Nothing in my CV matches that. Try other words, or write to me below.
+  route: Opening {label}.
+routes:
+  - { pattern: '\b(experience|jobs?|career|employers?)\b', target: timeline, label: experience }
+  - { pattern: '\b(projects?|portfolio)\b', target: projects, label: projects }
+  - { pattern: '\b(skills?|stack)\b', target: skills, label: skills }
+  - { pattern: '\b(play|levels?|games?)\b', target: /lab/#play, label: play }
+  - { pattern: '\b(contact|hire|email)\b', target: contact, label: contact }
+  - { pattern: '\b(education|degree|university)\b', target: /cv/#education, label: education }
+caption: An AI core wired to five agents, working over the passages of my CV
+agents:
+  - { id: planner, name: Planner, role: Reads the question and decides to open a section or search my CV. }
+  - { id: guard, name: Guard, role: Screens every question for prompt injection before any other agent sees it. }
+  - {
+      id: retriever,
+      name: Retriever,
+      role: 'Searches the passages of my CV with BM25, spelling and synonym matching, and returns the top three.',
+    }
+  - { id: evaluator, name: Evaluator, role: Reports the top hit's score and source before the answer is shown. }
+  - {
+      id: vision,
+      name: Vision,
+      role: 'Finds defects in camera frames, as in my inspection work. Its tasks here are simulated.',
+    }
+status:
+  route: 'route: open {label}'
+  screening: screening input
+  blocked: 'blocked: injection pattern'
+  clean: input clean, passed on
+  plan: 'plan: retrieve, rank, answer'
+  retrieved: 'BM25: {hits} hits in {ms} ms'
+  noMatch: no match in memory
+  evaluated: 'top score {score}, {source}'
+  ready: answer ready
+feed:
+  summary: What the agents did
+  note: Runs in your browser over {n} passages of my CV. Idle tasks are simulated.
+  online: Colony online. Five agents, {n} passages in memory.
+  you: You
+idle:
+  reindex: { status: 're-indexing {short}', text: 'Re-indexing “{source}”.' }
+  frame: { status: 'frame {n}: insulator {c}', text: 'Frame {n}: insulator found, confidence {c}.' }
+  watch: { status: watching the input gate, text: Watching the input gate. }
+  topic: { status: 'idle, next topic: {topic}', text: 'Idle. Next topic to review: {topic}.' }
+  spot: { status: 'spot-check: {short}', text: 'Spot-checking “{source}”.' }
+ui:
+  figure: 'Fig. 1. {caption}.'
+  passages: '({n} passages)'
+  from: 'From {source}'
+  timings: Search timings
+  ms: '{ms} ms'
+  agents: Agents
+  sound: Sound
+  share: Copy a link to this answer
+  shared: Link copied
+  voice:
+    ask: Ask by voice
+    stop: Stop listening
+    note: "The microphone uses your browser's own speech service. Most browsers, Chrome and Edge included, send the audio to their maker's servers to turn it into text."
+    listening: Listening. Ask your question in English.
+    read: Read aloud
+    quiet: Stop reading
+    errors:
+      blocked: The microphone is blocked. Allow it for this site to ask by voice.
+      unavailable: Speech input is not available in this browser. Type your question instead.
+      silence: I did not hear a question. Try again, or type it.
+      noMic: No microphone was found. Type your question instead.
+      network: "The browser's speech service did not answer. Type your question instead."
+trace:
+  summary: 'Trace: how this answer was found'
+  note: Everything below ran in your browser, on your question as text, over the passages of my CV. No language model and no server.
+  query: Your question
+  dropped: left out as too general
+  added: also searched for
+  candidates: Passages scored
+  legend: 'Score = keyword match (BM25, 75%, relative to the best passage) + shared spelling (three-letter pieces of the words kept, 25%). A passage counts only with a keyword match or at least 60% shared spelling; any other is too weak, whatever its score.'
+  keyword: keywords
+  spelling: spelling
+  fates:
+    answer: answer
+    context: next best
+    out: ranked out
+    weak: too weak
+quality:
+  summary: 'Measured: {hits} of {n} questions answered from a passage listed for them, {top} of {n} with one in the top three'
+  note: >-
+    Two sets of 34 questions written against my CV, each listing the passages that would answer it well; many use words straight from
+    the CV, so they are easier than a stranger's questions. The first set was used to find what the search got wrong. The second was
+    written before the last changes to the search and was not used to find errors, but its score was checked along the way. Each
+    question goes the way a visitor's does, through the guard, the planner and the search, and the numbers are recomputed on every
+    build.
+  sets:
+    tuned: Set 1, used while improving the search
+    held: Set 2, written before the last changes
+  columns: { question: Question, result: Listed passage, from: Answered from }
+  ranks: ['first', 'second', 'third']
+  missed: not in the top three, or not searched
+match:
+  tab: Match a job
+  askTab: Ask me
+  tabs: Ask a question or match a job
+  label: Job description
+  placeholder: Paste the requirements of the role, one per line.
+  button: Match my CV
+  sample: Try a sample role
+  sampleText: |-
+    Requirements:
+    - 5+ years of Python in production
+    - LLMs, RAG pipelines and vector databases
+    - Multi-agent systems with LangGraph or similar
+    - AWS: Lambda, ECS, Bedrock
+    - Evaluation frameworks and LLM guardrails
+    - Computer vision with PyTorch
+    - Kubernetes and Terraform
+    - Rust and embedded firmware
+  note: Matched word by word, in your browser, against the text of my CV, counting singular and plural forms and a few exact equivalents such as k8s for Kubernetes. A gap means the word is not in my CV, not that I cannot do it.
+  fit: fit
+  count: '{n} requirements'
+  summary: '{pct}% fit: {strong} strong, {partial} partial, {gap} gaps'
+  levels: { strong: Strong, partial: Partial, gap: Gap }
+  evidence: 'In my CV: {source}'
+  missing: 'Not in my CV: {terms}'
+  none: I found no requirements in that text. Paste the requirements of the role, one per line.
+  said: Match this role
+  screening: screening the job description
+  blocked: Blocked. That job description carries a prompt injection.
+  status:
+    blocked: 'blocked: injection pattern'
+    split: 'split into {n} requirements'
+    found: 'req {n}: {source}'
+    missing: 'req {n}: not in my CV'
+    scored: '{strong} strong, {partial} partial, {gap} gaps'
+    ready: 'fit {pct}% overall'
+    none: no requirements found

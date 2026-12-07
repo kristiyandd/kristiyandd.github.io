@@ -1,0 +1,60 @@
+- id: extra-01
+  order: 1
+  source: HubKonnect
+  text: >-
+    LangGraph agents on AWS AgentCore Runtime and Gateway, Amazon Bedrock models and embedding models, Step Functions, OpenSearch, S3, WAF,
+    Terraform, serverless, auto-scaling, security and observability.
+- id: extra-02
+  order: 2
+  source: HubKonnect
+  text: >-
+    Input security: sanitization, prompt-injection detection, role-hijacking prevention, system-prompt leak protection. Output security: PII
+    redaction, response validation, output guardrails.
+- id: extra-03
+  order: 3
+  source: HubKonnect
+  text: Human-in-the-loop review, LLM-as-a-judge, held-out test sets scored with precision, recall, F1, BLEU and BERTScore.
+- id: extra-04
+  order: 4
+  source: HubKonnect
+  text: >-
+    LLM routing with model fallbacks, context window management, token budgeting, short- and long-term conversation memory, model selection
+    across small, large and reasoning models, LoRA fine-tuning of pre-trained models.
+- id: extra-05
+  order: 5
+  source: Veloveto
+  text: >-
+    Two-model flow: a writer model and a separate reviewer model. Versioned prompt rules, deterministic validators, claim checks and a fail-closed
+    safety gate; content tagging and delimitation against prompt injection.
+- id: extra-06
+  order: 6
+  source: Veloveto
+  text: Golden dataset, eval harness, Batch API, cost and token telemetry.
+- id: extra-07
+  order: 7
+  source: Veloveto
+  text: >-
+    Next-phase AI tour-planning assistant: a supervisor orchestrating sub-agents for routing, POIs, accommodation and weather over an MCP
+    server, streaming refinement, RAG over travel guides and hybrid pgvector plus keyword search.
+- id: extra-08
+  order: 8
+  source: Veloveto
+  text: >-
+    Scheduled ETL of GPX tours from S3 into PostgreSQL, enriched with Wikidata, OpenStreetMap, GeoNames and Copernicus data; about 20
+    scheduled data jobs.
+- id: extra-09
+  order: 9
+  source: Veloveto
+  text: Docker, Caddy, Hetzner Cloud, OpenTofu, GitHub Actions CI/CD that rolls back on a failed health check.
+- id: extra-10
+  order: 10
+  source: Pontech
+  text: >-
+    Physical multi-GPU rigs with CUDA, cuDNN and Tensor Cores, mixed precision. Darknet YOLO, tensorflow-gpu, Keras, Detectron2, TensorFlow
+    Object Detection API with Faster R-CNN and SSD, RAPIDS.
+- id: extra-11
+  order: 11
+  source: Pontech
+  text: >-
+    Evaluated models with precision, recall, F1, mAP, IoU and confusion matrices; error analysis to drive new data and labels; experiments
+    tracked across training runs.

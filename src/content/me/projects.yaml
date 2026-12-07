@@ -1,0 +1,132 @@
+- id: veloveto
+  order: 1
+  name: Veloveto
+  role: Senior Full Stack / AI Engineer, 8 months
+  url: https://veloveto.com
+  urlLabel: veloveto.com
+  summary: >-
+    Sole engineer of a platform for discovering, planning and publishing multi-day cycling tours: Django backend and API, Next.js/React web
+    app, AI content pipeline, ETL pipeline and cloud infrastructure. The same API powers the mobile app.
+  flow:
+    - GPX from S3
+    - ETL + Wikidata, OSM
+    - PostgreSQL
+    - Django API
+    - Web + mobile app
+  highlight: 'Search layer re-architected with GIN-indexed full-text search and optimized candidate queries: latency down 5–10×.'
+  systems:
+    - name: Generation pipeline
+      text: >-
+        Grounded bilingual EN/DE content generation with evidence-based validation, independent review, automated quality checks and
+        cost controls.
+      flow:
+        - Fact pack
+        - Writer model
+        - Reviewer model
+        - Claim checks
+        - Fail-closed gate
+        - EN / DE page
+    - name: Grounding
+      text: >-
+        Server-side assembly of climate context and fact packs (no vector store required); computed grounding confidence per section.
+      flow:
+        - Catalogue + Wikidata, OSM data
+        - Copernicus climate normals
+        - Fact pack
+        - Confidence per section
+    - name: Route planner agent
+      text: >-
+        A rider asks in plain words or sends a GPX file; a tool-calling agent draws routes with typed tools, custom scoring and ranking,
+        under a per-turn budget, and checks the figures in its answer against the route's stored figures.
+      flow:
+        - Rider message
+        - Agent + typed tools
+        - Scoring + ranking
+        - Claim checks
+        - Routes in the thread
+    - name: Multi-agent planner
+      status: Next phase
+      text: >-
+        AI tour-planning assistant: supervisor orchestrating sub-agents (routing, POIs, accommodation, weather) over an MCP server,
+        streaming refinement, RAG over travel guides and hybrid pgvector + keyword search.
+      flow:
+        - Supervisor
+        - Routing, POIs, accommodation, weather
+        - MCP server
+        - Streaming refinement
+- id: hubkonnect
+  order: 2
+  name: HubKonnect
+  role: Senior Full Stack / AI Engineer, 6 months
+  summary: >-
+    Sole engineer of an AI platform for large franchise networks that delivers data-grounded marketing plans, performance analysis and
+    insights through a conversational AI agent.
+  flow:
+    - Question
+    - Input security
+    - LangGraph agent
+    - Hybrid RAG
+    - Bedrock
+    - Validate + repair
+    - Plan
+  highlight: >-
+    Plans constrained by real business data: demographics, competitor density, trade area radius, campaign windows and historical
+    performance.
+- id: netmail
+  order: 3
+  name: NETMAIL
+  role: Technical Lead and Senior Engineer, 4 years and 3 months
+  summary: >-
+    Sole developer for over 4 years of a cloud platform for email analytics, archiving and restoring, integrated with Exchange, OneDrive,
+    Teams and SharePoint.
+  flow:
+    - Microsoft 365
+    - RabbitMQ
+    - Node per client, 20+
+    - Apache Solr
+    - Cloud portal
+  highlight: The Java CSN-XML parser processed a backlog of over 10 TB of mail at launch.
+- id: ai-powered-adaptive-learning-platform
+  order: 4
+  name: AI-powered adaptive learning platform
+  role: Senior Software Engineer, 6 months
+  summary: >-
+    As the sole engineer, designed and built a platform that generates curriculum-aligned math exercises, personalized through difficulty
+    scaling, real-time feedback and structured metadata.
+  flow:
+    - LaTeX material
+    - Parse
+    - BM25 + embeddings
+    - MMR + rerank
+    - Generate
+    - Gradio
+  highlight: End-to-end workflows turning LaTeX-based materials into interactive tasks.
+- id: arcana-labs
+  order: 5
+  name: Arcana Labs
+  role: Technical Lead and Senior Engineer, 1 year and 5 months
+  url: https://arcanalabs.ai
+  urlLabel: arcanalabs.ai
+  summary: A platform where artists try multiple models and generate images, as a Discord bot and a web application.
+  flow:
+    - Prompt
+    - Stable Diffusion + LoRA
+    - GPU inference
+    - Inpaint, outpaint
+    - Upscale
+    - Web + Discord
+  highlight: Custom LoRA model training, ControlNet-style controls (depth, pose, sketch) and image-to-video.
+- id: warehouseai
+  order: 6
+  name: WarehouseAI
+  role: Personal project
+  summary: >-
+    The AI agent of a multi-tenant warehouse system: users manage inventory, goods receipts, dispatches and invoices by chatting with or
+    speaking to the agent.
+  flow:
+    - Bulgarian voice
+    - Plan and execute
+    - 100+ typed tools
+    - Human approval
+    - Write
+  highlight: Provider-agnostic LLM layer (Anthropic, OpenAI, Gemini, Groq) with token and cost tracking and a monthly budget per tenant.

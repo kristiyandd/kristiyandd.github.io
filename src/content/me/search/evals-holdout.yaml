@@ -1,0 +1,78 @@
+# A second question set, written before the last changes to the search. Not used to find errors; its score was checked
+# while the changes were made.
+# Same rules as evals.yaml: the CV passages that would answer each question well, by source.
+- q: Can you build AI agents?
+  accept: ['Skills, Agent frameworks', 'HubKonnect, WIARA', HubKonnect, WarehouseAI]
+- q: retrieval augmented generation
+  accept: ['Skills, RAG and retrieval', 'AI-powered adaptive learning platform, InMindIT', 'HubKonnect, WIARA']
+- q: Have you used Amazon OpenSearch?
+  accept:
+    [
+      'Skills, Vector databases',
+      'Skills, RAG and retrieval',
+      'Skills, Cloud services',
+      'Skills, Cloud and DevOps',
+      HubKonnect,
+    ]
+- q: guardrails for LLM apps
+  accept: ['Skills, Security', HubKonnect, Veloveto, 'Skills, Governance']
+- q: LLM as a judge
+  accept: ['Skills, Evaluation', HubKonnect]
+- q: golden dataset for evals
+  accept: [Veloveto, 'Skills, Evaluation']
+- q: PII redaction
+  accept: [HubKonnect, 'Skills, Security']
+- q: multi-tenant SaaS
+  accept: [WarehouseAI, 'Skills, Governance']
+- q: voice assistant for warehouses
+  accept: [WarehouseAI]
+- q: Gemini and Groq models
+  accept: [WarehouseAI, 'Skills, Model platforms']
+- q: image classification with CNNs
+  accept: ['Skills, Computer vision', Pontech, Drone power-line inspection]
+- q: dataset annotation and labeling
+  accept: [Pontech, 'Skills, ML lifecycle']
+- q: TensorRT and ONNX optimization
+  accept: ['Skills, Model deployment', Pontech]
+- q: offline Android model
+  accept: [ČEZ Bulgaria meter reader, 'Skills, Model deployment']
+- q: power line drone inspection
+  accept: [Drone power-line inspection, 'Also delivered, Pontech']
+- q: automotive sensors
+  accept: [Sensata]
+- q: generative image models
+  accept: ['Arcana Labs, ORBIS Digital Services', Arcana Labs]
+- q: Discord bot
+  accept: ['Arcana Labs, ORBIS Digital Services', Arcana Labs]
+- q: math exercise generator
+  accept: ['AI-powered adaptive learning platform, InMindIT', AI-powered adaptive learning platform]
+- q: LaTeX materials
+  accept: [AI-powered adaptive learning platform]
+- q: cycling tours platform
+  accept: ['Veloveto, WIARA', Veloveto]
+- q: GPX data in PostgreSQL
+  accept: [Veloveto]
+- q: OpenStreetMap and Wikidata enrichment
+  accept: [Veloveto]
+- q: Hetzner cloud deployment
+  accept: [Veloveto, 'Veloveto, WIARA', 'Skills, Cloud and DevOps']
+- q: franchise marketing platform
+  accept: ['HubKonnect, WIARA', HubKonnect]
+- q: NFT marketplace
+  accept: [Asvoria]
+- q: Solana and EVM
+  accept: [Asvoria]
+- q: casino backend
+  accept: [EveryMatrix casino portal]
+- q: Exchange and OneDrive integration
+  accept: [NETMAIL]
+- q: GraphQL and NestJS
+  accept: ['Skills, Backend', WBC]
+- q: IoT sensor data platform
+  accept: [thyssenKrupp]
+- q: wine trading e-commerce
+  accept: [Liv-ex]
+- q: PDF generation in Electron
+  accept: [WashTec AG]
+- q: fuzzy logic and evolutionary algorithms
+  accept: ['Classical ML and research, Pontech', 'Skills, Data and classical ML']

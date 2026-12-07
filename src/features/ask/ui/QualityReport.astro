@@ -1,0 +1,80 @@
+---
+import { fill } from '@shared/lib/template';
+import { rankLabel, totals } from '../domain/quality';
+import type { loadQuality } from './loadQuality';
+
+interface Props {
+  readonly quality: Awaited<ReturnType<typeof loadQuality>>;
+}
+
+const { copy, sets } = Astro.props.quality;
+const sum = totals(sets.map((s) => s.report));
+const summary = fill(copy.summary, { hits: String(sum.hits), top: String(sum.top), n: String(sum.n) });
+---
+
+<details class="quality mt-10">
+  <summary class="telemetry cursor-pointer hover:text-fg">{summary}</summary>
+  <div class="grid gap-6 pt-4">
+    <p class="caption m-0 max-w-[75ch]">{copy.note}</p>
+    {sets.map((set) => (
+      <table class="quality-table">
+        <caption class="telemetry text-start">{set.name}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{copy.columns.question}</th>
+            <th scope="col">{copy.columns.result}</th>
+            <th scope="col">{copy.columns.from}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {set.report.cases.map((c) => (
+            <tr data-rank={c.rank ?? 'none'}>
+              <td>{c.q}</td>
+              <td>{rankLabel(c.rank, copy.ranks, copy.missed)}</td>
+              <td>{c.answeredFrom ?? '-'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    ))}
+  </div>
+</details>
+
+<style>
+  .quality {
+    border-top: 1px solid var(--color-hairline);
+    padding-top: 0.75rem;
+  }
+
+  .quality-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .quality-table caption {
+    padding-bottom: 0.5rem;
+  }
+
+  .quality-table th,
+  .quality-table td {
+    text-align: start;
+    padding: 0.35rem 0.75rem 0.35rem 0;
+    border-bottom: 1px solid var(--color-hairline);
+    vertical-align: top;
+  }
+
+  .quality-table th {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--color-mute);
+  }
+
+  .quality-table tr[data-rank='1'] td:nth-child(2) {
+    color: var(--color-signal);
+  }
+
+  .quality-table tr:not([data-rank='1']) td:nth-child(2) {
+    color: var(--color-flare);
+  }
+</style>

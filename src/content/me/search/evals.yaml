@@ -1,0 +1,71 @@
+# Questions a recruiter might type, each with the CV passages that would answer it well (by source).
+# Written against the CV text, not against what the search returns. Used to find what the search got wrong.
+- q: Have you built RAG systems?
+  accept: ['Skills, RAG and retrieval', 'AI-powered adaptive learning platform, InMindIT', 'HubKonnect, WIARA']
+- q: Which agent frameworks do you know?
+  accept: ['Skills, Agent frameworks']
+- q: Experience with LangGraph in production
+  accept:
+    ['HubKonnect, WIARA', HubKonnect, 'Skills, Agent frameworks', 'AI-powered adaptive learning platform, InMindIT']
+- q: How do you evaluate LLM output?
+  accept: ['Skills, Evaluation', HubKonnect, Veloveto]
+- q: prompt injection defense
+  accept: ['Skills, Security', HubKonnect]
+- q: Do you know AWS Bedrock?
+  accept: ['Skills, Cloud services', 'Skills, Cloud and DevOps', HubKonnect, 'HubKonnect, WIARA']
+- q: object detection with YOLO
+  accept: [Pontech, 'Skills, Computer vision', 'GPU training, Pontech', Drone power-line inspection]
+- q: OCR on electricity meters
+  accept: [ČEZ Bulgaria meter reader, Pontech]
+- q: deploying models on edge devices
+  accept: ['Skills, Model deployment', Pontech, ČEZ Bulgaria meter reader]
+- q: multi-GPU training
+  accept: ['GPU training, Pontech', Pontech, 'Skills, Deep learning and training']
+- q: fine-tuning with LoRA
+  accept: [Arcana Labs, 'Arcana Labs, ORBIS Digital Services', 'Skills, Deep learning and training']
+- q: Stable Diffusion image generation
+  accept: ['Arcana Labs, ORBIS Digital Services', Arcana Labs]
+- q: Django backend
+  accept: ['Skills, Backend', Veloveto, 'Veloveto, WIARA']
+- q: React and Next.js frontend
+  accept: ['Skills, Frontend', Veloveto, StructMedia, 'Veloveto, WIARA']
+- q: Terraform infrastructure as code
+  accept: ['Skills, Cloud and DevOps', HubKonnect, Veloveto]
+- q: vector database experience
+  accept: ['Skills, Vector databases', 'Skills, RAG and retrieval']
+- q: hybrid search with BM25
+  accept: ['Skills, RAG and retrieval', 'AI-powered adaptive learning platform, InMindIT', Veloveto]
+- q: improving search latency
+  accept: [Veloveto]
+- q: processing terabytes of email
+  accept: [NETMAIL]
+- q: Java experience
+  accept: [NETMAIL, Business Management System LTD. Neftochim Bulgaria, 'Skills, Languages']
+- q: Web3 and blockchain
+  accept: [Asvoria, 'Asvoria, WIARA']
+- q: tracking LLM cost and budgets
+  accept: [WarehouseAI, 'Skills, Observability', 'Skills, Governance', HubKonnect]
+- q: human in the loop approval
+  accept: ['Skills, Governance', HubKonnect, 'Skills, Evaluation']
+- q: MCP server
+  accept: ['Skills, MCP and interoperability', Veloveto]
+- q: ETL pipelines
+  accept: [Veloveto, 'Veloveto, WIARA']
+- q: energy forecasting models
+  accept: [Solar output forecasting, Power grid loss forecasting, 'Also delivered, Pontech']
+- q: defect detection
+  accept: [Sensata, Drone power-line inspection, 'Also delivered, Pontech']
+- q: CI/CD with automatic rollback
+  accept: [Veloveto]
+- q: testing with Playwright
+  accept: ['Skills, Testing']
+- q: Kafka messaging
+  accept: ['Skills, Data and messaging']
+- q: OpenAI and Anthropic APIs
+  accept: ['Skills, Model platforms', WarehouseAI, 'Skills, MCP and interoperability']
+- q: Electron desktop app
+  accept: [WashTec AG, StructMedia, 'Skills, Frontend']
+- q: observability and monitoring
+  accept: ['Skills, Observability']
+- q: precision and recall of models
+  accept: [Pontech, 'Skills, Evaluation', HubKonnect]

@@ -1,0 +1,16 @@
+---
+interface Props {
+  readonly sections: readonly { id: string; nav: string }[];
+}
+const { sections } = Astro.props;
+---
+
+<ol>
+  {sections.map((s) => (
+    <li>
+      <a href={`#${s.id}`} data-spy-link={s.id}>
+        {s.nav}
+      </a>
+    </li>
+  ))}
+</ol>

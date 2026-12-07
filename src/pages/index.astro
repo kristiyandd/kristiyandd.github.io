@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import { Hero } from '@features/ask';
+import { ContactSection } from '@features/contact';
+import { Stats } from '@features/profile';
+import { ProjectsSection } from '@features/projects';
+import { SkillsSection } from '@features/skills';
+import { TimelineSection } from '@features/timeline';
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+import { railOf } from '@shared/content/order';
+import NextPages from '@shared/design/NextPages.astro';
+import Base from '../layouts/Base.astro';
+
+const [profile, labels, sections] = await Promise.all([profileCopy(), labelsCopy(), getCollection('sections')]);
+const title = `${profile.name}, ${profile.role}`;
+const description = profile.summary;
+const rail = railOf(sections, 'home', { id: 'top', nav: labels.nav.ask }, { id: 'contact', nav: labels.nav.contact });
+const next = [
+  { text: labels.home.cv, button: labels.home.cvButton, href: '/cv/' },
+  { text: labels.home.lab, button: labels.home.labButton, href: '/lab/' },
+];
+---
+
+<Base title={title} description={description} sections={rail}>
+  <main>
+    <Hero />
+    <div class="gutter mx-auto max-w-[92rem] xl:pl-44">
+      <Stats />
+    </div>
+    <TimelineSection />
+    <ProjectsSection limit={3} />
+    <SkillsSection lists={false} />
+    <NextPages id="next" title={labels.home.title} pages={next} />
+    <ContactSection />
+  </main>
+</Base>

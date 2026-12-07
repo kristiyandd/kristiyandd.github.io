@@ -1,0 +1,38 @@
+order: 2
+name: LLMs as a production component
+cards:
+  - title: Two models, two jobs
+    problem: A model grading its own work tends to miss its own mistakes.
+    steps:
+      - text: A writer model drafts
+        ref: llm/Writer + reviewer
+      - text: A separate reviewer model checks the claims against the facts
+        ref: llm/Writer + reviewer
+      - text: Deterministic validators run claim checks
+        ref: llm/Writer + reviewer
+      - text: A fail-closed gate publishes or blocks
+        ref: llm/Safety gate
+    where: The Veloveto content engine, in English and German.
+    mission: gate
+  - title: Structured output, not free text
+    problem: Free text can break the code that has to consume it.
+    steps:
+      - text: Define the schema in Pydantic
+        ref: llm/Structured output
+      - text: Ask for native structured output
+        ref: llm/Structured output
+      - text: Validate against a closed taxonomy
+        ref: rag/Output guardrails
+      - text: Repair what fails
+        ref: rag/Output guardrails
+    where: Veloveto, and the validate-and-repair step in HubKonnect.
+  - title: Know what every call costs
+    problem: Token spend grows quietly until the invoice arrives.
+    steps:
+      - text: Set token limits and budget caps
+        ref: llm/Cost + telemetry
+      - text: Store tokens, cost and latency per call
+        ref: llm/Cost + telemetry
+      - text: Use the Batch API for bulk runs
+        ref: llm/Cost + telemetry
+    where: Veloveto.

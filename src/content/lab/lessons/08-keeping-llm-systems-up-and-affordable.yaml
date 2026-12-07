@@ -1,0 +1,45 @@
+order: 8
+name: Keeping LLM systems up and affordable
+cards:
+  - title: Stop an agent that loops
+    problem: An agent can call the same tool again and again, and every call costs money.
+    steps:
+      - text: Enforce a maximum step limit
+        ref: inc/3.2
+      - text: Keep a tool-call history
+        ref: inc/3.2
+      - text: Detect identical repeated calls
+        ref: inc/3.2
+      - text: Interrupt and fall back to a baseline action
+        ref: inc/3.2
+    whereLabel: Where I hit it
+    where: An agent stuck calling the same tool in a loop.
+    incident: '3.2'
+  - title: Survive a provider outage
+    problem: When the LLM provider goes down, every feature built on it goes down too.
+    steps:
+      - text: Route requests through a gateway
+        ref: inc/4.3
+      - text: Fall back across providers
+        ref: inc/4.3
+      - text: Add circuit breakers and retries with backoff
+        ref: inc/4.3
+      - text: Degrade to small local models for critical tasks
+        ref: inc/4.3
+    whereLabel: Where I hit it
+    where: An LLM provider that suddenly became unavailable.
+    incident: '4.3'
+  - title: Cut latency and cost, keep the quality
+    problem: Most requests do not need the largest model or the full context.
+    steps:
+      - text: Route simple tasks to cheap models
+        ref: inc/4.4
+      - text: Cache responses semantically
+        ref: inc/4.4
+      - text: Truncate and compress the context
+        ref: inc/4.4
+      - text: Quantize, decode speculatively and stream
+        ref: inc/4.4
+    whereLabel: Where I hit it
+    where: A system with good quality but far too high latency and inference cost.
+    incident: '4.4'

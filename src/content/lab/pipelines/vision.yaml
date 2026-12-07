@@ -1,0 +1,74 @@
+name: Computer vision
+title: Computer vision and object detection
+intro: >-
+  Close to five years at Pontech owning the full computer-vision ML lifecycle, from problem framing to monitoring and retraining after
+  deployment. Classification, detection and OCR models on servers, edge devices and Android.
+where:
+  - Pontech
+  - Drone line inspection
+  - ČEZ meter reader
+insight:
+  title: A custom network
+  text: >-
+    For insulator defects on drone footage I trained a custom four-layer CNN on a large dataset of insulator images, so repair crews go only
+    where a defect was found.
+stages:
+  - name: Frame
+    title: Problem framing
+    hard: A model can be accurate and still useless if it solves the wrong problem.
+    did: Problem framing first, before any data collection or training.
+  - name: Collect
+    title: Data collection
+    hard: The model can only learn the cases the data contains.
+    did: Data collection for each model.
+  - name: Clean
+    title: Cleaning and filtering
+    hard: Broken, duplicate and off-topic images teach the model the wrong thing.
+    did: Cleaning and filtering of the raw data before labeling.
+  - name: Label
+    title: Annotation and labeling
+    hard: Most model errors trace back to the labels.
+    did: Annotation and labeling, with error analysis deciding what to label next.
+  - name: Version
+    title: Dataset versioning and splits
+    hard: Without versioned data and fixed splits, two results cannot be compared.
+    did: Dataset versioning and train/validation/test splits, in COCO, Pascal VOC, TFRecord and YOLO formats.
+  - name: Augment
+    title: Preprocessing and augmentation
+    hard: Glare, low light and bad angles are rare in training data and common in the field.
+    did: Preprocessing and augmentation, and image processing for reflections from meter glass and low-light scenes.
+  - name: Train
+    title: Multi-GPU training
+    hard: Training time limits how many ideas you can test.
+    did: >-
+      Physical multi-GPU rigs with CUDA, cuDNN and Tensor Cores (mixed precision), maximizing GPU utilization. Darknet (YOLO), Detectron2,
+      TensorFlow Object Detection API (Faster R-CNN, SSD), PyTorch.
+  - name: Tune
+    title: Hyperparameter tuning
+    hard: The same architecture can be good or bad depending on its settings.
+    did: Hyperparameter tuning across training runs.
+  - name: Fine-tune
+    title: Transfer learning and fine-tuning
+    hard: Training from scratch needs far more data than a client usually has.
+    did: Transfer learning and fine-tuning.
+  - name: Evaluate
+    title: Evaluation and error analysis
+    hard: One accuracy number hides which errors you make.
+    did: Precision, recall, F1, mAP, IoU and confusion matrices; error analysis to drive new data and labels.
+    mission: defect
+  - name: Experiments
+    title: Experiment tracking
+    hard: After a few dozen runs nobody remembers which change helped.
+    did: Experiments tracked across training runs, with charts and model reports in NumPy, Pandas and Matplotlib.
+  - name: Optimize
+    title: Model optimization
+    hard: A model that runs on a server may not fit a phone or a drone.
+    did: Quantization, pruning, ONNX and TensorRT.
+  - name: Deploy
+    title: Deployment
+    hard: The field has bad light, bad networks and no GPU.
+    did: Deployed to servers, edge devices and Android (Java). The meter reader works fully offline and syncs when the connection returns.
+  - name: Retrain
+    title: Monitoring and retraining
+    hard: The world drifts away from the training set.
+    did: Monitoring, data-drift checks and retraining loops on deployed models.
