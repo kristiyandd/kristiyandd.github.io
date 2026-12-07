@@ -58,6 +58,11 @@ const { sections, label } = Astro.props;
     :global(body:has(.dock)) {
       padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0));
     }
+
+    /* Focus and in-page jumps stop above the dock, so it never covers what they bring into view. */
+    :global(html:has(.dock)) {
+      scroll-padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0));
+    }
   }
 
   @media (min-width: 1280px) {

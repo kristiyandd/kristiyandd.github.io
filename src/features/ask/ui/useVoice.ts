@@ -8,6 +8,11 @@ const never = () => () => undefined;
 const listenable = () => recogniserClass() !== null;
 const speakable = () => canSpeak();
 const onServer = () => false;
+/**
+ * The page is built assuming the browser can listen, as Chrome, Edge and Safari can, so the microphone and its
+ * note are in place before the page wakes up and nothing below them jumps; only where it cannot do they go.
+ */
+const listenableOnServer = () => true;
 
 /**
  * Speaks nothing from inside the visitor's click: iOS Safari reads aloud later, from a timer, only once speech
@@ -185,7 +190,7 @@ function useReading(): Reading {
  * Unmounting the hero drops the recogniser and stops the reading.
  */
 export function useVoice(): Voice {
-  const canListen = useSyncExternalStore(never, listenable, onServer);
+  const canListen = useSyncExternalStore(never, listenable, listenableOnServer);
   const canRead = useSyncExternalStore(never, speakable, onServer);
   const reading = useReading();
   const hearing = useListening(reading.quiet);
