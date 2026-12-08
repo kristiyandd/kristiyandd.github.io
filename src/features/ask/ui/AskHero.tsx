@@ -109,6 +109,10 @@ function mapResultOf(outcome: Outcome | null, passages: readonly Passage[]): Map
   return dot >= 0 ? { kind: 'answer', dot } : null;
 }
 
+/** One shrinkable column on a phone, so nothing in it can push the page wider than the screen; two from lg. */
+const LAYOUT =
+  'grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]';
+
 function AskHeroBody({ children, ...props }: AskHeroProps) {
   const [planner] = useState(() =>
     createPlanner(createSearchIndex(props.passages, props.search), props.routes, props.copy),
@@ -158,10 +162,7 @@ function AskHeroBody({ children, ...props }: AskHeroProps) {
   }
 
   return (
-    <div
-      ref={rootRef}
-      className="grid grid-cols-[minmax(0,1fr)] items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"
-    >
+    <div ref={rootRef} className={LAYOUT}>
       <div className="lg:col-start-1">{children}</div>
       <figure className="m-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
         <AgentMap
