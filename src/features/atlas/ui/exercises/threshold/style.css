@@ -1,0 +1,46 @@
+.atlas-thr-path {
+  fill: none;
+}
+
+.atlas-thr-negatives {
+  stroke: var(--color-lane-web);
+}
+
+.atlas-thr-positives {
+  stroke: var(--color-flare);
+}
+
+.atlas-thr-cut {
+  stroke: var(--color-signal);
+  stroke-width: 2;
+}
+
+.atlas-swatch.atlas-thr-negatives {
+  border-color: var(--color-lane-web);
+}
+
+.atlas-swatch.atlas-thr-positives {
+  border-color: var(--color-flare);
+}
+
+.atlas-swatch.atlas-thr-cut {
+  border-color: var(--color-signal);
+}
+
+.atlas-thr-matrix {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.atlas-thr-matrix th,
+.atlas-thr-matrix td {
+  border: 1px solid var(--color-hairline);
+  padding: 0.35rem 0.6rem;
+  text-align: right;
+}
+
+.atlas-thr-matrix td {
+  color: var(--color-fg);
+  font-size: 1rem;
+}

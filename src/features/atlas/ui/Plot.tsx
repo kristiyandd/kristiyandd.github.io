@@ -1,0 +1,91 @@
+import { useId, type ReactNode } from 'react';
+import type { Frame } from '../domain/plot';
+
+/** An SVG chart with its axes and round ticks; the exercise draws its marks inside, in the frame's units. */
+export function Plot({
+  frame,
+  label,
+  xLabel,
+  yLabel,
+  children,
+}: {
+  readonly frame: Frame;
+  readonly label: string;
+  readonly xLabel?: string;
+  readonly yLabel?: string;
+  readonly children: ReactNode;
+}) {
+  const f = frame;
+  return (
+    <svg
+      viewBox={`0 0 ${String(f.width)} ${String(f.height)}`}
+      className="atlas-plot block h-auto w-full"
+      role="img"
+      aria-label={label}
+    >
+      <g className="atlas-axis">
+        {f.xTicks.map((t) => (
+          <g key={`x${String(t)}`}>
+            <line x1={f.x(t)} x2={f.x(t)} y1={f.top} y2={f.bottom} className="atlas-grid" />
+            <text x={f.x(t)} y={f.bottom + 16} textAnchor="middle">
+              {t}
+            </text>
+          </g>
+        ))}
+        {f.yTicks.map((t) => (
+          <g key={`y${String(t)}`}>
+            <line x1={f.left} x2={f.right} y1={f.y(t)} y2={f.y(t)} className="atlas-grid" />
+            <text x={f.left - 6} y={f.y(t) + 4} textAnchor="end">
+              {t}
+            </text>
+          </g>
+        ))}
+        <line x1={f.left} x2={f.right} y1={f.bottom} y2={f.bottom} />
+        <line x1={f.left} x2={f.left} y1={f.top} y2={f.bottom} />
+        {xLabel ? (
+          <text x={f.right} y={f.bottom - 6} textAnchor="end" className="atlas-axis-label">
+            {xLabel}
+          </text>
+        ) : null}
+        {yLabel ? (
+          <text x={f.left + 6} y={f.top + 12} className="atlas-axis-label">
+            {yLabel}
+          </text>
+        ) : null}
+      </g>
+      {children}
+    </svg>
+  );
+}
+
+/** Keeps marks such as fitted lines inside the plotting area, however far they run. */
+export function ClipArea({ frame, children }: { readonly frame: Frame; readonly children: ReactNode }) {
+  const id = useId();
+  return (
+    <>
+      <clipPath id={id}>
+        <rect x={frame.left} y={frame.top} width={frame.right - frame.left} height={frame.bottom - frame.top} />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>{children}</g>
+    </>
+  );
+}
+
+export interface LegendItem {
+  /** Class of the swatch, which carries the mark's colour and dash. */
+  readonly cls: string;
+  readonly label: string;
+}
+
+export function Legend({ items }: { readonly items: readonly LegendItem[] }) {
+  return (
+    <ul className="atlas-legend m-0 flex list-none flex-wrap gap-x-4 gap-y-1 p-0">
+      {items.map((item) => (
+        <li key={item.label} className="flex items-center gap-2">
+          <span className={`atlas-swatch ${item.cls}`} aria-hidden="true" />
+          {item.label}
+        </li>
+      ))}
+    </ul>
+  );
+}

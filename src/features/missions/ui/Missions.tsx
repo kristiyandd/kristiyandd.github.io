@@ -1,6 +1,6 @@
 import { Suspense, useState } from 'react';
-import { emphasis } from '@shared/lib/emphasis';
 import { fill } from '@shared/lib/template';
+import { Rich } from '@shared/react/Rich';
 import { StrictIsland } from '@shared/react/StrictIsland';
 import { useRequest } from '@shared/react/useRequest';
 import { $mission } from '@shared/state/missions';
@@ -10,18 +10,6 @@ import type { MissionLabels, MissionView } from './types';
 export interface MissionsProps {
   readonly missions: readonly MissionView[];
   readonly labels: MissionLabels;
-}
-
-function Rich({ text }: { readonly text: string }) {
-  return emphasis(text).map((s, i) =>
-    s.strong ? (
-      <b key={`${s.text}-${String(i)}`} className="font-semibold text-fg">
-        {s.text}
-      </b>
-    ) : (
-      s.text
-    ),
-  );
 }
 
 function Stage({ mission, labels }: { readonly mission: MissionView; readonly labels: MissionLabels }) {

@@ -1,0 +1,56 @@
+order: 7
+theme: evaluation
+title: Find the leak
+blurb: A churn model scores almost perfectly on its test split. Find the column that should not be there.
+idea: >-
+  Data leakage is information the model learns from in training but will not have when it predicts for real. The
+  plainest case is a column filled in after the outcome. A random test split comes from the same history, so it
+  carries the column too and the test score looks excellent; on new cases, where the outcome has not happened yet,
+  the column is empty and the score drops.
+practice:
+  - text: >-
+      Split first. Fit every scaler, imputer, feature selector and model on the training split only, and wrap them in
+      a Pipeline so cross-validation refits them inside each fold.
+    source: scikit-learn, common pitfalls
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+  - text: >-
+      Split time-ordered data by time, and keep each subject or group on one side of the split: shuffling
+      time-ordered samples gives an inflated validation score.
+    source: scikit-learn, cross-validation
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
+  - text: Remove duplicate examples before splitting, so the same example cannot sit in both training and test.
+    source: Google ML Crash Course, dividing datasets
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+mistake: >-
+  Trusting a test score that is too good. Here one column, recorded once a customer has already left, gives the
+  model the answer on almost every row of history; the test split agrees, and only data from after the fact shows the
+  model for what it is.
+measure: >-
+  The gap between the test score and the score on later or new-group data that played no part in any choice; a large
+  gap means a leak.
+goal: >-
+  Bring the **test and future accuracy within 5 points** of each other, with **future accuracy of at least 72%**.
+win: 'Test split {test}, future set {future}: the test score now tells the truth.'
+data:
+  seed: 5
+  bias: -0.4
+  train: 300
+  test: 150
+  future: 200
+  slip: 0.03
+  features:
+    - { id: tenure, label: Months as a customer, weight: -1.2 }
+    - { id: calls, label: Support calls last quarter, weight: 1.1 }
+    - { id: bill, label: Monthly bill, weight: 0.6 }
+    - { id: fee, label: Cancellation fee charged, weight: 0, after: true }
+  goal: { floor: 0.72, gap: 0.05 }
+  text:
+    features: Columns the model may use
+    test: Test split
+    future: Future set
+    gap: Gap, points
+    plot: Bar chart of the model's accuracy on the random test split and on the future set
+    note: >-
+      Simulated customers; the model is logistic regression. It trains on {train} past customers. The test split is
+      {test} more from the same past; the future set is {future} later customers, scored before anyone knows who will
+      leave.

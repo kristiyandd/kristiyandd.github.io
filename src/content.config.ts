@@ -1,6 +1,7 @@
 import { file, glob } from 'astro/loaders';
 import { defineCollection } from 'astro:content';
 import { load } from 'js-yaml';
+import { atlasCopy, atlasTopic } from '@shared/content/atlas';
 import * as s from '@shared/content/schemas';
 
 const BASE = './src/content';
@@ -16,6 +17,8 @@ const numbered = (path: string) =>
 export const collections = {
   profile: defineCollection({ loader: one('profile.yaml', 'me'), schema: s.profile }),
   missions: defineCollection({ loader: one('missions/*.yaml', 'lab'), schema: s.mission }),
+  atlas: defineCollection({ loader: one('atlas/*.yaml', 'lab'), schema: atlasTopic }),
+  atlasCopy: defineCollection({ loader: one('atlas.yaml', 'lab'), schema: atlasCopy }),
   labels: defineCollection({ loader: one('labels.yaml'), schema: s.labels }),
   timeline: defineCollection({ loader: one('timeline.yaml', 'me'), schema: s.timeline }),
   ask: defineCollection({ loader: one('ask.yaml', 'me'), schema: s.ask }),

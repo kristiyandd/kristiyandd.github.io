@@ -1,0 +1,62 @@
+order: 8
+theme: optimization
+title: Pick the learning rate
+blurb: Walk down a long, narrow valley by gradient descent. Too small a step crawls; too large a step blows up.
+idea: >-
+  Gradient descent lowers a loss by repeating one move: step against the gradient, scaled by the learning rate η. The
+  valley here, L = ½(θ₁² + 25θ₂²), is 25 times steeper across than along, and the steep direction sets the limit: any
+  constant rate above 2/25 = 0.08 makes θ₂ overshoot further on every step. On the plain bowl L = θ², a rate of 0.5
+  lands on the minimum in a single step, and any rate above 1 diverges.
+practice:
+  - text: >-
+      Start with a constant learning rate before adding a decay schedule such as linear or cosine decay.
+    source: Google Research, tuning playbook
+    url: https://github.com/google-research/tuning_playbook
+  - text: >-
+      Scale the features first. SGD is sensitive to feature scaling, and on unscaled data no single rate suits every
+      weight, which is the narrow valley you see here.
+    source: scikit-learn, SGD
+    url: https://scikit-learn.org/stable/modules/sgd.html
+  - text: >-
+      Read the loss curve: a rate that is too small takes too many iterations to converge, and one that is too large
+      never converges, with a loss that bounces or climbs.
+    source: Google ML Crash Course, hyperparameters
+    url: https://developers.google.com/machine-learning/crash-course/linear-regression/hyperparameters
+mistake: >-
+  Reusing a learning rate from another model. The ideal rate depends on the problem, so a copied value
+  shows up as a loss curve that barely moves or one that rises.
+measure: >-
+  The training-loss curve, which has converged when more iterations no longer lower it, over a sweep of rates spaced
+  on a log scale.
+goal: Get the loss **below 0.001 within 80 steps** with one constant learning rate.
+win: 'At a learning rate of {rate}, the loss fell below 0.001 after {steps} steps.'
+data:
+  curvature: [1, 25]
+  start: [-4, 1.5]
+  budget: 80
+  target: 0.001
+  rate: { min: 0.005, max: 0.1, step: 0.001, initial: 0.01 }
+  view: { x: [-5, 5], y: [-2, 2] }
+  logRange: [-4, 2]
+  levels: [0.5, 2, 8, 20, 50]
+  text:
+    rate: Learning rate η
+    path: Contour map of the loss valley with the path gradient descent takes from the start to the minimum
+    curve: Loss per step on a log scale, with the target line at 0.001
+    theta1: θ₁
+    theta2: θ₂
+    stepAxis: step
+    lossAxis: log₁₀ loss
+    final: 'Loss after {n} steps'
+    reached: Steps to reach 0.001
+    never: not reached
+    factor: Step factor on θ₂, 1 − 25η
+    outcome:
+      reached: Converged within the budget.
+      crawling: >-
+        Not there yet. A small rate creeps along the flat axis; a rate close to the limit of {limit} leaves θ₂
+        bouncing for a long time.
+      diverging: Diverging. Above {limit}, every step overshoots the steep axis by more than the last.
+    zigzag: >-
+      The step factor on θ₂ is negative, so each step jumps across the valley to the other side: the zig-zag in the
+      path.

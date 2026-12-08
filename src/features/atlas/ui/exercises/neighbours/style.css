@@ -1,0 +1,49 @@
+.nb-cell.nb-class-0 {
+  fill: var(--color-lane-genai);
+  opacity: 0.16;
+}
+
+.nb-cell.nb-class-1 {
+  fill: var(--color-flare);
+  opacity: 0.16;
+}
+
+.nb-dot.nb-class-0 {
+  fill: var(--color-lane-genai);
+}
+
+.nb-dot.nb-class-1 {
+  fill: var(--color-flare);
+}
+
+.nb-held {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.nb-held.nb-class-0 {
+  stroke: var(--color-lane-genai);
+}
+
+.nb-held.nb-class-1 {
+  stroke: var(--color-flare);
+}
+
+.nb-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.nb-swatch.nb-class-0 {
+  background: var(--color-lane-genai);
+}
+
+.nb-swatch.nb-class-1 {
+  background: var(--color-flare);
+}
+
+.nb-swatch.nb-ring {
+  border: 1.5px solid var(--color-mute);
+}

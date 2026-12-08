@@ -1,0 +1,17 @@
+.sampling-row text {
+  fill: var(--color-fg);
+}
+
+.sampling-bar {
+  fill: var(--color-signal);
+}
+
+.sampling-before {
+  fill: none;
+  stroke: var(--color-hairline-strong);
+  stroke-dasharray: 3 3;
+}
+
+.sampling-cut text {
+  fill: var(--color-dim);
+}

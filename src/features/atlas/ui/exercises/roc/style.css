@@ -1,0 +1,56 @@
+.atlas-roc-path {
+  fill: none;
+}
+
+.atlas-roc-curve {
+  stroke: var(--color-signal);
+}
+
+.atlas-roc-chance {
+  stroke: var(--color-dim);
+  stroke-dasharray: 4 4;
+}
+
+.atlas-roc-point {
+  fill: var(--color-flare);
+  stroke: var(--color-void);
+  stroke-width: 1.5;
+}
+
+.atlas-roc-negatives {
+  stroke: var(--color-lane-web);
+}
+
+.atlas-roc-positives {
+  stroke: var(--color-flare);
+}
+
+.atlas-roc-cut {
+  stroke: var(--color-signal);
+  stroke-width: 2;
+}
+
+.atlas-swatch.atlas-roc-curve {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.atlas-roc-chance {
+  border-top-style: dashed;
+  border-color: var(--color-dim);
+}
+
+.atlas-swatch.atlas-roc-point {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-flare);
+}
+
+.atlas-swatch.atlas-roc-negatives {
+  border-color: var(--color-lane-web);
+}
+
+.atlas-swatch.atlas-roc-positives {
+  border-color: var(--color-flare);
+}

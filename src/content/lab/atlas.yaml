@@ -1,0 +1,34 @@
+kicker: ML Atlas
+title: Machine learning you can change and measure
+intro: >-
+  Each idea is a small exercise with a goal. Change the data or the settings, and the numbers that matter in practice are
+  computed in your browser as you go. Every practice cites its source.
+description: >-
+  Interactive machine-learning exercises by Kristiyan Dimitrov: regression, evaluation, optimization, vision, LLM
+  sampling, retrieval and drift, each with a goal and sourced best practices.
+teaser:
+  title: ML Atlas
+  text: >-
+    Machine-learning ideas as exercises with goals: fit a line, tune a threshold, scale features for KNN, catch a data
+    leak, chunk a CV for retrieval and watch drift raise an alarm.
+  button: Open the ML Atlas
+themes:
+  - { id: classical, name: Classical ML }
+  - { id: evaluation, name: Model evaluation }
+  - { id: optimization, name: Optimization }
+  - { id: vision, name: Computer vision }
+  - { id: llm, name: Language models }
+  - { id: retrieval, name: Retrieval }
+  - { id: mlops, name: MLOps }
+labels:
+  idea: The idea
+  practice: In practice
+  mistake: Common mistake
+  measure: How it is measured
+  used: Where I used it
+  goal: Goal
+  done: Goal reached
+  pick: Pick an exercise to start.
+  progress: '{done} of {n} goals reached'
+  reached: goal reached
+  back: Back to the AI Lab

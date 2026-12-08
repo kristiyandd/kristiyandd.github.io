@@ -1,0 +1,249 @@
+order: 11
+theme: retrieval
+title: Chunk a CV for search
+blurb: Cut the CV into chunks, search it with this site's own engine, and count how many answers come back.
+idea: >-
+  Retrieval-augmented generation (RAG) answers from passages it looks up first, so a long document is cut into chunks
+  that are searched one by one, and the best few go into the prompt. The cut decides what can come back: a chunk too
+  small loses its subject or splits an answer in two, a chunk too large still holds the answer but sends the model far
+  more text than the question needs.
+practice:
+  - text: >-
+      Start from a known default and tune from there: OpenAI file search cuts 800-token chunks with 400 tokens of
+      overlap, and never allows overlap above half the chunk size.
+    source: OpenAI, retrieval
+    url: https://developers.openai.com/api/docs/guides/retrieval
+  - text: >-
+      Give each chunk its context. Prepending a short chunk-specific note before indexing cut failed retrievals in the
+      top 20 by 35%; adding a keyword (BM25) index over the same chunks made it 49%.
+    source: Anthropic, contextual retrieval
+    url: https://www.anthropic.com/news/contextual-retrieval
+  - text: >-
+      Measure retrieval on its own, with recall@k over a labelled question set: the share of the relevant passages
+      that reach the top k.
+    source: TorchMetrics, retrieval recall
+    url: https://lightning.ai/docs/torchmetrics/stable/retrieval/recall.html
+mistake: >-
+  Picking a chunk size by eye. A bad cut only shows later, as fluent answers with nothing behind them; and overlap set
+  too high fills the index and the top results with near-copies of the same text.
+measure: Recall@k on real questions for each chunking setting, with the share of duplicated text and the tokens sent.
+used: >-
+  Knowledge ingestion, chunking, embeddings and hybrid search (BM25 plus vectors) for RAG, including an AI
+  math-exercise generator built on FAISS and Weaviate.
+goal: >-
+  Get **all 12 answers into the top 3** (Recall@3 of 100%) while sending **at most 120 words** per question and
+  duplicating **at most 25%** of the text.
+win: 'All answers found: Recall@3 {recall}, {context} words per question, {duplication} duplicated.'
+data:
+  k: 3
+  target: { recall: 1, duplication: 0.25, context: 120 }
+  size: { min: 5, max: 200, step: 5, initial: 10 }
+  overlap: { min: 0, max: 100, step: 5, initial: 0 }
+  sections:
+    - name: Veloveto
+      parts:
+        - >-
+          Sole engineer of a platform for discovering, planning and publishing multi-day cycling tours: Django backend
+          and API, Next.js/React web app, AI content pipeline, ETL pipeline and cloud infrastructure.
+        - The same API powers the mobile app.
+        - 'Search layer re-architected with GIN-indexed full-text search and optimized candidate queries: latency down 5–10×.'
+        - >-
+          Grounded bilingual EN/DE content generation with evidence-based validation, independent review, automated
+          quality checks and cost controls.
+        - >-
+          Server-side assembly of climate context and fact packs (no vector store required); computed grounding
+          confidence per section.
+        - >-
+          A rider asks in plain words or sends a GPX file; a tool-calling agent draws routes with typed tools, custom
+          scoring and ranking, under a per-turn budget, and checks the figures in its answer against the route's stored
+          figures.
+        - >-
+          AI tour-planning assistant: supervisor orchestrating sub-agents (routing, POIs, accommodation, weather) over an
+          MCP server, streaming refinement, RAG over travel guides and hybrid pgvector + keyword search.
+    - name: HubKonnect
+      parts:
+        - >-
+          Sole engineer of an AI platform for large franchise networks that delivers data-grounded marketing plans,
+          performance analysis and insights through a conversational AI agent.
+        - >-
+          Plans constrained by real business data: demographics, competitor density, trade area radius, campaign windows
+          and historical performance.
+    - name: NETMAIL
+      parts:
+        - >-
+          Sole developer for over 4 years of a cloud platform for email analytics, archiving and restoring, integrated
+          with Exchange, OneDrive, Teams and SharePoint.
+        - The Java CSN-XML parser processed a backlog of over 10 TB of mail at launch.
+    - name: AI-powered adaptive learning platform
+      parts:
+        - >-
+          As the sole engineer, designed and built a platform that generates curriculum-aligned math exercises,
+          personalized through difficulty scaling, real-time feedback and structured metadata.
+        - End-to-end workflows turning LaTeX-based materials into interactive tasks.
+        - 'sole engineer of an AI math-exercise generator: RAG, hybrid search (FAISS, Weaviate), LangChain/LangGraph.'
+    - name: Arcana Labs
+      parts:
+        - A platform where artists try multiple models and generate images, as a Discord bot and a web application.
+        - Custom LoRA model training, ControlNet-style controls (depth, pose, sketch) and image-to-video.
+    - name: WarehouseAI
+      parts:
+        - >-
+          The AI agent of a multi-tenant warehouse system: users manage inventory, goods receipts, dispatches and
+          invoices by chatting with or speaking to the agent.
+        - >-
+          Provider-agnostic LLM layer (Anthropic, OpenAI, Gemini, Groq) with token and cost tracking and a monthly
+          budget per tenant.
+    - name: Pontech
+      parts:
+        - >-
+          Owned the full computer-vision ML lifecycle: problem framing, data collection, cleaning and filtering,
+          annotation and labeling, dataset versioning and train/validation/test splits, preprocessing and augmentation,
+          training, hyperparameter tuning, transfer learning and fine-tuning
+        - >-
+          Evaluated models with precision, recall, F1, mAP, IoU and confusion matrices; ran error analysis to drive new
+          data and labels; tracked experiments across training runs
+        - >-
+          Built classification, detection and OCR models with PyTorch, TensorFlow, OpenCV, YOLO, ResNet and Tesseract;
+          optimized them (quantization, pruning, ONNX, TensorRT) and deployed to servers, edge devices and Android
+          (Java), with monitoring, data-drift checks and retraining loops
+        - >-
+          drone power-line inspection (insulator defect detection) and energy forecasting (grid-loss cost, solar
+          output) models
+        - >-
+          predictive analytics, stochastic methods, fuzzy logic, evolutionary algorithms, scikit-learn, KNIME, Orange;
+          structured and presented products and ideas for sales pitches
+        - >-
+          physical multi-GPU rigs with CUDA, cuDNN and Tensor Cores (mixed precision), maximizing GPU utilization;
+          Darknet (YOLO), tensorflow-gpu, Keras, Detectron2, Theano, PyCUDA, CuPy, Numba, RAPIDS (cuDF, cuML), OpenCV CUDA
+    - name: Asvoria
+      parts:
+        - >-
+          Web3 platform for multi-chain projects: token launchpad, NFT marketplace and crypto gig marketplace on Solana
+          and EVM.
+        - Front-end apps, wallet connections, on-chain data feeds, AWS backend and Terraform.
+    - name: EveryMatrix casino portal
+      parts:
+        - >-
+          Backend for managing white labels, providers, casinos and games: VIP levels, promotions, rakebacks, RTP
+          statistics, deposits and withdrawals.
+        - NestJS, Prisma, Kafka, RabbitMQ, microservices.
+    - name: ČEZ Bulgaria meter reader
+      parts:
+        - >-
+          Android app with a model that recognizes digits on electricity meters through glare and low light, and works
+          offline.
+    - name: Drone power-line inspection
+      parts:
+        - >-
+          Locates insulators and detects broken sheds, cracks, flashover and burn marks, and contamination, with a custom
+          four-layer CNN.
+    - name: Sensata
+      parts:
+        - >-
+          Supervised model detecting automotive sensor defects; feature engineering, hyperparameter tuning and model
+          selection to a 90% detection rate.
+    - name: Solar output forecasting
+      parts:
+        - Forecast of solar panel output from weather data (Python, Pandas, Matplotlib, weather APIs).
+    - name: thyssenKrupp
+      parts:
+        - Platform for gathering and analysing sensor data, with IoT and WebUSB integration on AWS.
+    - name: WBC
+      parts:
+        - E-commerce and order management for a UK packaging wholesaler. React, GraphQL, NestJS, AWS.
+    - name: WashTec AG
+      parts:
+        - >-
+          Electron app for sales representatives to build sales agreements and estimates, with cross-platform PDF
+          generation.
+    - name: TagSpaces
+      parts:
+        - >-
+          File manager that organizes local files with tags, on Windows, Linux, Mac, Android, iPhone, Firefox and
+          Chrome.
+  questions:
+    - ask: Which libraries did the math-exercise generator use for hybrid search?
+      answer: hybrid search (FAISS, Weaviate)
+    - ask: How much faster did the Veloveto search layer get?
+      answer: 'latency down 5–10×'
+    - ask: How large was the mail backlog the NETMAIL parser processed?
+      answer: a backlog of over 10 TB of mail
+    - ask: Which LLM providers does the WarehouseAI layer support?
+      answer: (Anthropic, OpenAI, Gemini, Groq)
+    - ask: Which ControlNet-style controls did Arcana Labs offer?
+      answer: ControlNet-style controls (depth, pose, sketch)
+    - ask: Which business data constrain the HubKonnect marketing plans?
+      answer: demographics, competitor density, trade area radius
+    - ask: Where were the Pontech detection models deployed?
+      answer: deployed to servers, edge devices and Android (Java)
+    - ask: How does the route planner agent check the figures in its answer?
+      answer: "checks the figures in its answer against the route's stored figures"
+    - ask: Which metrics evaluated the Pontech models?
+      answer: precision, recall, F1, mAP, IoU and confusion matrices
+    - ask: What does Veloveto assemble on the server for grounding?
+      answer: climate context and fact packs
+    - ask: What detection rate did the Sensata sensor model reach?
+      answer: a 90% detection rate
+    - ask: Which conditions can the meter reader read digits through?
+      answer: through glare and low light
+  search:
+    synonyms:
+      cv: vision
+      vision: vision camera image detection cnn yolo
+      production: production deployment deployed monitoring
+      agent: agents langgraph
+      agents: agent langgraph multi-agent
+      aws: aws bedrock agentcore
+      migration: migration backlog converts
+      fine: lora fine-tuning
+      tuning: lora fine-tuning hyperparameter
+      evals: eval judge golden harness
+      guardrails: guardrails injection security pii
+      mobile: android mobile offline
+      forecasting: forecast forecasting regression predicting
+      rag: rag retrieval hybrid embeddings
+      search: search hybrid bm25 solr
+      gpu: gpu cuda multi-gpu
+      anomaly: anomaly defect drift
+    stopwords:
+      [
+        has,
+        he,
+        the,
+        to,
+        in,
+        'on',
+        of,
+        and,
+        a,
+        any,
+        did,
+        does,
+        do,
+        you,
+        with,
+        models,
+        experience,
+        what,
+        have,
+        your,
+        for,
+        is,
+      ]
+  text:
+    size: Chunk size (words)
+    overlap: Overlap (words)
+    recall: Recall@3
+    context: Words sent per question
+    duplication: Duplicated text
+    chunks: Chunks
+    found: found
+    missed: missed
+    plot: >-
+      The text as a row of chunks, alternating between two lanes so overlaps show, and below it where each question's
+      answer sits, marked as found or missed
+    words: words
+    note: >-
+      The search is this site's own CV search (BM25 with spelling matches and the same synonyms and common words),
+      run over these chunks instead of the CV passages. A question counts as found when one of the top 3 chunks holds
+      its whole answer phrase. The text is {total} words long.

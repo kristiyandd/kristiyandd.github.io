@@ -1,0 +1,32 @@
+.atlas-chunk {
+  fill: var(--color-ice);
+  fill-opacity: 0.18;
+  stroke: var(--color-ice);
+  stroke-opacity: 0.7;
+  stroke-width: 1;
+}
+
+rect.atlas-answer-found {
+  fill: var(--color-lane-ml);
+}
+
+rect.atlas-answer-missed {
+  fill: var(--color-flare);
+}
+
+.atlas-questions {
+  font-size: var(--text-telemetry);
+}
+
+.atlas-status {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.atlas-status.atlas-answer-found {
+  color: var(--color-lane-ml);
+}
+
+.atlas-status.atlas-answer-missed {
+  color: var(--color-flare);
+}

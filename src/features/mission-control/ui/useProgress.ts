@@ -1,38 +1,11 @@
-import { useSyncExternalStore } from 'react';
+import { useStored } from '@shared/react/useStored';
 import { parseProgress, type Progress } from '../domain/incidents';
-
-const KEY = 'kd-incidents';
-const listeners = new Set<() => void>();
-
-function read(): string {
-  try {
-    return localStorage.getItem(KEY) ?? '';
-  } catch (_err) {
-    return '';
-  }
-}
-
-function subscribe(listener: () => void): () => void {
-  listeners.add(listener);
-  addEventListener('storage', listener);
-  return () => {
-    listeners.delete(listener);
-    removeEventListener('storage', listener);
-  };
-}
 
 /** The visitor's Mission control progress, kept per browser; storage may be unavailable, which simply means none. */
 export function useProgress(): readonly [Progress, (next: Progress) => void] {
-  const raw = useSyncExternalStore(subscribe, read, () => '');
+  const [raw, store] = useStored('kd-incidents');
   const save = (next: Progress) => {
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next));
-    } catch (_err) {
-      return;
-    }
-    listeners.forEach((l) => {
-      l();
-    });
+    store(JSON.stringify(next));
   };
   return [parseProgress(raw), save] as const;
 }

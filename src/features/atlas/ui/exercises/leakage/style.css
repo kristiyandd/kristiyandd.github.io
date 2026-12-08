@@ -1,0 +1,19 @@
+.lk-label {
+  fill: var(--color-mute);
+}
+
+.lk-value {
+  fill: var(--color-fg);
+}
+
+.lk-track {
+  fill: var(--color-hairline);
+}
+
+.lk-test {
+  fill: var(--color-flare);
+}
+
+.lk-future {
+  fill: var(--color-lane-ml);
+}

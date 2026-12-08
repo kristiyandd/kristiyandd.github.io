@@ -1,0 +1,30 @@
+---
+import { AtlasSection, atlasCopy } from '@features/atlas';
+import { ContactSection } from '@features/contact';
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+import Base from '../../layouts/Base.astro';
+
+const [profile, labels, atlas] = await Promise.all([profileCopy(), labelsCopy(), atlasCopy()]);
+const rail = [
+  { id: 'top', nav: atlas.kicker },
+  { id: 'contact', nav: labels.nav.contact },
+];
+---
+
+<Base title={`${profile.name}, ${atlas.kicker}`} description={atlas.description} path="lab/atlas/" sections={rail}>
+  <main>
+    <header id="top" class="gutter mx-auto grid max-w-[92rem] scroll-mt-16 gap-4 pt-24 pb-8 xl:pl-44">
+      <a href="/lab/" class="telemetry text-signal">
+        ← {atlas.labels.back}
+      </a>
+      <p class="telemetry m-0 flex items-center gap-2 text-signal">
+        <span class="size-2 rounded-full bg-signal" aria-hidden="true"></span>
+        {atlas.kicker}
+      </p>
+      <h1 class="m-0 max-w-[20ch] text-[clamp(2.6rem,5.6vw,4.8rem)] leading-[0.98] font-semibold">{atlas.title}</h1>
+      <p class="m-0 max-w-[62ch] text-[1.05rem]">{atlas.intro}</p>
+    </header>
+    <AtlasSection />
+    <ContactSection />
+  </main>
+</Base>

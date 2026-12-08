@@ -1,0 +1,67 @@
+order: 12
+theme: mlops
+title: Catch data drift
+blurb: Shift the live data away from the training data and watch the Population Stability Index climb to the alert line.
+idea: >-
+  A model learns from one sample of the world and then meets another. When the inputs in production move away from
+  the ones it was trained on, its answers can go wrong without any error. Drift monitoring compares the two: bin the
+  feature, put the share of reference and live values side by side, and add up how far each bin has moved. The
+  Population Stability Index (PSI) does this as the sum over bins of (live − reference) × ln(live / reference).
+practice:
+  - text: >-
+      Choose a distance per feature type and an alert threshold per feature. Vertex AI Model Monitoring (v1) compares
+      numeric features with Jensen-Shannon divergence and categorical ones with L-infinity distance, with a default
+      threshold of 0.3; it can also watch inputs when no training data is at hand.
+    source: Google Cloud, Vertex AI model monitoring
+    url: https://docs.cloud.google.com/vertex-ai/docs/model-monitoring/overview
+  - text: >-
+      Treat the usual PSI cut-offs, 0.1 to watch and 0.25 to act, as rules of thumb, not a standard. A fixed constant
+      ignores sample size: it calls for a rebuilt model too often on small samples and not often enough on large ones.
+    source: Potgieter et al., arXiv 2307.11878
+    url: https://arxiv.org/abs/2307.11878
+  - text: >-
+      Watch the quality of the predictions too, once labels arrive. Concept drift, a change in how the inputs relate
+      to the target, can leave the inputs looking exactly as before.
+    source: Gama et al., ACM Computing Surveys
+    url: https://doi.org/10.1145/2523813
+mistake: >-
+  Alerting on a significance test over a huge sample. With enough rows, every tiny shift becomes "significant" and
+  the alerts stop being read; an effect size such as PSI or a distance, with a threshold chosen for the feature, keeps
+  the alarm for shifts that matter.
+measure: >-
+  PSI or a distance per feature between the training and live data, on a schedule, alongside the model's quality on
+  labelled live data.
+used: >-
+  Computer-vision models deployed to servers, edge devices and Android, with monitoring, data-drift checks and
+  retraining loops.
+goal: Move the live data until the total PSI **just crosses the alert line of 0.25**, landing between 0.25 and 0.30.
+win: 'PSI is {psi} with the live mean at {mean} and the spread at {spread}: just past the alert line.'
+data:
+  seeds: { reference: 58, live: 59 }
+  count: 2000
+  reference: { mean: 50, spread: 10 }
+  bins: { min: 20, max: 80, count: 10 }
+  floor: 0.0001
+  watch: 0.1
+  alert: 0.25
+  band: 0.05
+  yMax: 0.5
+  mean: { min: 35, max: 65, step: 0.5, initial: 50 }
+  spread: { min: 5, max: 20, step: 0.5, initial: 10 }
+  text:
+    mean: Live mean
+    spread: Live spread (standard deviation)
+    psi: Total PSI
+    alarm: Reading
+    alarms: { calm: no change, watch: worth a look, alert: alert }
+    histogram: >-
+      Histograms of the reference and live samples over ten bins of the feature, as the share of values in each bin
+    terms: Bar chart of each bin's term of the PSI; the total is their sum
+    gauge: 'Total PSI of {psi}, against the lines at 0.1 and 0.25'
+    share: share
+    feature: feature
+    contribution: PSI per bin
+    legend: { reference: reference (training), live: live (production) }
+    noise: >-
+      Both samples hold {count} values drawn by a fixed seed. With nothing shifted, the PSI is still {base}: two
+      samples of the same distribution never match exactly. The 0.1 and 0.25 lines are conventions, not a standard.

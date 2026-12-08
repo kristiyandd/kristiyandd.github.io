@@ -1,0 +1,91 @@
+.atlas-tile {
+  height: 100%;
+}
+
+.atlas-plot {
+  border: 1px solid var(--color-hairline);
+  background: rgb(4 16 34 / 0.45);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.atlas-axis line {
+  stroke: var(--color-hairline-strong);
+}
+
+.atlas-axis .atlas-grid {
+  stroke: var(--color-hairline);
+  stroke-dasharray: 2 4;
+}
+
+.atlas-axis text {
+  fill: var(--color-dim);
+}
+
+.atlas-axis .atlas-axis-label {
+  fill: var(--color-mute);
+}
+
+.atlas-dot {
+  fill: var(--color-ice);
+}
+
+.atlas-dot-alert {
+  fill: var(--color-flare);
+}
+
+.atlas-gap line {
+  stroke: var(--color-flare);
+  stroke-dasharray: 2 3;
+  opacity: 0.6;
+}
+
+.atlas-line {
+  stroke-width: 2.5;
+}
+
+.atlas-line-yours {
+  stroke: var(--color-signal);
+}
+
+.atlas-line-squares {
+  stroke: var(--color-lane-genai);
+  stroke-dasharray: 7 5;
+}
+
+.atlas-line-absolute {
+  stroke: var(--color-lane-ml);
+  stroke-dasharray: 2 4;
+}
+
+.atlas-legend {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.atlas-swatch {
+  display: inline-block;
+  width: 1.4rem;
+  border-top: 2.5px solid;
+}
+
+.atlas-swatch.atlas-line-yours {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.atlas-line-squares {
+  border-top-style: dashed;
+  border-color: var(--color-lane-genai);
+}
+
+.atlas-swatch.atlas-line-absolute {
+  border-top-style: dotted;
+  border-color: var(--color-lane-ml);
+}
+
+.atlas-source {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--color-signal);
+  white-space: nowrap;
+}

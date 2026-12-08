@@ -1,0 +1,70 @@
+order: 6
+theme: classical
+title: k-means, one step at a time
+blurb: Step k-means through assign and update, and see how much the starting centres decide where it ends.
+idea: >-
+  k-means splits points into k clusters by repeating two steps: assign every point to its nearest centre, then move
+  every centre to the mean of its points. Inertia, the sum of squared distances from points to their centres, never
+  rises along the way, so the run always stops; but it can stop in a local minimum that depends on where the centres
+  started.
+practice:
+  - text: >-
+      Start from scikit-learn's defaults: init='k-means++', n_init='auto' (one run with k-means++, ten with random
+      starts), max_iter=300 and tol=1e-4. A run stops when the centres move less than the tolerance or at the
+      iteration cap, not only when nothing changes at all.
+    source: scikit-learn, KMeans
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.cluster.KMeans.html
+  - text: >-
+      k-means++ picks the first centre at random and each next one with probability proportional to its squared
+      distance from the nearest centre already chosen; its expected inertia is at most 8(ln k + 2) times the optimum.
+    source: Arthur & Vassilvitskii, 2007
+    url: https://theory.stanford.edu/~sergei/papers/kMeansPP-soda.pdf
+  - text: >-
+      Read inertia with care: it is not a normalised metric, and it assumes convex clusters spread
+      equally in every direction (isotropic).
+    source: scikit-learn, clustering
+    url: https://scikit-learn.org/stable/modules/clustering.html
+mistake: >-
+  Trusting one random start. It can end with two centres inside one cluster while several other clusters share a
+  single centre, at an inertia several times the best run's.
+measure: Inertia at a fixed k, lower is better, compared across several starts; the silhouette score as a second view.
+goal: Finish a run with **inertia within 1%** of the best of 50 k-means++ starts.
+win: 'Start {start} with {init} ended at inertia {inertia}, against a best of {best}.'
+data:
+  seed: 1
+  k: 5
+  blobs:
+    - { centre: [2.5, 7.5], spread: [0.6, 0.6], count: 60 }
+    - { centre: [7.5, 8], spread: [0.5, 0.5], count: 20 }
+    - { centre: [5, 4.5], spread: [0.5, 0.5], count: 20 }
+    - { centre: [2, 2], spread: [0.5, 0.5], count: 20 }
+    - { centre: [8, 2.5], spread: [1.1, 0.4], count: 40 }
+  tol: 0.0001
+  maxIter: 300
+  starts: 50
+  within: 0.01
+  initialInit: random
+  view: { x: [0, 11], y: [0, 10] }
+  text:
+    init: Starting centres
+    inits:
+      random: Random points
+      plusPlus: k-means++
+    assign: Assign points
+    update: Move centres
+    finish: Run to the end
+    restart: New start
+    phase:
+      assign: 'Next: give every point the colour of its nearest centre.'
+      update: 'Next: move every centre to the mean of its points.'
+      done: 'Finished: the centres have stopped moving, within the tolerance. Try a new start, or the other way of choosing them.'
+    start: Start
+    iteration: Iterations
+    inertia: Inertia
+    best: 'Best of {starts}'
+    plot: Scatter plot of the points, coloured by cluster, with the k-means centres as diamonds
+    history: Line chart of inertia after each iteration, with the best inertia as a dashed line
+    historyX: iteration
+    tally: >-
+      On this data, {random} of {starts} random starts and {plusPlus} of {starts} k-means++ starts end within 1% of
+      the best.

@@ -1,0 +1,57 @@
+order: 4
+theme: evaluation
+title: Read a ROC curve
+blurb: Pull two classes apart, watch the ROC curve and its AUC respond, then choose an operating point.
+idea: >-
+  The ROC curve plots the true-positive rate against the false-positive rate for every threshold at once. The area
+  under it, AUC, is the probability that a random positive scores above a random negative: 1.0 is perfect, 0.5 is
+  chance and below 0.5 is worse than chance. For two normal classes of unit spread whose means are d apart, AUC equals
+  Φ(d / √2), so d = 1.6 gives 0.871.
+practice:
+  - text: >-
+      Choose the operating point by cost: a low false-positive rate when false alarms are expensive, a high
+      true-positive rate when misses are.
+    source: Google ML Crash Course, ROC and AUC
+    url: https://developers.google.com/machine-learning/crash-course/classification/roc-and-auc
+  - text: >-
+      Pass the positive-class score, predict_proba(X)[:, 1], to roc_auc_score, and set max_fpr when only the
+      low-false-positive region matters.
+    source: scikit-learn, model evaluation
+    url: https://scikit-learn.org/stable/modules/model_evaluation.html
+  - text: >-
+      On imbalanced data, read a precision-recall curve as well. ROC can be deceptive there, and a random classifier's
+      precision-recall baseline is the share of positives, P / (P + N).
+    source: Saito and Rehmsmeier, PLOS ONE 2015
+    url: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432
+mistake: >-
+  Passing hard 0/1 predictions instead of scores, which collapses the curve to a single point. Or reading AUC as
+  calibration: it measures only the ranking, so judge probabilities with log loss or the Brier score.
+measure: roc_auc_score (the Mann-Whitney probability), the TPR at the FPR you can afford, and PR-AUC when positives are rare.
+goal: Reach **AUC ≥ 0.90**, then set a threshold with **FPR ≤ 5%** and **TPR ≥ 80%**.
+win: 'AUC {auc}: the threshold catches {tpr} of the positives and flags {fpr} of the negatives.'
+data:
+  seed: 7
+  count: 200
+  goal: { auc: 0.9, maxFpr: 0.05, minTpr: 0.8 }
+  separation: { min: 0, max: 3, step: 0.1, initial: 0.8 }
+  threshold: { min: -3, max: 5, step: 0.05, initial: 0 }
+  bins: 40
+  scoreRange: [-4, 6]
+  text:
+    separation: Separation d (standard deviations)
+    threshold: Threshold
+    rocPlot: ROC curve of the 400 sampled scores, the chance diagonal and the point of the current threshold
+    scorePlot: Score distributions of the 200 negatives and the 200 positives, with the threshold
+    fprAxis: FPR
+    tprAxis: TPR
+    scoreAxis: score
+    legend:
+      curve: ROC of the sample
+      chance: chance (AUC 0.5)
+      point: your threshold
+      negatives: negatives
+      positives: positives
+    auc: AUC (sample)
+    population: AUC, Φ(d/√2)
+    fpr: FPR
+    tpr: TPR

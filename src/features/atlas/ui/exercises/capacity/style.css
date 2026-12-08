@@ -1,0 +1,30 @@
+.atlas-cap-path {
+  fill: none;
+}
+
+.atlas-cap-ring {
+  fill: none;
+  stroke: var(--color-flare);
+  stroke-width: 1.5;
+}
+
+.atlas-cap-train {
+  stroke: var(--color-ice);
+}
+
+.atlas-cap-validation {
+  stroke: var(--color-flare);
+}
+
+.atlas-cap-now {
+  stroke: var(--color-signal);
+  stroke-dasharray: 3 3;
+}
+
+.atlas-swatch.atlas-cap-train {
+  border-color: var(--color-ice);
+}
+
+.atlas-swatch.atlas-cap-validation {
+  border-color: var(--color-flare);
+}

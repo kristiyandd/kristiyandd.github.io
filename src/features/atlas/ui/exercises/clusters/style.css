@@ -1,0 +1,44 @@
+.km-point {
+  fill: var(--color-dim);
+}
+
+.km-centre {
+  stroke: var(--color-void);
+  stroke-width: 2;
+}
+
+.km-trace {
+  fill: none;
+}
+
+.km-c0 {
+  fill: var(--color-signal);
+}
+
+.km-c1 {
+  fill: var(--color-flare);
+}
+
+.km-c2 {
+  fill: var(--color-lane-ml);
+}
+
+.km-c3 {
+  fill: var(--color-lane-genai);
+}
+
+.km-c4 {
+  fill: var(--color-ice);
+}
+
+.km-c5 {
+  fill: var(--color-teal);
+}
+
+.km-c6 {
+  fill: var(--color-sky);
+}
+
+.km-c7 {
+  fill: var(--color-lane-web);
+}

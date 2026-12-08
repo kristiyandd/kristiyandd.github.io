@@ -1,0 +1,62 @@
+order: 2
+theme: evaluation
+title: Pick the model's capacity
+blurb: Raise a polynomial's degree and watch the training error fall while the validation error turns back up.
+idea: >-
+  A model with too little capacity misses the pattern on the training data and on new data alike: it underfits. One
+  with too much also learns the noise in its training set and does worse on new data: it overfits. Only the error on
+  data the model was not fitted to tells the two apart. For squared error, the expected error splits into bias² (too
+  simple), variance (too sensitive to the training set) and noise that no model removes.
+practice:
+  - text: >-
+      Read the training and validation curves together. Both poor means underfitting; good on training and poor on
+      validation means overfitting. A poor training score with a good validation score is usually not possible.
+    source: scikit-learn, learning curves
+    url: https://scikit-learn.org/stable/modules/learning_curve.html
+  - text: >-
+      Never tune on the test set: what the model learns about it leaks in, and the test score stops measuring
+      generalisation. When three separate sets would leave too few examples, use cross-validation.
+    source: scikit-learn, cross-validation
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
+  - text: >-
+      Stop early on a held-out split. In scikit-learn's MLPClassifier, early_stopping=True holds out 10% of the
+      training data and stops after 10 epochs without improvement; it is off by default.
+    source: scikit-learn, MLPClassifier
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html
+mistake: >-
+  Choosing the degree by training error. The training error falls with every degree you add, so the most complex
+  model always wins on training data. In scikit-learn's own version of this demo, degree 4 has a cross-validated MSE
+  of 0.0432 and degree 15 one of 1.83e+08.
+measure: Validation or cross-validated MSE for each degree, read next to the training MSE.
+used: >-
+  Feature engineering, hyperparameter tuning and model selection for a supervised model that detects automotive
+  sensor defects, taken to a 90% detection rate.
+goal: Find **the degree with the lowest validation MSE**.
+win: >-
+  Degree {degree} has the lowest validation MSE, {validation}. Every higher degree fits the training points more closely
+  and does worse on validation.
+data:
+  seed: 1
+  train: 15
+  validation: 30
+  noise: 0.1
+  degree: { min: 1, max: 12, step: 1, initial: 1 }
+  yRange: [-1.6, 1.6]
+  logRange: [-3, 1]
+  text:
+    degree: Polynomial degree
+    train: Training MSE
+    validation: Validation MSE
+    gap: Validation − training
+    fitPlot: >-
+      The 15 training points, the 30 validation points, the true curve, and the polynomial fitted to the training
+      points
+    errorPlot: Training and validation MSE on a log scale for each degree you have tried
+    errorAxis: log₁₀ MSE
+    degreeAxis: degree
+    tried: The error chart fills in with each degree you try.
+    legend:
+      fit: fitted polynomial
+      truth: true curve
+      train: training points and error
+      validation: validation points and error

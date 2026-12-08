@@ -1,0 +1,64 @@
+order: 10
+theme: llm
+title: Temperature and top-p
+blurb: Reshape a language model's next-word odds with temperature and top-p, one knob at a time.
+idea: >-
+  A language model scores every candidate next token, and softmax turns the scores (logits z) into probabilities,
+  pᵢ = e^(zᵢ/T) / Σ e^(zⱼ/T). Temperature T divides the logits first: below 1 it sharpens the odds towards the top
+  word, near 0 it approaches always picking it, at 1 it leaves the trained distribution as it is, and above 1 it
+  flattens it. Top-p keeps only the nucleus, the smallest set of most likely tokens whose probabilities add up to top-p
+  or more, and samples from those. Both change how the model picks, not what it knows.
+practice:
+  - text: >-
+      Know the defaults. When a model sets none of its own, Hugging Face generation uses temperature 1.0, top_k 50 and
+      top_p 1.0.
+    source: Hugging Face, generation
+    url: https://huggingface.co/docs/transformers/main_classes/text_generation
+  - text: >-
+      For open-ended text, sample from a nucleus: it cuts the unreliable tail of the distribution and still keeps the
+      output varied.
+    source: Holtzman et al., nucleus sampling
+    url: https://arxiv.org/abs/1904.09751
+  - text: >-
+      Check whether your API still takes these knobs. Under Claude API version 2026-10-21, a request that sends
+      temperature, top_p or top_k gets a 400 error, even at the default value, and Claude 4.7 and later models accept
+      only the defaults.
+    source: Claude API, migration to 2026-10-21
+    url: https://platform.claude.com/docs/en/api/migration-2026-10-21
+mistake: >-
+  Moving temperature and top-p together, or raising temperature for creativity on a factual task. The effects compound
+  and are hard to reason about.
+measure: >-
+  For a fixed prompt, the spread of many samples (distinct-n, self-BLEU) set against task accuracy or human ratings.
+goal: >-
+  One knob at a time: with temperature, make the top word **at least 90% likely**; with top-p, leave **exactly 3
+  words** in the nucleus.
+win: 'Temperature {temperature} made the top word at least 90% likely, and top-p {topP} kept exactly 3 words.'
+data:
+  prompt: The power line was inspected by a
+  words: [drone, crew, helicopter, robot, team, camera, technician, satellite]
+  logits: [3.2, 2.4, 1.9, 1.3, 1.0, 0.6, 0.2, -0.4]
+  temperature: { min: 0.1, max: 2, step: 0.05, initial: 1 }
+  topP: { min: 0.05, max: 1, step: 0.05, initial: 1 }
+  goal: { top: 0.9, kept: 3 }
+  text:
+    prompt: Prompt
+    toy: >-
+      Toy logits chosen for this exercise, not taken from a real model. Solid bars are the probabilities the sampler
+      draws from; dashed outlines show a word's probability before the top-p cut.
+    knob: Knob to tune
+    knobs:
+      temperature: Tune temperature
+      topP: Tune top-p
+    temperature: Temperature T
+    topP: Top-p
+    locked: Only one knob moves at a time; the other stays at its default of 1.
+    chart: Bar chart of the probability of each candidate next word, with the words outside the nucleus greyed out
+    top: Top word
+    kept: Words in the nucleus
+    entropy: Entropy, bits
+    parts:
+      sharp: Top word at least 90% likely, by temperature
+      cut: Exactly 3 words in the nucleus, by top-p
+    done: done
+    open: to do

@@ -1,0 +1,65 @@
+order: 3
+theme: evaluation
+title: Set the decision threshold
+blurb: Move the cut-off on a classifier's scores and trade precision against recall when positives are rare.
+idea: >-
+  A classifier gives each example a score; a threshold turns the score into yes or no. Precision is the share of the
+  flagged examples that really are positive, recall the share of the positives that get flagged. Lowering the threshold
+  catches more positives and lets in more negatives with them, so recall rises as precision falls. F1, their harmonic
+  mean 2TP / (2TP + FP + FN), stays close to the worse of the two when they are far apart.
+practice:
+  - text: >-
+      Choose the threshold for the use case. scikit-learn calls the 0.5 default "most certainly not ideal for most use
+      cases", and warns against tuning the threshold on the training data.
+    source: scikit-learn, decision threshold
+    url: https://scikit-learn.org/stable/modules/classification_threshold.html
+  - text: >-
+      Report precision, recall and F1 instead of accuracy when positives are rare. With 1% positives, a model that
+      calls everything negative is 99% accurate.
+    source: Google ML Crash Course, accuracy, precision, recall
+    url: https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+  - text: >-
+      With more than two classes, choose the average on purpose: macro weights every class the same, weighted follows
+      each class's support, micro counts every sample-class pair.
+    source: scikit-learn, model evaluation
+    url: https://scikit-learn.org/stable/modules/model_evaluation.html
+mistake: >-
+  Chasing recall alone. Flag everything and recall reaches 100%, while precision falls to the share of positives: 5%
+  here at threshold 0. Accuracy hides the problem from the other side, because calling everything negative already
+  scores 95%.
+measure: The confusion matrix on held-out data, precision, recall and F1 per class, and the precision-recall curve.
+used: >-
+  Evaluating computer-vision models with precision, recall, F1 and confusion matrices, and running error analysis to
+  decide which new data and labels to collect.
+goal: Reach **recall ≥ 90%** while **precision stays ≥ 70%**.
+win: 'At threshold {threshold}, recall is {recall} and precision {precision}.'
+data:
+  seed: 3
+  negatives: { count: 950, mean: -3.5, spread: 1 }
+  positives: { count: 50, mean: 0, spread: 1 }
+  goal: { recall: 0.9, precision: 0.7 }
+  bins: 25
+  threshold: { min: 0, max: 1, step: 0.01, initial: 0.5 }
+  text:
+    threshold: Threshold
+    plot: >-
+      Score distributions of the 950 negatives and the 50 positives, each as a share of its own class, with the
+      threshold
+    scoreAxis: score
+    shareAxis: share of class
+    legend:
+      negatives: negatives (950)
+      positives: positives (50)
+      threshold: threshold
+    matrix:
+      caption: Confusion matrix, 1,000 examples
+      corner: actual \ called
+      calledPositive: positive
+      calledNegative: negative
+      actualPositive: positive
+      actualNegative: negative
+    precision: Precision
+    recall: Recall
+    f1: F1
+    accuracy: Accuracy
+    baseline: Always-negative accuracy

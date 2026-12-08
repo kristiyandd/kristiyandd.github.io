@@ -1,0 +1,11 @@
+---
+import { Atlas } from './Atlas';
+import { loadAtlas } from './loadAtlas';
+import './atlas.css';
+
+const props = await loadAtlas();
+---
+
+<section id="atlas" class="gutter mx-auto max-w-[92rem] scroll-mt-16 pb-24 xl:pl-44">
+  <Atlas client:visible {...props} />
+</section>

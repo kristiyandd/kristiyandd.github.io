@@ -1,0 +1,86 @@
+order: 9
+theme: vision
+title: Find the insulator's edges
+blurb: Edit a 3×3 kernel and slide it over a small picture of an insulator until it marks every edge and nothing else.
+idea: >-
+  A convolution layer slides a small grid of weights, the kernel, over the image; each output pixel is the sum of the
+  pixels under the kernel, each multiplied by its weight. The same nine weights are reused at every position, which is
+  why a few weights can find a pattern anywhere in the picture. A kernel whose weights sum to zero responds with zero
+  on flat areas and strongly where brightness changes.
+practice:
+  - text: >-
+      Know the defaults: PyTorch Conv2d uses stride 1 and no padding, so the output shrinks to
+      ⌊(H + 2p − d(k − 1) − 1)/s + 1⌋. A 20×20 image and a 3×3 kernel give 18×18.
+    source: PyTorch, Conv2d
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html
+  - text: >-
+      Pad when the size must hold. For a 3×3 kernel at stride 1, padding 1 keeps the size; padding='same' does the same
+      but supports no stride other than 1.
+    source: PyTorch, Conv2d
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.nn.Conv2d.html
+  - text: >-
+      Check the output size whenever padding or stride change: it depends on input size, kernel size, padding and
+      stride together, and the relationship differs from case to case.
+    source: Dumoulin & Visin, convolution arithmetic
+    url: https://arxiv.org/abs/1603.07285
+mistake: >-
+  Forgetting the padding. Every unpadded 3×3 layer trims one pixel from each side, so a deep stack runs out of image,
+  and a wrong size computed by hand shows up as a shape error at the first fully connected layer.
+measure: >-
+  Unit tests on output shapes, a look at the feature maps on images whose edges are known, and the accuracy of the
+  task the network serves.
+used: >-
+  Drone power-line inspection: a custom four-layer CNN located insulators and detected broken sheds, cracks, flashover
+  and burn marks, and contamination.
+goal: >-
+  Make the kernel mark **at least 90% of the edge pixels** with **at most 5% false alarms** on flat areas. A pixel
+  counts as marked when its response is 0.5 or more in absolute value.
+win: 'Your kernel marks {found} of the edge pixels, with {wrong} false alarms on flat areas.'
+data:
+  image:
+    size: 20
+    rod: [9, 10]
+    discs: [3, 8, 13]
+    discHeight: 3
+    discSpan: [4, 15]
+    background: 0.1
+    body: 0.9
+  goal: { threshold: 0.5, minFound: 0.9, maxFalse: 0.05 }
+  initial:
+    - [0, 0, 0]
+    - [0, 1, 0]
+    - [0, 0, 0]
+  weights: [-8, -7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+  presets:
+    - name: Identity
+      kernel: [[0, 0, 0], [0, 1, 0], [0, 0, 0]]
+    - name: Sharpen
+      kernel: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]
+    - name: Sobel, horizontal edges
+      kernel: [[-1, -2, -1], [0, 0, 0], [1, 2, 1]]
+    - name: Sobel, vertical edges
+      kernel: [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]]
+    - name: Laplacian, 4 neighbours
+      kernel: [[0, 1, 0], [1, -4, 1], [0, 1, 0]]
+  text:
+    kernel: Kernel weights
+    weight: 'Weight in row {row}, column {col}'
+    presets: Start from a known kernel
+    image: Input, 20×20
+    output: Your feature map
+    match: Against the true edges
+    imageLabel: A greyscale picture of an insulator, three discs on a vertical rod
+    outputLabel: The feature map your kernel produces, positive responses in one colour and negative in another
+    matchLabel: Which true edge pixels your kernel marks, which it misses, and which flat pixels it marks wrongly
+    found: Edge pixels marked
+    falseAlarms: False alarms
+    sum: Kernel sum
+    size: 'Output from {in}×{in}'
+    legend:
+      hit: edge marked
+      missed: edge missed
+      wrong: false alarm
+    note: >-
+      The kernel slides without being flipped. Strictly, that is cross-correlation, and it is what deep-learning
+      frameworks such as PyTorch compute under the name convolution; a learned kernel simply absorbs the flip. With
+      no padding the map loses a one-pixel border, which is the empty frame around the two maps on the right.

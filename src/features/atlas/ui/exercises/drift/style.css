@@ -1,0 +1,44 @@
+.atlas-bar-reference {
+  fill: none;
+  stroke: var(--color-ice);
+  stroke-width: 1.5;
+}
+
+.atlas-bar-live {
+  fill: var(--color-signal);
+  fill-opacity: 0.75;
+}
+
+.atlas-bar-term {
+  fill: var(--color-flare);
+  fill-opacity: 0.85;
+}
+
+.atlas-watch,
+.atlas-alert {
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.atlas-watch {
+  stroke: var(--color-ice);
+}
+
+.atlas-alert {
+  stroke: var(--color-flare);
+}
+
+.atlas-key {
+  display: inline-block;
+  width: 1rem;
+  height: 0.75rem;
+}
+
+.atlas-key-reference {
+  border: 1.5px solid var(--color-ice);
+}
+
+.atlas-key-live {
+  background: var(--color-signal);
+  opacity: 0.75;
+}

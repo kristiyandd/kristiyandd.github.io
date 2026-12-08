@@ -1,0 +1,62 @@
+order: 5
+theme: classical
+title: Scale before you measure distance
+blurb: Classify customers by their nearest neighbours, then watch a feature in the tens of thousands drown out the one that matters.
+idea: >-
+  k-nearest neighbours (KNN) has no training step: it keeps the training set and gives a new point the class most
+  common among the k training points closest to it. Closeness is one distance over all features together, so a
+  feature measured in the tens of thousands outweighs one measured in tens unless both are rescaled first.
+practice:
+  - text: >-
+      Rescale features before a distance-based model such as KNN. StandardScaler turns each feature into
+      (x − mean) / standard deviation; MinMaxScaler maps it onto the range 0 to 1.
+    source: scikit-learn, importance of feature scaling
+    url: https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html
+  - text: >-
+      Fit the scaler on the training split only and apply that same fit to the test split; a Pipeline does both
+      for you.
+    source: scikit-learn, common pitfalls
+    url: https://scikit-learn.org/stable/common_pitfalls.html
+  - text: >-
+      There is no universal k; the best value depends on the data. A larger k suppresses noise but makes the class
+      boundary less distinct.
+    source: scikit-learn, nearest neighbours
+    url: https://scikit-learn.org/stable/modules/neighbors.html
+mistake: >-
+  Running KNN on raw features. In scikit-learn's wine example a feature ranging up to about 1,000 dominates the
+  distance and one ranging from 1 to 10 is ignored. Here it shows as decision regions that run in horizontal bands
+  across income, and a held-out accuracy below 55% for every k.
+measure: Accuracy on held-out data against k, with the scaler fitted on the training split only.
+goal: Reach **held-out accuracy of at least 90%**.
+win: 'Held-out accuracy {accuracy} with k = {k} and {scaler} scaling.'
+data:
+  seed: 7
+  train: 120
+  test: 80
+  signal: { low: 33, high: 51, spread: 7 }
+  wide: { min: 15000, max: 95000 }
+  target: 0.9
+  k: { min: 1, max: 25, step: 2, initial: 5 }
+  initialScaler: none
+  view: { x: [10, 75], y: [10, 100], yUnit: 1000, columns: 26, rows: 18 }
+  text:
+    k: Neighbours (k)
+    scaler: Scaling
+    scalers:
+      none: None
+      standard: Standard
+      minmax: Min-max
+    accuracy: Held-out accuracy
+    share: Income's share of the distance
+    plot: >-
+      Scatter plot of customers by age and income, coloured by whether they bought, over the regions KNN assigns
+      to each class
+    xLabel: age
+    yLabel: income, k€
+    legend:
+      no: did not buy
+      yes: bought
+      held: held-out (ring)
+    note: >-
+      Simulated data: {train} training customers (dots) and {test} held-out ones (rings). Buying depends on age
+      only; income is noise on a far larger scale. The scaler is fitted on the training customers.

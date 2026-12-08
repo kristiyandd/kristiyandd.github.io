@@ -1,0 +1,59 @@
+order: 1
+theme: classical
+title: Fit a line by hand
+blurb: Set the slope and intercept yourself and get as close as least squares does. Then let one outlier tilt it.
+idea: >-
+  Linear regression picks the line with the smallest mean squared error (MSE): the average of the squared vertical gaps
+  between the points and the line. Squaring makes large misses count far more than small ones, which is also why a
+  single far point can pull the whole line towards it.
+practice:
+  - text: >-
+      Start from ordinary least squares as a baseline. It has no regularisation; when features are strongly correlated,
+      its estimate becomes very sensitive to noise and Ridge regression is the usual fix.
+    source: scikit-learn, linear models
+    url: https://scikit-learn.org/stable/modules/linear_model.html
+  - text: >-
+      When outliers are noise rather than signal, prefer an error that weighs every unit of miss equally: MSE moves
+      the model towards outliers, mean absolute error (MAE) does not.
+    source: Google ML Crash Course, loss
+    url: https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  - text: >-
+      Judge the line on data it was not fitted to. R² is 1 at best, 0 for always predicting the mean, and can be
+      negative.
+    source: scikit-learn, r2_score
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.r2_score.html
+mistake: >-
+  Letting one bad point decide the slope. It shows as a line that misses most points on one side and leaves a fan of
+  large errors; switch on the outlier below and compare the two fits.
+measure: MSE or MAE and R² on held-out data, plus a look at the residuals.
+used: >-
+  Regression models predicting the cost of electricity losses in the power grid, and a forecast of solar panel output
+  from weather data.
+goal: Get **your MSE within 5%** of the least-squares MSE.
+win: 'Your MSE is {yours}, against {best} for least squares: within 5%.'
+data:
+  seed: 11
+  count: 18
+  truth: { slope: 0.8, intercept: 1.5 }
+  noise: 0.9
+  xMin: 0
+  xMax: 10
+  yMax: 12
+  outlier: [9.2, 0.6]
+  tolerance: 0.05
+  slope: { min: -1, max: 2, step: 0.01, initial: 0.2 }
+  intercept: { min: -2, max: 8, step: 0.05, initial: 4 }
+  text:
+    slope: Slope
+    intercept: Intercept
+    outlier: Add one outlier
+    yours: Your MSE
+    best: Least-squares MSE
+    r2: Your R²
+    reveal: Show the least-squares line
+    plot: Scatter plot of the points with your line, the gaps to it, and the fitted lines
+    legend:
+      yours: your line
+      squares: least squares (MSE)
+      absolute: least absolute (MAE)
+    shift: 'With the outlier, the least-squares slope moves from {clean} to {dirty}; the MAE fit stays at {robust}.'

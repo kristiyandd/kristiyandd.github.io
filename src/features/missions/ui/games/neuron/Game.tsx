@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { Slider } from '@shared/react/Slider';
 import { TabList, TabPanel, useTabIds } from '@shared/react/Tabs';
 import { advanceFrames, reachedGoal, type DatasetKind, type Session } from '../../../domain/neuron';
 import type { GameProps } from '../../types';
@@ -89,42 +90,6 @@ function useTrainer(data: NeuronData, onWin: GameProps<NeuronData>['onWin'], can
     }
   };
   return { running, readout, toggle, rebuild, setRate };
-}
-
-interface SliderProps {
-  readonly label: string;
-  readonly range: NeuronData['hidden'];
-  readonly value: number;
-  readonly format: (v: number) => string;
-  readonly onChange: (v: number) => void;
-}
-
-function Slider({ label, range, value, format, onChange }: SliderProps) {
-  const id = useId();
-  return (
-    <div className="g-panel">
-      <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="g-label">
-          {label}
-        </label>
-        <output htmlFor={id} className="font-mono font-semibold text-fg">
-          {format(value)}
-        </output>
-      </div>
-      <input
-        id={id}
-        type="range"
-        className="w-full accent-signal"
-        min={range.min}
-        max={range.max}
-        step={range.step}
-        value={value}
-        onChange={(e) => {
-          onChange(Number(e.target.value));
-        }}
-      />
-    </div>
-  );
 }
 
 function Readouts({
