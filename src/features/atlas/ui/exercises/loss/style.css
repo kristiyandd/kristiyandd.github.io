@@ -1,0 +1,9 @@
+line.ls-truth {
+  stroke: var(--color-lane-ml);
+  stroke-dasharray: 2 4;
+}
+
+.atlas-swatch.ls-truth {
+  border-top-style: dotted;
+  border-color: var(--color-lane-ml);
+}

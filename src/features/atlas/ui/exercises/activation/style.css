@@ -1,0 +1,45 @@
+.act-cell {
+  opacity: 0.16;
+}
+
+.act-cell.act-class-0,
+.act-dot.act-class-0 {
+  fill: var(--color-lane-genai);
+}
+
+.act-cell.act-class-1,
+.act-dot.act-class-1 {
+  fill: var(--color-flare);
+}
+
+.act-held {
+  fill: none;
+  stroke-width: 1.2;
+}
+
+.act-held.act-class-0 {
+  stroke: var(--color-lane-genai);
+}
+
+.act-held.act-class-1 {
+  stroke: var(--color-flare);
+}
+
+.act-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.act-swatch.act-class-0 {
+  background: var(--color-lane-genai);
+}
+
+.act-swatch.act-class-1 {
+  background: var(--color-flare);
+}
+
+.act-swatch.act-ring {
+  border: 1.5px solid var(--color-mute);
+}

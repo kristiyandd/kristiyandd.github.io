@@ -4,8 +4,8 @@ intro: >-
   Each idea is a small exercise with a goal. Change the data or the settings, and the numbers that matter in practice are
   computed in your browser as you go. Every practice cites its source.
 description: >-
-  Interactive machine-learning exercises by Kristiyan Dimitrov: regression, evaluation, optimization, vision, LLM
-  sampling, retrieval and drift, each with a goal and sourced best practices.
+  Interactive machine-learning exercises by Kristiyan Dimitrov: classical models, evaluation, optimization, neural
+  networks, vision, LLM sampling, retrieval and drift, each with a goal and sourced best practices.
 teaser:
   title: ML Atlas
   text: >-
@@ -16,6 +16,7 @@ themes:
   - { id: classical, name: Classical ML }
   - { id: evaluation, name: Model evaluation }
   - { id: optimization, name: Optimization }
+  - { id: neural, name: Neural networks }
   - { id: vision, name: Computer vision }
   - { id: llm, name: Language models }
   - { id: retrieval, name: Retrieval }

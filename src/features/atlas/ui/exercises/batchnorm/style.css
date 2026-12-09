@@ -1,0 +1,46 @@
+.bn-band {
+  fill: var(--color-lane-ml);
+  opacity: 0.18;
+}
+
+.bn-running,
+.bn-train,
+.bn-eval {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.bn-running {
+  stroke: var(--color-signal);
+}
+
+.bn-train {
+  stroke: var(--color-flare);
+  stroke-width: 1.5;
+}
+
+.bn-eval {
+  stroke: var(--color-lane-ml);
+  stroke-dasharray: 6 3;
+}
+
+.atlas-swatch.bn-swatch-running {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.bn-swatch-band {
+  height: 0.7rem;
+  border: none;
+  background: var(--color-lane-ml);
+  opacity: 0.4;
+}
+
+.atlas-swatch.bn-swatch-train {
+  border-color: var(--color-flare);
+}
+
+.atlas-swatch.bn-swatch-eval {
+  border-top-style: dashed;
+  border-color: var(--color-lane-ml);
+}

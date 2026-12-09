@@ -1,0 +1,42 @@
+.sp-curve {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.sp-curve.sp-validation {
+  stroke: var(--color-lane-genai);
+  stroke-dasharray: 6 4;
+}
+
+.sp-curve.sp-test {
+  stroke: var(--color-signal);
+}
+
+.sp-curve.sp-future {
+  stroke: var(--color-lane-ml);
+  stroke-width: 3;
+}
+
+line.sp-chosen {
+  stroke: var(--color-flare);
+  stroke-dasharray: 2 4;
+}
+
+.atlas-swatch.sp-validation {
+  border-top-style: dashed;
+  border-color: var(--color-lane-genai);
+}
+
+.atlas-swatch.sp-test {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.sp-future {
+  border-color: var(--color-lane-ml);
+}
+
+.atlas-swatch.sp-chosen {
+  border-top-style: dotted;
+  border-color: var(--color-flare);
+}

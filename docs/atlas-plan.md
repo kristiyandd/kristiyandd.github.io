@@ -23,6 +23,28 @@ topic list is not reused in words or images.
 
 Later batches follow the same model, about 12 at a time; the page shows only finished exercises.
 
+## Batch 2 (12 exercises)
+
+Finishes classical ML, evaluation and optimization, and opens a new theme, `neural` (Neural networks). Each goal is
+the one in `docs/atlas-research.md`, calibrated on the fixed seed so it is unmet at the start and reachable.
+
+| Id | Topics | Theme | Goal |
+|---|---|---|---|
+| logistic | 05 | classical | pick the threshold whose cost (a false negative costs 5× a false positive) is within 5 % of the minimum |
+| tree | 06 | classical | depth and min leaf: validation accuracy ≥ 88 % with a train − validation gap ≤ 5 pp |
+| forest | 07 | classical | trees and max_features: beat one full-depth tree by ≥ 5 pp, with a low reseed spread |
+| margin | 08 | classical | C, kernel and gamma: validation accuracy ≥ 92 % with C ≤ 10 |
+| pca | 11 | classical | standardise, keep 2 components, and reach ≥ 90 % validation accuracy; unscaled cannot |
+| splits | 03 + 14 | evaluation | dedupe and an honest test split: the reported score lands near the future score |
+| minibatch | 19 | optimization | batch size under a 5-epoch budget: reach the target validation log-loss |
+| loss | 20 | optimization | an outlier 20 units off: keep the slope within 5 % of the true one (only MAE or Huber) |
+| neuron | 23 | neural | weights and bias: AND and OR 4/4 with log loss < 0.2; XOR cannot be done by one neuron |
+| activation | 22 | neural | activation and learning rate: two rings separated with ≥ 95 % test accuracy |
+| backprop | 21 | neural | finite-difference step h: every weight's analytic and numeric gradients agree to ≤ 1e-7 |
+| batchnorm | 26 | neural | running statistics converge, and eval mode gives the same output whatever the batch |
+
+Topic 12 (bias-variance) overlaps `capacity` and waits for a later batch.
+
 ## Shape
 
 - `src/features/atlas/domain/`: one pure TypeScript module per exercise (math, seeded data, goal check), each with

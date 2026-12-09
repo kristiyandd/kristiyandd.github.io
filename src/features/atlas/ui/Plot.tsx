@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import type { Frame } from '../domain/plot';
+import { predict, type Line } from '../domain/regression';
 
 /** An SVG chart with its axes and round ticks; the exercise draws its marks inside, in the frame's units. */
 export function Plot({
@@ -68,6 +69,31 @@ export function ClipArea({ frame, children }: { readonly frame: Frame; readonly 
       </clipPath>
       <g clipPath={`url(#${id})`}>{children}</g>
     </>
+  );
+}
+
+/** A fitted line y = a·x + b drawn from x0 to x1; `kind` is the class that gives it its colour and dash. */
+export function FitLine({
+  frame,
+  line,
+  x0,
+  x1,
+  kind,
+}: {
+  readonly frame: Frame;
+  readonly line: Line;
+  readonly x0: number;
+  readonly x1: number;
+  readonly kind: string;
+}) {
+  return (
+    <line
+      x1={frame.x(x0)}
+      y1={frame.y(predict(line, x0))}
+      x2={frame.x(x1)}
+      y2={frame.y(predict(line, x1))}
+      className={`atlas-line ${kind}`}
+    />
   );
 }
 

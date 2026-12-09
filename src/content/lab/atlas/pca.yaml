@@ -1,0 +1,77 @@
+order: 17
+theme: classical
+title: Standardise before you compress
+blurb: Squeeze four features into two principal components, and watch one feature in the thousands take over unless you standardise.
+idea: >-
+  Principal component analysis (PCA) turns correlated features into new axes, the principal components, ordered by
+  how much of the data's variance each one carries. Keeping the first few compresses the data while losing as little
+  variance as possible. Variance depends on units, so a feature measured in thousands claims the first component
+  whether or not it carries any signal.
+practice:
+  - text: >-
+      scikit-learn's PCA centres the input data but does not scale each feature before it computes the components.
+    source: scikit-learn, PCA
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html
+  - text: >-
+      PCA on standardised data, the correlation matrix, does not change when a variable's units change. That makes it
+      the appropriate choice when each variable could be measured on a different scale.
+    source: Jolliffe and Cadima, Principal component analysis (2016)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/
+  - text: >-
+      Keep enough components for a share of the total variance; 70% is a common, if subjective, cut-off.
+    source: Jolliffe and Cadima, Principal component analysis (2016)
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4792409/
+  - text: >-
+      explained_variance_ratio_ gives each component's share of the variance; with every component kept, the shares
+      sum to 1.
+    source: scikit-learn, PCA
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html
+mistake: >-
+  Running PCA on unscaled features. In scikit-learn's wine example, proline, about two orders of magnitude above the
+  other features, dominates the first component, and logistic regression after unscaled PCA scores 35.19% test
+  accuracy against 96.30% with standardisation first. Here the feature in the thousands takes over 99.9% of the
+  variance, and validation accuracy stays below 45% however many components you keep.
+measure: >-
+  The share of variance each component explains, and the validation accuracy of a classifier on the kept components,
+  with the scaler and PCA fitted on the training split only.
+goal: Reach **validation accuracy of at least 90% with at most 2 components**.
+win: 'Validation accuracy {accuracy} on {keep} components, which keep {kept} of the variance.'
+data:
+  seed: 3
+  train: 120
+  validation: 90
+  features:
+    - { centres: [10, 12, 11], spread: 1 }
+    - { centres: [3, 4, 4.8], spread: 0.5 }
+    - { centres: [40, 36.4, 43.6], spread: 2 }
+    - { centres: [2000, 2000, 2000], spread: 400 }
+  target: 0.9
+  maxKeep: 2
+  keep: { min: 1, max: 4, step: 1, initial: 4 }
+  initialStandardise: false
+  text:
+    standardise: Standardise features
+    keep: Components kept
+    accuracy: Validation accuracy
+    kept: Variance kept
+    first: Share of PC1
+    plot: >-
+      Scatter plot of samples from three classes on the first two principal components, with the class centroids
+      marked
+    xLabel: PC1
+    yLabel: PC2
+    bars: Bar chart of the share of variance each principal component explains, with the kept components highlighted
+    barsX: component
+    barsY: share of variance
+    legend:
+      classes: [class A, class B, class C]
+      held: validation (ring)
+      centroid: class centroid
+      kept: kept component
+      dropped: dropped component
+    note: >-
+      Simulated data: {train} training samples (dots) and {validation} validation ones (rings), four features each.
+      Three features, with values between about 2 and 50, carry the class; the fourth, in the thousands, is noise. A
+      nearest-centroid classifier works on the kept components. The scaler and PCA are fitted on the training samples.
+      Two standardised components keep only about two-thirds of the variance (65.6%), below the common 70% cut-off,
+      yet they still separate the classes.

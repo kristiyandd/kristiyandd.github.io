@@ -1,4 +1,4 @@
-import { useId, useState, type MouseEvent } from 'react';
+import { useState } from 'react';
 import { seeded } from '@shared/lib/random';
 import { fill } from '@shared/lib/template';
 import {
@@ -19,7 +19,7 @@ import {
 } from '../../../domain/clusters';
 import { frameOf, type Frame } from '../../../domain/plot';
 import { Plot } from '../../Plot';
-import { Readings } from '../../controls';
+import { Choices, Readings } from '../../controls';
 import type { ExerciseProps } from '../../types';
 import type { ClustersData } from './schema';
 import './style.css';
@@ -112,31 +112,6 @@ function History({ history, best, text }: { history: readonly number[]; best: nu
   );
 }
 
-function InitChoice({ text, value, onPick }: { text: ClustersData['text']; value: Init; onPick: (i: Init) => void }) {
-  const id = useId();
-  function picked(e: MouseEvent<HTMLButtonElement>) {
-    const next = INITS.find((i) => i === e.currentTarget.value);
-    if (next) {
-      onPick(next);
-    }
-  }
-  const names: Record<Init, string> = { random: text.inits.random, 'kmeans++': text.inits.plusPlus };
-  return (
-    <div className="g-panel" role="group" aria-labelledby={id}>
-      <span id={id} className="g-label">
-        {text.init}
-      </span>
-      <div className="grid grid-cols-2 gap-2">
-        {INITS.map((i) => (
-          <button key={i} type="button" className="g-choice" value={i} aria-pressed={i === value} onClick={picked}>
-            {names[i]}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function ClustersExercise({ data, onWin }: ExerciseProps<ClustersData>) {
   const { text } = data;
   const [g] = useState(() => ground(data));
@@ -184,6 +159,7 @@ export default function ClustersExercise({ data, onWin }: ExerciseProps<Clusters
   ];
   const tally = fill(text.tally, { random: g.random, plusPlus: g.plusPlus, starts: data.starts });
 
+  const choices = INITS.map((i) => ({ value: i, name: i === 'kmeans++' ? text.inits.plusPlus : text.inits.random }));
   return (
     <div className="@container">
       <div className="grid items-start gap-4 @2xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
@@ -192,7 +168,7 @@ export default function ClustersExercise({ data, onWin }: ExerciseProps<Clusters
           <History history={run.history} best={g.best} text={text} />
         </div>
         <div className="grid min-w-0 gap-3">
-          <InitChoice text={text} value={init} onPick={pickInit} />
+          <Choices label={text.init} options={choices} value={init} onPick={pickInit} />
           <div className="grid grid-cols-2 gap-2">
             <button type="button" className="g-choice" onClick={advance} disabled={run.done}>
               {stepLabel}

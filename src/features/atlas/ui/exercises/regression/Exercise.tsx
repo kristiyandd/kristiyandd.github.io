@@ -10,24 +10,12 @@ import {
   type Point,
   type RegressionReport,
 } from '../../../domain/regression';
-import { ClipArea, Legend, Plot } from '../../Plot';
+import { ClipArea, FitLine, Legend, Plot } from '../../Plot';
 import { Readings, Slider, Switch } from '../../controls';
 import type { ExerciseProps } from '../../types';
 import type { RegressionData } from './schema';
 
 const two = (v: number) => v.toFixed(2);
-
-function FitLine({ frame, line, x0, x1, kind }: { frame: Frame; line: Line; x0: number; x1: number; kind: string }) {
-  return (
-    <line
-      x1={frame.x(x0)}
-      y1={frame.y(predict(line, x0))}
-      x2={frame.x(x1)}
-      y2={frame.y(predict(line, x1))}
-      className={`atlas-line atlas-line-${kind}`}
-    />
-  );
-}
 
 function Gaps({ frame, points, line }: { frame: Frame; points: readonly Point[]; line: Line }) {
   return (
@@ -70,9 +58,9 @@ function Chart({ data, report, hand, showBest, outlier }: ChartProps) {
       <Plot frame={frame} label={text.plot} xLabel="x" yLabel="y">
         <ClipArea frame={frame}>
           <Gaps frame={frame} points={report.points} line={hand} />
-          {showBest ? <FitLine {...span} line={report.best} kind="squares" /> : null}
-          {report.robust ? <FitLine {...span} line={report.robust} kind="absolute" /> : null}
-          <FitLine {...span} line={hand} kind="yours" />
+          {showBest ? <FitLine {...span} line={report.best} kind="atlas-line-squares" /> : null}
+          {report.robust ? <FitLine {...span} line={report.robust} kind="atlas-line-absolute" /> : null}
+          <FitLine {...span} line={hand} kind="atlas-line-yours" />
         </ClipArea>
         {report.points.map(([x, y], i) => (
           <circle key={`${String(x)}-${String(y)}`} cx={frame.x(x)} cy={frame.y(y)} r={4} className={dotClass(i)} />

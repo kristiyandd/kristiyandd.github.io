@@ -1,0 +1,92 @@
+.bp-net {
+  border: 1px solid var(--color-hairline);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.bp-edge {
+  stroke-width: 1.5;
+}
+
+.bp-edge.bp-forward {
+  stroke: var(--color-signal);
+}
+
+.bp-edge.bp-backward {
+  stroke: var(--color-flare);
+  stroke-dasharray: 5 3;
+}
+
+.bp-edge-label {
+  fill: var(--color-fg);
+  paint-order: stroke;
+  stroke: var(--color-void);
+  stroke-width: 3px;
+}
+
+.bp-node {
+  fill: var(--color-deep);
+  stroke: var(--color-hairline-strong);
+}
+
+.bp-node-name {
+  fill: var(--color-mute);
+}
+
+.bp-node-value {
+  fill: var(--color-fg);
+  font-weight: 600;
+}
+
+.bp-table {
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.bp-table th,
+.bp-table td {
+  padding: 0.2rem 0.5rem;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: right;
+}
+
+.bp-table th:first-child {
+  text-align: left;
+}
+
+.bp-ok {
+  color: var(--color-lane-ml);
+}
+
+.bp-bad {
+  color: var(--color-flare);
+}
+
+.bp-sweep {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2;
+}
+
+.bp-goal {
+  stroke: var(--color-lane-ml);
+  stroke-dasharray: 6 4;
+}
+
+.atlas-swatch.bp-swatch-sweep {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.bp-swatch-goal {
+  border-top-style: dashed;
+  border-color: var(--color-lane-ml);
+}
+
+.atlas-swatch.bp-swatch-now {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-flare);
+}

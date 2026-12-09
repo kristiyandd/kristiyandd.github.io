@@ -18,7 +18,7 @@ test('fitting a line by hand reaches the goal, is remembered, and an outlier til
   await slope.fill('0.85');
   await intercept.fill('1.00');
   await expect(atlas.locator('[data-goal]')).toContainText('within 5%');
-  await expect(atlas.getByText('1 of 12 goals reached')).toBeVisible();
+  await expect(atlas.getByText('1 of 24 goals reached')).toBeVisible();
 
   await atlas.getByLabel('Add one outlier').check();
   await expect(atlas.getByText(/the least-squares slope moves from/)).toBeVisible();
@@ -27,7 +27,7 @@ test('fitting a line by hand reaches the goal, is remembered, and an outlier til
 
   await page.reload();
   await ready(page.locator('#atlas'));
-  await expect(page.getByText('1 of 12 goals reached')).toBeVisible();
+  await expect(page.getByText('1 of 24 goals reached')).toBeVisible();
 });
 
 test('every practice in an exercise links to its source', async ({ page }) => {

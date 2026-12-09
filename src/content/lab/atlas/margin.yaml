@@ -1,0 +1,78 @@
+order: 16
+theme: classical
+title: Leave a margin for noise
+blurb: Train a support vector machine on noisy points and find the penalty and kernel that hold up on new data.
+idea: >-
+  A support vector machine (SVM) draws the boundary that leaves the widest gap, the margin, to the closest points of
+  each class. Those closest points are the support vectors, and the boundary depends on them alone. The penalty C sets
+  what a point inside the margin or on the wrong side costs. The RBF kernel (radial basis function, a similarity that
+  fades with distance) lets the boundary bend, and gamma sets how far one point's influence reaches.
+practice:
+  - text: >-
+      C is 1 by default. With many noisy observations, decrease it: a smaller C means more regularisation and a
+      smoother decision surface.
+    source: scikit-learn, support vector machines
+    url: https://scikit-learn.org/stable/modules/svm.html
+  - text: >-
+      Choose C and gamma with a grid search whose values are spaced exponentially far apart, which is why both
+      sliders here move on a log scale.
+    source: scikit-learn, support vector machines
+    url: https://scikit-learn.org/stable/modules/svm.html
+  - text: >-
+      Scale the features before an SVM and apply the same scaling to the test data; a Pipeline does both.
+    source: scikit-learn, support vector machines
+    url: https://scikit-learn.org/stable/modules/svm.html
+  - text: >-
+      Fit time grows at least with the square of the number of samples, so SVC becomes impractical beyond tens of
+      thousands of samples.
+    source: scikit-learn, SVC
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html
+mistake: >-
+  Pushing C up on noisy data. The boundary bends to reach the mislabelled points, training accuracy climbs and
+  validation accuracy falls. Here, with the RBF kernel, C = 1000 scores higher on the training points than
+  C = 1, and below 92% on validation whatever the gamma. A large gamma does the same: the boundary wraps around
+  single training points.
+measure: Accuracy on a validation split over a log-spaced grid of C and gamma, with an eye on the number of support vectors.
+goal: Reach **validation accuracy of at least 92% with C ≤ 10**.
+win: 'Validation accuracy {accuracy} with the {kernel} kernel, C = {c} and {support} support vectors.'
+data:
+  seed: 7
+  train: 120
+  validation: 80
+  noise: 0.05
+  wave: { amplitude: 1.2, frequency: 1.1 }
+  box: { x: [-3, 3], y: [-3, 3] }
+  target: 0.92
+  maxLogC: 1
+  logC: { min: -2, max: 3, step: 0.5, initial: 2 }
+  logGamma: { min: -1, max: 1.5, step: 0.5, initial: 0 }
+  initialKernel: linear
+  view: { columns: 40, rows: 40 }
+  text:
+    kernel: Kernel
+    kernels:
+      linear: Linear
+      rbf: RBF
+    c: Penalty (C)
+    gamma: Gamma (γ)
+    train: Training accuracy
+    validation: Validation accuracy
+    support: Support vectors
+    width: Margin width
+    none: linear only
+    plot: >-
+      Scatter plot of two classes of points on either side of a wavy line, over the regions the SVM assigns to each
+      class, with the support vectors circled
+    xLabel: x₁
+    yLabel: x₂
+    legend:
+      minus: class −1
+      plus: class +1
+      held: validation (ring)
+      support: support vector
+      boundary: boundary
+      margin: margin lines
+    note: >-
+      Simulated data: {train} training points (dots) and {validation} validation points (rings) on either side of a
+      wavy line, with {noise} of all labels flipped. Both features already share one scale. C and gamma move in
+      steps of half a power of ten.

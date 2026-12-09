@@ -1,0 +1,62 @@
+order: 20
+theme: optimization
+title: Pick the loss before the outlier picks the line
+blurb: Fit a line to thirty points, then drag one point far away and see which loss lets it tilt the line.
+idea: >-
+  A loss function turns each miss into a cost, and training finds the line with the lowest total cost. Mean squared
+  error (MSE) squares each miss, so a point twice as far off costs four times as much and one far point can outweigh
+  many near ones. Mean absolute error (MAE) counts every unit of miss the same. Huber loss is squared within a
+  distance δ of the line and absolute beyond it.
+practice:
+  - text: >-
+      Use MSE when large errors should be penalised heavily; use MAE when the data has significant outliers that should
+      not overly influence the model. MSE moves the model more toward the outliers, while MAE does not.
+    source: Google ML Crash Course, loss
+    url: https://developers.google.com/machine-learning/crash-course/linear-regression/loss
+  - text: >-
+      For robust regression, scikit-learn's HuberRegressor uses squared loss for small misses and absolute loss for
+      large ones. Its epsilon applies to each miss divided by a scale fitted with the model, so unlike δ here it is not
+      in the data's units. It defaults to 1.35, and the smaller it is, the more robust the fit is to outliers.
+    source: scikit-learn, HuberRegressor
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.HuberRegressor.html
+mistake: >-
+  Fitting MSE to data with outliers. Here one point 20 units off the line, out at the far end of x, tilts the MSE
+  slope by more than 10%; MAE and Huber with a small δ barely move.
+measure: How far the fitted slope lands from the true one; where the true slope is unknown, the same loss on
+  held-out points.
+goal: >-
+  With the outlier **at least 20 units off** the true line, keep the fitted slope **within 5% of the true slope**.
+win: '{loss} kept the slope at {slope} ({error}) with the outlier {offset} units off.'
+data:
+  seed: 3
+  count: 30
+  truth: { slope: 3, intercept: 5 }
+  noise: 1
+  xMin: 0
+  xMax: 10
+  outlierX: 9.8
+  goal: { minOffset: 20, tolerance: 0.05 }
+  offset: { min: -40, max: 40, step: 1, initial: 0 }
+  delta: { min: 0.5, max: 10, step: 0.5, initial: 1.5 }
+  initialLoss: mse
+  view: { y: [-10, 80] }
+  text:
+    loss: Loss
+    losses:
+      mse: MSE
+      mae: MAE
+      huber: Huber
+    offset: Outlier offset
+    delta: Huber δ
+    slope: Fitted slope
+    slopeError: Slope vs true
+    intercept: Fitted intercept
+    value: 'Mean {loss}'
+    plot: Scatter plot of thirty points along a line plus one movable outlier, with the fitted line and the true line
+    legend:
+      fit: fitted line
+      truth: true line
+    note: >-
+      Simulated data: {count} points around the true line y = {slope}x + {intercept}, with noise of standard deviation
+      {noise}, plus one outlier at the right end. MSE is fitted in closed form; MAE and Huber by iteratively reweighted
+      least squares.

@@ -1,0 +1,71 @@
+order: 13
+theme: classical
+title: Price the mistakes, then set the threshold
+blurb: >-
+  A logistic model flags machines about to fail. A missed failure costs five times a needless inspection: find the
+  threshold that costs least.
+idea: >-
+  Logistic regression gives each reading a weighted score, z = w × x + b, and passes it through the sigmoid
+  σ(z) = 1 / (1 + e^−z), which always lies between 0 and 1. It is trained by minimising log loss. Its output is a
+  probability; a threshold turns it into yes or no. If the probabilities are right, and a miss costs 5 while a false
+  alarm costs 1, flagging pays off as soon as 5p > 1 − p, that is from p = 1/6.
+practice:
+  - text: >-
+      Do not keep 0.5 out of habit. It is a poor threshold when one kind of wrong answer costs more than the other,
+      or when the classes are imbalanced.
+    source: Google ML Crash Course, thresholds
+    url: https://developers.google.com/machine-learning/crash-course/classification/thresholding
+  - text: >-
+      Train logistic regression on log loss, not squared loss, and regularise it to prevent overfitting.
+    source: Google ML Crash Course, loss and regularization
+    url: https://developers.google.com/machine-learning/crash-course/logistic-regression/loss-regularization
+  - text: >-
+      Check calibration before reading the output as a probability. Logistic regression returns accurate
+      probabilities when the model matches how the data arose and its regularisation C is tuned; a calibration curve
+      shows how close they are.
+    source: scikit-learn, probability calibration
+    url: https://scikit-learn.org/stable/modules/calibration.html
+mistake: >-
+  Leaving the threshold at 0.5. Here it misses 146 of the 500 failing machines and costs 0.418 per machine, 45% above
+  the lowest possible cost of 0.288. Going too low fails too: at 0.10 the needless inspections pile up.
+measure: >-
+  The cost per machine on validation data, (false positives × 1 + false negatives × 5) / machines, across thresholds.
+  In practice, also check the model's log loss and a calibration curve.
+goal: Find a threshold whose cost is **within 5% of the lowest possible cost**.
+win: 'At threshold {threshold} the cost is {cost} per machine, {excess} above the lowest possible {lowest}.'
+data:
+  seed: 3
+  negatives: { count: 1500, mean: 3, spread: 1.2 }
+  positives: { count: 500, mean: 5.5, spread: 1.2 }
+  costs: { falsePositive: 1, falseNegative: 5 }
+  tolerance: 0.05
+  threshold: { min: 0.01, max: 0.99, step: 0.01, initial: 0.5 }
+  bins: 22
+  view: { x: [-1, 10], cost: [0, 1.2] }
+  text:
+    threshold: Threshold
+    cost: Cost per machine
+    lowest: Lowest possible cost
+    excess: Above the lowest
+    missed: Missed failures (FN)
+    needless: Needless inspections (FP)
+    model: >-
+      The fitted sigmoid, the probability of failing against the vibration reading, over the spread of readings of
+      healthy and failing machines, with the threshold and the reading where it cuts
+    xLabel: vibration, mm/s
+    pLabel: P(failing)
+    modelLegend:
+      sigmoid: model σ(w·x + b)
+      healthy: healthy machines
+      failing: failing machines
+      cut: threshold and cut
+    curve: Line chart of the cost per machine against the threshold, with a line 5% above the lowest possible cost
+    thresholdAxis: threshold
+    costAxis: cost per machine
+    curveLegend:
+      cost: cost
+      band: lowest cost + 5%
+    note: >-
+      Simulated data: a vibration reading for {negatives} healthy and {positives} failing machines, drawn twice, once
+      to fit the model and once to set the threshold. A needless inspection costs {fp}, a missed failure {fn}. Each
+      group's histogram is scaled to its own size.

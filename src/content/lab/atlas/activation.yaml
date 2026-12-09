@@ -1,0 +1,71 @@
+order: 22
+theme: neural
+title: Bend the boundary with an activation
+blurb: Train a small network to tell an inner ring from an outer one. Without an activation it can only draw a straight line.
+idea: >-
+  Each unit of a network takes a weighted sum of its inputs and passes it through an activation function. Sigmoid
+  squeezes the sum into 0 to 1, tanh into −1 to 1, and ReLU keeps positive values and turns negative ones into 0.
+  Without an activation, layers of weighted sums stack into one weighted sum, so a network of any depth can only
+  split the plane with a straight line.
+practice:
+  - text: >-
+      Start with ReLU. A network without an activation stays linear: linear operations performed on linear operations
+      are still linear.
+    source: Google ML Crash Course, activation functions
+    url: https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions
+  - text: >-
+      Match the initial weights to the activation. Here every activation uses std = gain / √fan_in, with PyTorch's
+      recommended gains: √2 for ReLU, 5/3 for tanh and 1 for sigmoid or no activation.
+    source: PyTorch, torch.nn.init
+    url: https://docs.pytorch.org/docs/2.15/nn.init.html
+  - text: >-
+      Once a ReLU unit's weighted sum falls below 0, it can get stuck and stop learning. A lower learning rate helps
+      keep ReLU units alive; LeakyReLU is another fix.
+    source: Google ML Crash Course, backpropagation
+    url: https://developers.google.com/machine-learning/crash-course/neural-networks/backpropagation
+mistake: >-
+  Picking a learning rate that is too large. Here, at η = 10, ReLU loses half its hidden units: they output 0 for
+  every point, and test accuracy falls to chance. The same rate hurts the others too: tanh falls to 58% and sigmoid
+  to 85.5%.
+measure: >-
+  Accuracy on held-out points, and the share of ReLU units that output 0 for every training point.
+goal: Reach **test accuracy of at least 95%** within 800 training steps.
+win: 'Test accuracy {accuracy} with {activation} at a learning rate of {rate}.'
+data:
+  seed: 22
+  initSeed: 3
+  train: 150
+  test: 200
+  radii: [1, 2]
+  noise: 0.2
+  sizes: [2, 8, 8, 1]
+  steps: 800
+  target: 0.95
+  logRate: { min: -3, max: 1, step: 0.5, initial: -2 }
+  initialActivation: none
+  view: { half: 3, cells: 36 }
+  text:
+    activation: Activation
+    activations:
+      none: None
+      sigmoid: Sigmoid
+      tanh: Tanh
+      relu: ReLU
+    rate: Learning rate η
+    accuracy: Test accuracy
+    dead: Dead ReLUs
+    notRelu: not ReLU
+    loss: Training log loss
+    plot: >-
+      Scatter plot of two rings of points, inner and outer, over the regions the trained network assigns to each
+      class
+    xLabel: x₁
+    yLabel: x₂
+    legend:
+      inner: inner ring
+      outer: outer ring
+      held: test point (ring)
+    note: >-
+      Simulated data: {train} training points (dots) and {test} test points (rings). The {sizes} network, two inputs,
+      two hidden layers of 8 units and one output, trains for {steps} full-batch gradient-descent steps on log loss,
+      from the same seeded start for every setting.

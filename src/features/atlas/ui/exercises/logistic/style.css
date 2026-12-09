@@ -1,0 +1,60 @@
+.lg-path {
+  fill: none;
+}
+
+.lg-sigmoid {
+  stroke: var(--color-signal);
+}
+
+.lg-healthy {
+  stroke: var(--color-lane-genai);
+  stroke-width: 1.5;
+}
+
+.lg-failing {
+  stroke: var(--color-flare);
+  stroke-width: 1.5;
+}
+
+.lg-cut {
+  stroke: var(--color-ice);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.lg-cost {
+  stroke: var(--color-signal);
+}
+
+.lg-band {
+  stroke: var(--color-lane-ml);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.lg-now {
+  fill: var(--color-flare);
+}
+
+.atlas-swatch.lg-sigmoid,
+.atlas-swatch.lg-cost {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.lg-healthy {
+  border-color: var(--color-lane-genai);
+}
+
+.atlas-swatch.lg-failing {
+  border-color: var(--color-flare);
+}
+
+.atlas-swatch.lg-cut {
+  border-top-style: dashed;
+  border-color: var(--color-ice);
+}
+
+.atlas-swatch.lg-band {
+  border-top-style: dashed;
+  border-color: var(--color-lane-ml);
+}

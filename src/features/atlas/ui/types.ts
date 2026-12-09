@@ -12,7 +12,19 @@ export type ExerciseId =
   | 'convolution'
   | 'sampling'
   | 'chunking'
-  | 'drift';
+  | 'drift'
+  | 'logistic'
+  | 'tree'
+  | 'forest'
+  | 'margin'
+  | 'pca'
+  | 'splits'
+  | 'minibatch'
+  | 'loss'
+  | 'neuron'
+  | 'activation'
+  | 'backprop'
+  | 'batchnorm';
 
 export const EXERCISE_IDS: readonly ExerciseId[] = [
   'regression',
@@ -27,6 +39,18 @@ export const EXERCISE_IDS: readonly ExerciseId[] = [
   'sampling',
   'chunking',
   'drift',
+  'logistic',
+  'tree',
+  'forest',
+  'margin',
+  'pca',
+  'splits',
+  'minibatch',
+  'loss',
+  'neuron',
+  'activation',
+  'backprop',
+  'batchnorm',
 ];
 
 /** Every exercise receives its own validated data and reports reaching its goal; the win text is a content template. */

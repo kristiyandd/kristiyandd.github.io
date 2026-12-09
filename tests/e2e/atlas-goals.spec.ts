@@ -18,6 +18,12 @@ const uncheck =
   async (atlas) => {
     await atlas.getByLabel(name).uncheck();
   };
+const check =
+  (name: string): Step =>
+  async (atlas) => {
+    await atlas.getByLabel(name).check();
+  };
+const repeat = (times: number, step: Step): Step[] => Array.from({ length: times }, () => step);
 const pick =
   (name: string, value: string): Step =>
   async (atlas) => {
@@ -53,6 +59,36 @@ const WINS: readonly { title: string; steps: readonly Step[] }[] = [
   },
   { title: 'Chunk a CV for search', steps: [slide('Chunk size (words)', '30'), slide('Overlap (words)', '5')] },
   { title: 'Catch data drift', steps: [slide('Live mean', '55.5')] },
+  { title: 'Price the mistakes, then set the threshold', steps: [slide('Threshold', '0.2')] },
+  {
+    title: 'Grow a decision tree, then hold it back',
+    steps: [slide('Max depth', '5'), slide('Min samples per leaf', '10')],
+  },
+  { title: 'Many trees, one forest', steps: [slide('Trees', '50'), slide('Features per split (max_features)', '2')] },
+  { title: 'Leave a margin for noise', steps: [press('RBF'), slide('Penalty (C)', '0')] },
+  { title: 'Standardise before you compress', steps: [check('Standardise features'), slide('Components kept', '2')] },
+  {
+    title: 'A test score you can trust',
+    steps: [slide('Test share', '0.25'), check('Remove duplicates across the split'), press('Validation')],
+  },
+  { title: 'Batch size under a fixed budget', steps: [press('32'), slide('Learning rate η', '-0.5')] },
+  { title: 'Pick the loss before the outlier picks the line', steps: [slide('Outlier offset', '25'), press('MAE')] },
+  {
+    title: 'One neuron draws one line',
+    steps: [
+      slide('Weight w₁', '6'),
+      slide('Weight w₂', '6'),
+      slide('Bias b', '-9'),
+      press('OR'),
+      slide('Bias b', '-3'),
+    ],
+  },
+  { title: 'Bend the boundary with an activation', steps: [press('ReLU'), slide('Learning rate η', '-1')] },
+  { title: 'Check backprop by hand', steps: [slide('Finite-difference step h', '-5')] },
+  {
+    title: 'Warm up batch norm, then evaluate',
+    steps: [slide('Batch size', '256'), ...repeat(6, press('10 steps')), press('Eval'), press('10 steps')],
+  },
 ];
 
 for (const { title, steps } of WINS) {
@@ -62,6 +98,22 @@ for (const { title, steps } of WINS) {
     await atlas.getByRole('button').filter({ hasText: title }).click();
     await expect(atlas.getByRole('heading', { name: title })).toBeVisible();
     await expect(atlas.locator('[data-goal]')).toHaveCount(0);
+    const spill = await atlas
+      .locator('article > *')
+      .evaluateAll((columns) => columns.filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => c.tagName));
+    expect(spill, 'no column of the exercise is wider than its track').toEqual([]);
+    const clipped = await atlas.locator('article svg').evaluateAll((charts) =>
+      charts.flatMap((chart) => {
+        const box = chart.getBoundingClientRect();
+        return [...chart.querySelectorAll('text')]
+          .filter((label) => {
+            const r = label.getBoundingClientRect();
+            return r.width > 0 && (r.left < box.left - 0.5 || r.right > box.right + 0.5);
+          })
+          .map((label) => label.textContent);
+      }),
+    );
+    expect(clipped, 'no chart label is cut off at the edge').toEqual([]);
     for (const step of steps) {
       await step(atlas);
     }

@@ -1,0 +1,70 @@
+order: 21
+theme: neural
+title: One neuron draws one line
+blurb: Set two weights and a bias until one neuron computes AND and OR, then see why XOR stays out of reach.
+idea: >-
+  A neuron multiplies each input by a weight, adds the products and a bias, and passes that sum z through an
+  activation function. With the sigmoid, the output σ(z) runs from 0 to 1 and crosses 0.5 where z = 0. On two inputs
+  the points where z = 0 form a straight line, so one neuron can only split classes that a straight line can split.
+practice:
+  - text: >-
+      A neuron's value is the sum of each input multiplied by its own weight, plus a bias.
+    source: Google Machine Learning Crash Course, nodes and hidden layers
+    url: https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers
+  - text: >-
+      Without a nonlinear activation, linear operations performed on linear operations are still linear, so adding
+      hidden layers alone cannot represent nonlinearities.
+    source: Google Machine Learning Crash Course, activation functions
+    url: https://developers.google.com/machine-learning/crash-course/neural-networks/activation-functions
+  - text: >-
+      PyTorch's Linear layer learns an additive bias by default (bias=True).
+    source: PyTorch, Linear
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.nn.Linear.html
+mistake: >-
+  Dropping the bias. Without it, z is 0 at the input (0, 0) whatever the weights, so the output there is stuck at
+  0.5 and the decision line must pass through the origin. Here, with b = 0, neither AND nor OR gets all four points
+  right.
+measure: >-
+  Points classified right, with an output of 0.5 or more read as 1, and the mean log loss over the four points, a
+  score that grows as an output moves away from its target.
+goal: Get **AND and OR each 4/4 with a log loss below 0.2**.
+win: 'AND solved at log loss {and} and OR at {or}. No straight line splits XOR, so it needs more than one neuron.'
+data:
+  weights: { min: -10, max: 10, step: 0.5 }
+  initial: { w1: 1, w2: 1, b: 0 }
+  initialGate: and
+  maxLoss: 0.2
+  text:
+    gate: Truth table
+    gates:
+      and: AND
+      or: OR
+      xor: XOR
+    w1: Weight w₁
+    w2: Weight w₂
+    b: Bias b
+    correct: Points right
+    loss: Log loss
+    solved: Goal gates solved
+    solvedValue: '{n} of {total}'
+    table:
+      caption: Each input, its target, the sum z and the output σ(z)
+      x1: x₁
+      x2: x₂
+      target: target
+      z: z
+      output: σ(z)
+    plot: >-
+      The four inputs of the truth table, coloured by target, with each point's output and the neuron's decision line
+    xLabel: x₁
+    yLabel: x₂
+    legend:
+      zero: target 0
+      one: target 1
+      line: decision line (z = 0)
+    xor: >-
+      XOR wants (0, 1) and (1, 0) on one side and (0, 0) and (1, 1) on the other. No straight line does that, so no
+      setting of the three sliders gets 4/4; the best is 3/4.
+    note: >-
+      Inputs are 0 or 1. An output of 0.5 or more counts as 1. A dashed ring marks a point the neuron gets wrong.
+      Solve AND, then switch to OR; each solved gate stays marked.

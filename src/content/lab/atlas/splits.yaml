@@ -1,0 +1,81 @@
+order: 18
+theme: evaluation
+title: A test score you can trust
+blurb: Split house listings into train, validation and test, then check the reported score against houses the model has never seen.
+idea: >-
+  A model is trained on one part of the data, tuned on a second part, the validation set, and scored once on a third,
+  the test set. The test score stands in for how the model will do on new data, but only while the test set stays
+  new: a house listed twice can land in train and test at once, and a test set used to pick the model is no longer
+  new.
+practice:
+  - text: >-
+      Delete any example in the validation or test set that duplicates one in the training set. The only fair test of
+      a model is against new examples, not duplicates.
+    source: Google ML Crash Course, dividing datasets
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+  - text: >-
+      Tune hyperparameters on a separate validation set and keep the test set for the final evaluation. Tweaking
+      settings until the test score is best lets knowledge of the test set leak into the model.
+    source: scikit-learn, cross-validation
+    url: https://scikit-learn.org/stable/modules/cross_validation.html
+  - text: >-
+      Splitting into train, validation and test (for example 70/15/15) is better than train and test alone.
+      Test and validation sets still wear out with repeated use.
+    source: Google ML Crash Course, dividing datasets
+    url: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets
+mistake: >-
+  Splitting listings without removing duplicates. Here two in five listings are a house listed again. The model
+  learns each street from about two houses, so it scores well on a house it has already seen, and the reported test
+  error comes out 24% to 37% below the error on new houses.
+measure: >-
+  The gap between the reported test error and the error on fresh data that played no part in training or in the
+  choice of model, both as mean absolute error (MAE), the average miss in k€.
+used: Dataset versioning and train/validation/test splits across the full computer-vision ML lifecycle.
+goal: >-
+  Report a **test MAE within 10% of the future MAE**, from a test set that played no part in choosing the model.
+win: 'Reported test MAE {reported} k€ against {future} k€ on future houses, with {share} held out for test.'
+data:
+  seed: 2
+  houses: 1500
+  duplicates: 1000
+  future: 3000
+  streets: 800
+  spread: { street: 40, noise: 25 }
+  validation: 0.2
+  search: { from: 0.01, to: 100, count: 40 }
+  tolerance: 0.1
+  testShare: { min: 0.1, max: 0.4, step: 0.05, initial: 0.1 }
+  initialDedupe: false
+  initialSelect: test
+  view: { y: [0, 45] }
+  text:
+    testShare: Test share
+    dedupe: Remove duplicates across the split
+    select: Choose the model on
+    selectors:
+      validation: Validation
+      test: Test
+    train: Train MAE, k€
+    validation: Validation MAE, k€
+    reported: Reported test MAE, k€
+    future: Future MAE, k€
+    gap: Reported vs future
+    plot: >-
+      Line chart of the validation, test and future error of 40 models, one per street-effect shrinkage λ on a log
+      scale, with the chosen model marked
+    xLabel: log₁₀ λ
+    yLabel: MAE, k€
+    legend:
+      validation: validation
+      test: test
+      future: future houses
+      chosen: chosen model
+    peeked: >-
+      The test set chose the model, so its score is the best of 40 tries: it can land close to the future by luck,
+      but it is no longer an honest estimate.
+    note: >-
+      Simulated listings, priced from size, rooms, age and street. Each of the 40 models is least squares with one
+      effect per street, shrunk by λ: a larger λ trusts each street's few houses less, and a small λ lets
+      the model learn each street from them. Train
+      {train}, validation {validation}, test {test} listings; {removed} held-out duplicates removed; {future} future
+      houses.

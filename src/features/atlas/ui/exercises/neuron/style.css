@@ -1,0 +1,65 @@
+.nu-line {
+  stroke: var(--color-signal);
+  stroke-width: 2.5;
+}
+
+.nu-point {
+  stroke: var(--color-void);
+  stroke-width: 1.5;
+}
+
+.nu-target-0 {
+  fill: var(--color-lane-genai);
+}
+
+.nu-target-1 {
+  fill: var(--color-flare);
+}
+
+.nu-point.nu-wrong {
+  stroke: var(--color-fg);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.nu-output {
+  fill: var(--color-fg);
+  font-size: 11px;
+}
+
+.atlas-swatch.nu-key-zero {
+  border-color: var(--color-lane-genai);
+}
+
+.atlas-swatch.nu-key-one {
+  border-color: var(--color-flare);
+}
+
+.atlas-swatch.nu-key-line {
+  border-color: var(--color-signal);
+}
+
+.nu-table {
+  border-collapse: collapse;
+  font-size: var(--text-telemetry);
+}
+
+.nu-table th,
+.nu-table td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--color-hairline);
+  text-align: right;
+}
+
+.nu-table th {
+  color: var(--color-mute);
+  font-weight: 500;
+}
+
+.nu-table tr[data-state='good'] td {
+  color: var(--color-fg);
+}
+
+.nu-table tr[data-state='bad'] td {
+  color: var(--color-flare);
+}

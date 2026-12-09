@@ -1,0 +1,89 @@
+order: 24
+theme: neural
+title: Warm up batch norm, then evaluate
+blurb: Feed batches through a batch-norm layer and watch its running statistics settle, then see why inference needs eval mode.
+idea: >-
+  Batch normalisation rescales each feature with the mean and variance of the current batch: (x − mean) / √(variance
+  + ε), where ε is a tiny constant that avoids dividing by zero. That makes a training output depend on the other
+  examples in the batch. So the layer also keeps running estimates, a moving average of the batch statistics, and
+  normalises with those in eval mode, where every input gets the same answer whatever batch it arrives in.
+practice:
+  - text: >-
+      PyTorch updates the running estimates as new = (1 − momentum) × old + momentum × batch value, with momentum 0.1
+      by default. This momentum is different from the one in optimizers.
+    source: PyTorch, BatchNorm2d
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html
+  - text: >-
+      Training normalises with the biased variance (divide by n), but the running variance stores the unbiased one
+      (divide by n − 1).
+    source: PyTorch, BatchNorm2d
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html
+  - text: >-
+      Call model.eval() before inference: it changes how modules such as Dropout and BatchNorm behave.
+    source: PyTorch, torch.nn.Module
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.nn.Module.html
+  - text: >-
+      Avoid batch norm with tiny batches: its error increases rapidly as the batch shrinks. At a batch size of 2 on
+      ResNet-50, Group Normalization has 10.6% lower error.
+    source: Wu and He, Group Normalization
+    url: https://arxiv.org/abs/1803.08494
+mistake: >-
+  Evaluating before the running statistics have warmed up. They start at mean 0 and variance 1; with momentum 0.1,
+  0.9ⁿ of the starting gap is still left after n steps, so on average it takes about 44 steps to get within 1%, and
+  small batches keep pushing it back out.
+measure: >-
+  The gap between the running mean and the data's mean (5), and whether one fixed input's output stays the same across
+  batches in eval mode.
+goal: >-
+  Get the **running mean within 1% of the data's mean (5)**, then show the test input's output is **identical across 10
+  batches in eval mode**.
+win: 'After {steps} steps the running mean is {mean}, and eval mode gave the same output for {batches} batches.'
+data:
+  seed: 26
+  mean: 5
+  sd: 2
+  input: 7
+  eps: 1.0e-5
+  tolerance: 0.01
+  evalBatches: 10
+  batch: { min: 2, max: 256, step: 2, initial: 8 }
+  momentum: { min: 0.01, max: 0.5, step: 0.01, initial: 0.1 }
+  burst: 10
+  view: { mean: [0, 6], output: [-1, 3] }
+  text:
+    batch: Batch size
+    momentum: Momentum
+    mode: Mode
+    modes:
+      train: Train
+      eval: Eval
+    step: Step
+    burst: '{n} steps'
+    reset: Reset
+    batchMean: Batch mean
+    batchVar: Batch variance
+    runningMean: Running mean
+    runningVar: Running variance
+    trainOut: Output, batch stats
+    evalOut: Output, running stats
+    none: '—'
+    meanChart: Running mean per step, with a band 1% either side of the data's mean
+    outputChart: >-
+      The fixed test input's output per step, normalised with the batch statistics and with the running statistics
+    stepAxis: step
+    meanAxis: running mean
+    outputAxis: output
+    legend:
+      running: running mean
+      band: within {pct}% of μ
+      train: with batch stats (train)
+      eval: with running stats (eval)
+    status:
+      warming: The running mean is {gap} away from the data's mean. Keep stepping in train mode.
+      converged: Within 1%. Switch to eval mode and draw {left} more batches.
+      steady: >-
+        Eval mode gives a steady output, but the running mean is still {gap} away: the layer was never warmed up.
+      reached: Warmed up, and eval mode gave the same output for {n} batches in a row.
+    note: >-
+      Simulated data: every batch is drawn from a normal distribution with mean {mean} and standard deviation {sd}.
+      The test input is {input}. Eval-mode steps still draw a batch, but leave the running statistics alone.

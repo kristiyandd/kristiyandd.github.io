@@ -1,0 +1,35 @@
+.fo-path {
+  fill: none;
+}
+
+.fo-forest {
+  stroke: var(--color-signal);
+}
+
+.fo-single {
+  stroke: var(--color-flare);
+  stroke-width: 1.5;
+}
+
+.fo-target {
+  stroke: var(--color-lane-ml);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+
+.fo-now {
+  fill: var(--color-signal);
+}
+
+.atlas-swatch.fo-forest {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.fo-single {
+  border-color: var(--color-flare);
+}
+
+.atlas-swatch.fo-target {
+  border-top-style: dashed;
+  border-color: var(--color-lane-ml);
+}

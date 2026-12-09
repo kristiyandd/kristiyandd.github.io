@@ -87,5 +87,5 @@
   font-family: var(--font-mono);
   font-size: var(--text-telemetry);
   color: var(--color-signal);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }

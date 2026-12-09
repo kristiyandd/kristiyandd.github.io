@@ -20,7 +20,7 @@ export interface FrameSpec {
   readonly ticks?: number;
 }
 
-const PAD = { left: 34, right: 10, top: 10, bottom: 28 };
+const PAD = { left: 40, right: 20, top: 10, bottom: 28 };
 
 function scale([d0, d1]: readonly [number, number], r0: number, r1: number): (value: number) => number {
   const span = d1 - d0 || 1;

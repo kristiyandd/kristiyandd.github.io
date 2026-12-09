@@ -1,0 +1,75 @@
+order: 23
+theme: neural
+title: Check backprop by hand
+blurb: Follow the error back through a tiny network, then test every gradient against a finite difference.
+idea: >-
+  Backpropagation finds how the loss changes with every weight in one backward pass. It starts at the output with
+  ∂L/∂y and applies the chain rule node by node: each edge passes the error back, scaled by its weight and by the
+  slope of the activation. A hand-written backward pass can be checked by nudging one weight by a small step h, up and
+  down, and comparing the change in loss with the computed gradient.
+practice:
+  - text: >-
+      Check with the centred difference (L(θ + h) − L(θ − h)) / 2h, with h around 1e-5. Its error is of order h²; the
+      one-sided form's is of order h.
+    source: Stanford CS231n, gradient checks
+    url: https://cs231n.github.io/neural-networks-3/
+  - text: >-
+      Compare with the relative error |a − n| / max(|a|, |n|). Above 1e-2 the gradient is probably wrong; at 1e-7 and
+      less you should be happy.
+    source: Stanford CS231n, gradient checks
+    url: https://cs231n.github.io/neural-networks-3/
+  - text: >-
+      Check in double precision. PyTorch's gradcheck defaults (eps = 1e-6, atol = 1e-5, rtol = 1e-3) are designed for
+      double-precision input and will likely fail on single precision.
+    source: PyTorch, torch.autograd.gradcheck
+    url: https://docs.pytorch.org/docs/2.15/generated/torch.autograd.gradcheck.gradcheck.html
+mistake: >-
+  Assuming a smaller h is always better. Below about 1e-8 the two losses agree in almost every digit, round-off takes
+  over, and a correct gradient fails the check. A large h fails too, because the difference no longer follows the
+  slope.
+measure: >-
+  The relative error between the analytic and the numeric gradient, for every weight and bias.
+goal: Get **every parameter's relative error to 1e-7 or less**.
+win: 'At h = {h}, the worst relative error is {worst}.'
+data:
+  weights: { w11: 0.5, w12: -0.3, w21: -0.8, w22: 0.4, b1: 0.1, b2: -0.2, v1: 1.2, v2: -0.7, c: 0.3 }
+  input: [1, -2]
+  target: 1
+  goal: 1.0e-7
+  logH: { min: -12, max: -1, step: 1, initial: -1 }
+  sweepStep: 0.5
+  text:
+    pass: Diagram
+    passes:
+      forward: Forward pass
+      backward: Backward pass
+    h: Finite-difference step h
+    worst: Worst relative error
+    loss: Loss ½(y − t)²
+    table:
+      caption: Gradient of the loss for each parameter
+      param: parameter
+      analytic: backprop
+      numeric: finite difference
+      error: relative error
+    diagram: >-
+      A network with inputs x1 and x2, tanh hidden units h1 and h2, and a linear output y. Edges show the weights in
+      the forward pass, or the gradient of the loss for each weight in the backward pass
+    sweep: >-
+      Worst relative error against the step h, both on log scales, with the goal line at 1e-7 and the current h
+      marked
+    hAxis: log₁₀ h
+    errorAxis: log₁₀ worst relative error
+    legend:
+      sweep: worst relative error
+      goal: goal, 1e-7
+      now: current h
+    zones:
+      pass: Every gradient agrees to {goal} or better.
+      truncation: >-
+        h is too large: over that wide a step the loss curve is not straight, so the difference misses the slope.
+      roundoff: >-
+        h is too small: the two losses differ only in their last digits, and round-off swamps the difference.
+    note: >-
+      One training example, x = (1, −2) with target 1. In the backward pass, ∂w11 stands for ∂L/∂w11 and ∂z1 for
+      ∂L/∂z1, the error at h1 before its tanh. JavaScript numbers are double precision, as the check needs.

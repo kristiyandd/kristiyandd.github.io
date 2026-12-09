@@ -1,0 +1,73 @@
+.pc-dot.pc-class-0,
+.pc-swatch.pc-class-0 {
+  fill: var(--color-lane-genai);
+  background: var(--color-lane-genai);
+}
+
+.pc-dot.pc-class-1,
+.pc-swatch.pc-class-1 {
+  fill: var(--color-flare);
+  background: var(--color-flare);
+}
+
+.pc-dot.pc-class-2,
+.pc-swatch.pc-class-2 {
+  fill: var(--color-lane-ml);
+  background: var(--color-lane-ml);
+}
+
+.pc-held {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.pc-held.pc-class-0 {
+  stroke: var(--color-lane-genai);
+}
+
+.pc-held.pc-class-1 {
+  stroke: var(--color-flare);
+}
+
+.pc-held.pc-class-2 {
+  stroke: var(--color-lane-ml);
+}
+
+.pc-centroid {
+  fill: none;
+  stroke: var(--color-ice);
+  stroke-width: 2.5;
+}
+
+.pc-bar {
+  fill: var(--color-dim);
+  background: var(--color-dim);
+}
+
+.pc-bar-kept {
+  fill: var(--color-signal);
+  background: var(--color-signal);
+}
+
+.pc-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.pc-swatch.pc-ring {
+  border: 1.5px solid var(--color-mute);
+}
+
+.pc-swatch.pc-cross {
+  border-radius: 0;
+  background:
+    linear-gradient(45deg, transparent 42%, var(--color-ice) 42% 58%, transparent 58%),
+    linear-gradient(-45deg, transparent 42%, var(--color-ice) 42% 58%, transparent 58%);
+}
+
+.pc-swatch.pc-bar,
+.pc-swatch.pc-bar-kept {
+  border-radius: 0;
+}

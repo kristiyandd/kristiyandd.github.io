@@ -1,0 +1,20 @@
+path.mb-run {
+  fill: none;
+  stroke: var(--color-signal);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+line.mb-target {
+  stroke: var(--color-lane-ml);
+  stroke-dasharray: 6 4;
+}
+
+.atlas-swatch.mb-run {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.mb-target {
+  border-top-style: dashed;
+  border-color: var(--color-lane-ml);
+}

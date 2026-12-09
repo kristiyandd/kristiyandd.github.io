@@ -1,0 +1,69 @@
+order: 14
+theme: classical
+title: Grow a decision tree, then hold it back
+blurb: Split a noisy field of points with a decision tree, and stop it before it learns the noise by heart.
+idea: >-
+  A decision tree asks one yes-or-no question about one feature at a time, such as "is x at most 4.2?", and sends each
+  point left or right until it reaches a leaf; the leaf's majority class is the prediction. CART picks each question
+  to make the two groups as pure as it can, measured by Gini impurity Σ p(1 − p) over the classes, which is 0 for a
+  pure group. Left alone, it keeps splitting until every leaf is pure, noise included.
+practice:
+  - text: >-
+      Control the size of the tree. An over-complex tree does not generalise; pruning, a minimum number of samples
+      per leaf or a maximum depth avoid this.
+    source: scikit-learn, decision trees
+    url: https://scikit-learn.org/stable/modules/tree.html
+  - text: >-
+      Start with max_depth = 3 to get a feel for the fit, then increase the depth. Try min_samples_leaf = 5 as a
+      first value.
+    source: scikit-learn, decision trees
+    url: https://scikit-learn.org/stable/modules/tree.html
+  - text: >-
+      Know the defaults: max_depth = None and min_samples_leaf = 1 grow a full, unpruned tree whose leaves
+      are pure or too small to split.
+    source: scikit-learn, DecisionTreeClassifier
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.tree.DecisionTreeClassifier.html
+  - text: >-
+      Do not trust one tree's structure: small changes in the data can give a completely different tree. Trees in
+      an ensemble reduce this.
+    source: scikit-learn, decision trees
+    url: https://scikit-learn.org/stable/modules/tree.html
+mistake: >-
+  Growing the tree in full, which is what the defaults do. Here the full tree scores 100% on its training points and
+  82.5% on held-out ones: a gap of 17.5 points that is noise learned by heart. Cutting the depth alone is not enough
+  here: by the time the gap is small, the tree is too shallow to be accurate. Leaves need enough samples too.
+measure: >-
+  Validation accuracy, and the gap between training and validation accuracy, as the depth and the minimum leaf size
+  change.
+goal: Reach **validation accuracy ≥ 88%** with a **train − validation gap ≤ 5 pp**.
+win: 'Depth {depth} with at least {leaf} samples per leaf: validation accuracy {validation}, gap {gap}.'
+data:
+  seed: 4
+  train: 280
+  validation: 120
+  size: 10
+  radius: 3.2
+  flip: 0.06
+  goal: { accuracy: 0.88, gap: 0.05 }
+  depth: { min: 1, max: 12, step: 1, initial: 12 }
+  minLeaf: { min: 1, max: 30, step: 1, initial: 1 }
+  view: { columns: 25, rows: 25 }
+  text:
+    depth: Max depth
+    minLeaf: Min samples per leaf
+    train: Training accuracy
+    validation: Validation accuracy
+    gap: Train − validation gap
+    leaves: Leaves
+    plot: >-
+      Scatter plot of points by two features, coloured by class, over the regions the decision tree assigns to each
+      class
+    xLabel: feature 1
+    yLabel: feature 2
+    legend:
+      no: class 0
+      yes: class 1
+      held: validation (ring)
+    note: >-
+      Simulated data: {train} training points (dots) and {validation} validation ones (rings). Class 1 is the inside of
+      a circle; 6% of the labels are flipped at random, noise that no model can learn.

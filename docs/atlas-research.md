@@ -53,7 +53,7 @@ Note for builders: every target in an exercise has to be tuned on its fixed seed
 - **When not:** when the label at prediction time would use information from the future. That is leakage, which "results in overly optimistic performance estimates" https://scikit-learn.org/stable/common_pitfalls.html
 - **Best practices:**
   - Split before any preprocessing, and "never call `fit` on the test data". Use a Pipeline so the split is respected https://scikit-learn.org/stable/common_pitfalls.html
-  - Keep the test set for the final check only: "Don't change hyperparameters or feature sets after each round of testing."
+  - Keep the test set for the final check only: "The more often you use the same test set, the more likely the model closely fits the test set." (The page's sentence "Don't change hyperparameters or feature sets after each round of testing" is feedback on a wrong quiz answer, not advice.)
   - Remove test or validation rows that duplicate training rows.
   - Make the test set "representative of the dataset as a whole."
   - Source for the last three: https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets

@@ -1,0 +1,81 @@
+.mg-cell.mg-minus {
+  fill: var(--color-lane-genai);
+  opacity: 0.16;
+}
+
+.mg-cell.mg-plus {
+  fill: var(--color-flare);
+  opacity: 0.16;
+}
+
+.mg-dot.mg-minus {
+  fill: var(--color-lane-genai);
+}
+
+.mg-dot.mg-plus {
+  fill: var(--color-flare);
+}
+
+.mg-held {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.mg-held.mg-minus {
+  stroke: var(--color-lane-genai);
+}
+
+.mg-held.mg-plus {
+  stroke: var(--color-flare);
+}
+
+.mg-support {
+  fill: none;
+  stroke: var(--color-ice);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.mg-boundary {
+  stroke: var(--color-signal);
+  stroke-width: 2;
+}
+
+.mg-margin {
+  stroke: var(--color-signal);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+}
+
+.mg-swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.mg-swatch.mg-minus {
+  background: var(--color-lane-genai);
+}
+
+.mg-swatch.mg-plus {
+  background: var(--color-flare);
+}
+
+.mg-swatch.mg-ring {
+  border: 1.5px solid var(--color-mute);
+}
+
+.mg-swatch.mg-ring-support {
+  border-color: var(--color-ice);
+  border-width: 1px;
+}
+
+.atlas-swatch.mg-key-boundary {
+  border-color: var(--color-signal);
+}
+
+.atlas-swatch.mg-key-margin {
+  border-top-style: dashed;
+  border-color: var(--color-signal);
+}

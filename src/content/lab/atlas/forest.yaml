@@ -1,0 +1,88 @@
+order: 15
+theme: classical
+title: Many trees, one forest
+blurb: Grow a random forest on data with three useless features, and beat one fully grown tree with a steady result.
+idea: >-
+  A random forest grows many deep trees. Each tree learns from a bootstrap sample, rows drawn at random with
+  replacement, and each split chooses among a random subset of the features. One deep tree overfits in its own way;
+  averaging many trees whose errors differ lets some of those errors cancel. scikit-learn averages the trees'
+  predicted probabilities, where the original publication let each tree vote for a class. The rows a tree never drew
+  are its out-of-bag samples, a free held-out check.
+practice:
+  - text: >-
+      Use both sources of randomness, bootstrap samples and a random subset of features at each split. They decrease
+      the forest's variance: the trees' errors become partly decoupled, and averaging lets some of them cancel out.
+    source: scikit-learn, ensembles
+    url: https://scikit-learn.org/stable/modules/ensemble.html
+  - text: >-
+      Tune the number of trees and max_features. More trees are better but slower, and results stop getting
+      significantly better beyond a critical number. For classification, max_features = sqrt(n_features) is a good
+      default.
+    source: scikit-learn, ensembles
+    url: https://scikit-learn.org/stable/modules/ensemble.html
+  - text: >-
+      With bootstrap samples, estimate the generalisation error on the out-of-bag samples by setting oob_score = True.
+    source: scikit-learn, ensembles
+    url: https://scikit-learn.org/stable/modules/ensemble.html
+  - text: >-
+      The defaults are 100 trees (10 before version 0.22), max_features = "sqrt", bootstrap = True and
+      max_depth = None, which grows each tree until its leaves are pure or too small to split.
+    source: scikit-learn, RandomForestClassifier
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
+mistake: >-
+  Letting every split see every feature, which turns the forest into plain bagging. The trees then differ only in
+  their rows, their errors stay alike and averaging cancels less: here that forest never gets 5 points above the
+  single tree, however many trees it has. A forest of one tree fails too, at any number of features per split: from
+  one seed to the next its score moves by more than the 1 pp the goal allows.
+measure: >-
+  Validation accuracy averaged over forests grown from different random seeds, how much it moves from one seed to the
+  next (its standard deviation), and the out-of-bag accuracy.
+goal: >-
+  Beat one full-depth tree by **at least 5 pp** of validation accuracy, with a score that moves **at most 1 pp
+  between seeds** (standard deviation).
+win: >-
+  With {trees} trees and {features} features per split, validation accuracy is {mean} with a spread of {spread} over
+  {reseeds} reseeds, against {single} for one full-depth tree.
+data:
+  seed: 4
+  train: 280
+  test: 200
+  size: 10
+  radius: 3.2
+  flip: 0.06
+  extra: 3
+  firstSeed: 101
+  reseeds: 10
+  goal: { margin: 0.05, spread: 0.01 }
+  trees: { min: 1, max: 100, step: 1, initial: 1 }
+  maxFeatures: { min: 1, max: 5, step: 1, initial: 5 }
+  view: { columns: 25, rows: 25, accuracy: [0.6, 1] }
+  text:
+    trees: Trees
+    maxFeatures: Features per split (max_features)
+    mean: Validation accuracy, mean of reseeds
+    spread: Spread across seeds (std)
+    single: One full-depth tree
+    oob: Out-of-bag accuracy
+    plot: >-
+      Scatter plot of the training points by the two features that carry the class, coloured by class, over the
+      regions the forest assigns to each class
+    xLabel: feature 1
+    yLabel: feature 2
+    legend:
+      no: class 0
+      yes: class 1
+    curve: >-
+      Line chart of the forest's mean validation accuracy against the number of trees, with the accuracy of one
+      full-depth tree and the goal line 5 points above it
+    treesAxis: trees
+    accuracyAxis: validation accuracy, %
+    curveLegend:
+      forest: forest, mean of reseeds
+      single: one full-depth tree
+      target: goal, +5 pp
+    note: >-
+      Simulated data: {train} training points (dots) and {test} validation points. Class 1 is the inside of a circle on
+      features 1 and 2, with 6% of the labels flipped at random; {extra} more features are pure noise. The forest is
+      grown from {reseeds} seeds; the map shows the first, with the noise features held at their middle value. The
+      slider stops at 100 trees to keep the page fast.
