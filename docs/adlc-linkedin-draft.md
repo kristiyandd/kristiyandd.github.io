@@ -8,9 +8,10 @@ Status: draft for the owner. Every number is checked against the source listed u
 Coding agents write most of my code now. Speed is not the hard part. Trust is.
 
 The evidence is mixed. In METR's controlled study, experienced open-source developers took 19% longer
-with early-2025 AI tools, while they believed AI had sped them up by 20% (METR now calls the result out of date). DORA's 2025 research finds AI raises
-throughput, but often at the cost of stability when the foundations are not solid. Veracode found security flaws in 45% of the test cases it
-gave to more than 100 models.
+with early-2025 AI tools, while they believed AI had sped them up by 20%. METR now calls that out of date, and its 2026 follow-up
+pointed toward speedups but was too noisy to trust. DORA's 2025 research finds AI raises
+throughput, but often at the cost of stability when the foundations are not solid. And in Veracode's tests of more than 100 models on coding tasks
+chosen for their security risk, 45% of the answers were insecure.
 
 So I don't ask the agent to be careful. I make careless work fail.
 
@@ -28,8 +29,8 @@ So I don't ask the agent to be careful. I make careless work fail.
 6. Evals for the LLM parts, compared with stored baselines in CI.
 7. The human keeps the irreversible steps. The agent commits only when I ask, a migration that drops
    data blocks the commit, and paid model runs are capped in code and run by me.
-   Approving every command is not where a human helps most: in Anthropic's test with 1,053 people,
-   reviewers caught 13.6% of planted dangerous commands and a classifier caught 89%. My checkpoints are
+   Approving every command is not where a human helps most: in Anthropic's own study of its auto-mode
+   classifier (1,053 paid testers, one planted command each), people caught 13.6% and the classifier 89%. My checkpoints are
    the plan and the merge.
 
 And one honest line: some of these gates have never fired yet. A gate that has not caught anything
@@ -42,13 +43,14 @@ How do you keep agent-written code honest?
 ## Sources for the numbers
 
 - METR, "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
-  2025-07-10: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+  2025-07-10: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/ ; follow-up 2026-02-24
+  (-18% [-38%, +9%] and -4% [-15%, +9%], METR calls the estimate unreliable): https://metr.org/blog/2026-02-24-uplift-update/
 - DORA, 2025 year in review (2026-01-07): "AI improves throughput, but often at the cost of stability if your
   foundation isn't solid": https://dora.dev/insights/dora-2025-year-in-review/
-- Veracode, 2025 GenAI Code Security Report (80 tasks, 100+ models; 45% of test cases):
+- Veracode, 2025 GenAI Code Security Report (80 tasks chosen "with known potential for security vulnerabilities", 100+ models; 45% of test cases; Veracode sells security tooling):
   https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/
 
-- Anthropic, "Auto mode is now the default in Claude Code" (2026-08, 1,053 paid testers; 13.6% vs 89%):
+- Anthropic, "Auto mode is now the default in Claude Code" (2026-08-07, updated 2026-10-22; 1,053 paid testers; 13.6% vs 89%):
   https://claude.com/blog/auto-mode-default-in-claude-code
 
 ## Owner decisions before posting

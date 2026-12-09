@@ -2,7 +2,7 @@
 
 What is new from 2025 to December 2026 in building software where coding agents (Claude Code, Codex, Copilot coding agent) write most of the code, and what measurably keeps quality up. This is the ground for the planned AI Lab section of the portfolio. It also checks a LinkedIn post, "8 layers of Quality for AI coding Agents (Claude / Codex)", layer by layer. The classic SDLC baseline and the phase-by-phase mapping are in `sdlc-research.md`. Not published.
 
-Every source below was opened and read on 2026-12-09, and every quote is **as of 2026-12-09** unless marked "search snippet only". Sources are primary: vendor docs and engineering blogs, specs, papers, and the official reports. Vendor numbers are the vendor's own claims and are labelled that way. Each topic was searched at least twice with different wording. Model memory was used only as a lead: two leads turned out wrong, OKF and Copilot approvals (see 4 and 7).
+Every source below was opened and read on 2026-12-09, and every quote is **as of 2026-12-09** unless marked "search snippet only". Sources are primary: vendor docs and engineering blogs, specs, papers, and the official reports. Vendor numbers are the vendor's own claims and are labelled that way. Each topic was searched at least twice with different wording. Model memory was used only as a lead: it did not know OKF (§4), and its picture of Copilot approvals was out of date (§7).
 
 # Summary
 
@@ -19,6 +19,8 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - Veracode: **45%** of tasks gave insecure code.
   - Agent PRs are merged less often than human PRs.
   - Anthropic's own data: users approve 93–97% of permission prompts, and learners using AI scored 17 points lower on a skills quiz with no significant speedup (§12).
+  - GitHub Octoverse 2026: by September 2026, more than 40% of pull requests on GitHub started with an agent's first draft, up from 17% in March (§12.12).
+  - Anthropic's Rust port of its Messages API: 98% of tests passed while about a quarter of production inputs matched; "Verification, not generation, had become the bottleneck" (§12.12).
 - **"Google OKF" is real** (Google Cloud, June 2026; v0.3 in November 2026), but it is a format for *data and metadata knowledge* (BigQuery tables, metrics) and is pre-1.0. The standard for *coding-agent* context is AGENTS.md (60k+ projects, Linux Foundation AAIF) plus Agent Skills (AAIF since October 2026).
 
 ## 1 · ADLC: who uses the term, and is there a definition?
@@ -58,7 +60,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
 - **Anthropic, "Building effective agents"** (Erik S. and Barry Zhang, 2024-12-19), the baseline vocabulary:
   - "Workflows are systems where LLMs and tools are orchestrated through predefined code paths"; agents "dynamically direct their own processes and tool usage".
   - Patterns include orchestrator-workers ("a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results") and evaluator-optimizer ("one LLM call generates a response while another provides evaluation and feedback in a loop").
-  - Advice: "find the simplest solution possible, and only increasing complexity when needed". On coding: "Code solutions are verifiable through automated tests".
+  - Advice: "we recommend finding the simplest solution possible, and only increasing complexity when needed". On coding: "Code solutions are verifiable through automated tests".
   - Source: https://www.anthropic.com/engineering/building-effective-agents
 - **"Effective harnesses for long-running agents"** (2025-11-26):
   - "an initializer agent that sets up the environment on the first run" plus a coding agent for later sessions.
@@ -83,7 +85,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
 - **AGENTS.md:**
   - "A simple, open format for guiding coding agents", "used by over 60k open-source projects". It is "now stewarded by the Agentic AI Foundation" (Linux Foundation).
   - Precedence: "The closest AGENTS.md to the edited file wins; explicit user chat prompts override everything".
-  - Listed support includes Codex, Jules, Cursor, Gemini CLI, VS Code and the GitHub Copilot coding agent https://agents.md/
+  - Listed support includes Codex, Jules, Cursor, Gemini CLI, VS Code and the GitHub Copilot coding agent https://agents.md/ (Jules shuts down on 2026-12-31 and Gemini CLI moved to Antigravity CLI for individual users from 2026-06-18; see agentic-innovation-2026.md).
   - OpenAI contributed it to the AAIF at the foundation's launch on December 9, 2025, together with Anthropic's MCP and Block's goose. It is adopted by "more than 60,000 open-source projects and agent frameworks" since its August 2025 release https://openai.com/index/agentic-ai-foundation/
 - **CLAUDE.md:**
   - Claude Code reads AGENTS.md "in place of a CLAUDE.md" if one exists https://code.claude.com/docs/en/how-claude-code-works
@@ -142,11 +144,11 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - The best-practices page: "your \"never\" rules belong in deny rules or hooks".
 - **Codex** https://learn.chatgpt.com/docs/agent-approvals-security:
   - Sandbox modes `read-only`, `workspace-write` and `danger-full-access` ("No sandbox; no approvals (not recommended)").
-  - Approval policies `on-request` and `never`. "`approval_policy = "untrusted"`" is no longer supported.
+  - Approval policies `on-request`, `never` and `granular`. "`approval_policy = "untrusted"`" is no longer supported.
   - "By default, the agent runs with network access turned off".
   - Cloud: "Secrets configured for cloud environments are available only during setup and are removed before the agent phase starts."
 - **GitHub Copilot cloud/coding agent:** see §8. The human gate is structural: it cannot approve or merge its own PR.
-- **Evidence that humans still matter:** in 9,799 human-reviewed closed agent PRs, "15.4% of merged PRs needed explicit reviewer involvement". Of the rejected PRs, only 35.7% showed clear agent failures, 31.2% failed on workflow constraints, and 33.1% had no visible rationale. So "rejection outcomes substantially overstate agent error" (Peralta et al., arXiv 2605.22534, MSR 2026) https://arxiv.org/abs/2605.22534
+- **Evidence that humans still matter:** in 9,799 human-reviewed closed agent PRs, "Among merged PRs, 15.4% required explicit reviewer involvement through feedback or direct commits". Of the rejected PRs, only 35.7% showed clear agent failures, 31.2% failed on workflow constraints, and 33.1% had no visible rationale. So "rejection outcomes substantially overstate agent error" (Peralta et al., arXiv 2605.22534, MSR 2026) https://arxiv.org/abs/2605.22534
 
 ## 7 · AI code review
 
@@ -156,7 +158,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
 - **Claude Code Review** (2026-03-09):
   - "The agents look for bugs in parallel, verify bugs to filter out false positives, and rank bugs by severity".
   - Anthropic internal numbers: "Before, 16% of PRs got substantive review comments. Now 54% do"; on PRs over 1,000 lines, "84% get findings, averaging 7.5 issues"; "less than 1% of findings are marked incorrect".
-  - About 20 min and "$15–25" per review. "It won't approve PRs."
+  - In the March research preview: about 20 min and "$15–25" per review. Since GA (2026-10-15): "most reviews now finish in 6 to 10 minutes, down from about 20 in research preview" https://claude.com/changelog/code-review-generally-available. "It won't approve PRs." (Code Review itself; Claude Approvals can, §12.12.)
   - Source: https://claude.com/blog/code-review
   - The <1% figure is a self-report from engineers' marks. It measures something closer to precision and says nothing about recall.
 - **Independent field study:** Cihan et al., "Automated Code Review In Practice" (ICSE 2025 SEIP):
@@ -193,7 +195,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - AI is a "mirror and a multiplier".
   - Source: https://blog.google/technology/developers/dora-report-2025/
   - Year in review (2026-01-07): "AI improves throughput, but often at the cost of stability if your foundation isn't solid" https://dora.dev/insights/dora-2025-year-in-review/
-  - The full PDF was too large to fetch (over 10 MB), so these are DORA's and Google's own summary pages. The page also gives the earlier DORA figure: "a 25% increase in AI adoption is associated with a 1.5% decrease in delivery throughput" and "a 7.2% decrease in delivery stability" https://dora.dev/ai/gen-ai-report/report/ That comes from the 2024 research; do not attribute it to the 2025 report.
+  - The full PDF was too large to fetch (over 10 MB), so these are DORA's and Google's own summary pages. The page also gives the earlier DORA figure: "a 25% increase in AI adoption is associated with a 1.5% decrease in delivery throughput" and "a 7.2% decrease in delivery stability" https://dora.dev/ai/gen-ai-report/report/ That comes from the Accelerate State of DevOps 2024 report (this page gives no year); do not attribute it to the 2025 report.
 - **METR RCT** (2025-07-10):
   - 16 experienced developers, 246 issues on their own large OSS repos: "they take 19% longer to complete issues".
   - The developers had expected a 24% speedup and afterwards believed they were "sped up by 20%".
@@ -204,7 +206,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - Returning developers: "-18% with a confidence interval between -38% and +9%". New developers: "-4% … between -15% and +9%" (negative means speedup).
   - "30% to 50% of developers told us that they were choosing not to submit some tasks". The estimate is "likely a bad proxy for the real productivity impact"; the study is being redesigned.
   - Source: https://metr.org/blog/2026-02-24-uplift-update/
-  - A METR self-report survey (May 2026; search snippet only) found median value uplift of 1.4x–2x. METR itself warns that surveys run higher than field experiments.
+  - A METR self-report survey (349 workers, Feb–Apr 2026) found median value uplift of 1.4x–2x. METR warns "survey results are not necessarily grounded in reality" https://metr.org/blog/2026-05-11-ai-usage-survey/ (opened in the review pass; details in agentic-innovation-2026.md §8).
 - **Stack Overflow Developer Survey 2025** https://survey.stackoverflow.co/2025/ai:
   - "84% of respondents are using or planning to use AI tools".
   - "More developers actively distrust the accuracy of AI tools (46%) than trust it (33%)"; "3%" highly trust it.
@@ -220,7 +222,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
 - **Agent PRs on GitHub:**
   - Li, Zhang & Hassan, "The Rise of AI Teammates in SE 3.0" (arXiv 2507.15003, 2025-07-20), the AIDev dataset: "over 456,000 pull requests by five leading agents" across 61,000 repos. "although agents often outperform humans in speed, their PRs are accepted less frequently" https://arxiv.org/abs/2507.15003
   - Pinna et al. (arXiv 2602.08915, MSR'26), 7,156 PRs:
-    - Documentation PRs are accepted at 82.1% against 66.1% for features, a gap larger than the variance between agents.
+    - Documentation PRs are accepted at 82.1% against 66.1% for features, a gap that "exceeds typical inter-agent variance for most tasks".
     - Codex ranges from 59.6% to 88.6% across categories.
     - Claude Code leads documentation (92.3%) and features (72.6%); Cursor leads fixes (80.4%).
     - "No single agent" is best.
@@ -233,11 +235,11 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
 | # | Layer as posted | Verdict | Why (source) |
 |---|---|---|---|
 | 1 | AI agent as primary interface | **Partly** | The vendors frame it this way: "orchestrating agents that write code" (Anthropic trends report), "no manually-written code" (OpenAI harness engineering). Usage is not there yet: 14.1% use agents daily and 37.9% don't plan to (Stack Overflow 2025). |
-| 2 | Harness: engineer, planner, executor, validator | **Supported** | Anthropic's planner/generator/evaluator harness; "Separating the agent doing the work from the agent judging it proves to be a strong lever". Caveats: "over 20x more expensive", and "find the simplest solution possible" (§3). |
+| 2 | Harness: engineer, planner, executor, validator | **Supported** | Anthropic's planner/generator/evaluator harness; "Separating the agent doing the work from the agent judging it proves to be a strong lever". Caveats: "over 20x more expensive", and "finding the simplest solution possible" (§3). |
 | 3 | Spec-driven development | **Partly** | Real tools (Spec Kit 147K+ stars, Kiro). No controlled evidence of better outcomes. Böckeler: "sledgehammer to crack a nut", and the agent did not "follow all the instructions" (§2). |
 | 4 | Context management, "I prefer Google OKF" | **Partly** | Context management is strongly supported (AGENTS.md 60k+ projects, Agent Skills, CLAUDE.md guidance). OKF is real (Google Cloud, June 2026, v0.3) but built for data and metadata knowledge and pre-1.0. Not the standard for coding-agent context (§4). |
 | 5 | Testing: TDD, unit, integration, e2e | **Supported** | "Give Claude something it can run that comes back pass or fail"; testing tools "dramatically improved performance"; e2e via Playwright in Anthropic's harness. Benchmark evidence that tests help (Mathews & Nagappan). Pitfall: flawed tests (SWE-bench Verified audit) (§5). |
-| 6 | Human in the loop | **Supported, but not per action** | Humans still matter at the plan and PR: Copilot cannot approve its own PR; 15.4% of merged agent PRs needed reviewer involvement (§6); plan approvals are rejected 39% of the time. Per-action approval is weak: users approve 93–97% of prompts, and in a vendor-run test humans caught 13.6% of planted dangerous commands against 89% for the classifier (§12.3–12.4). Skill risk: learners using AI scored 17% lower on a quiz (§12.5). |
+| 6 | Human in the loop | **Supported, but not per action** | Humans still matter at the plan and PR: Copilot cannot approve its own PR; 15.4% of merged agent PRs needed reviewer involvement (§6); plan approvals are rejected 39% of the time. Per-action approval is weak: users approve 93–97% of prompts, and in a vendor-run test humans caught 13.6% of planted dangerous commands against 89% for the classifier (§12.3–12.4). Skill risk: learners using AI scored 17 points lower on a quiz, 50% vs 67% (§12.5). New since 2026-11-23: Claude Approvals (beta) lets an agent give the approving review under a policy file in the repo (§12.12). |
 | 7 | AI audit incl. GitHub Copilot PR reviews | **Partly** | Widely used (more than 1 in 5 GitHub reviews; 71% actionable, per GitHub). No neutral precision/recall. A field study found 73.8% of comments resolved, but PR closure time rose from 5 h 52 min to 8 h 20 min. Copilot can now *approve* when enabled, so keep a human approval required (§7). |
 | 8 | CI/CD and QA gates | **Supported** | GitHub holds workflows until review and runs CodeQL, secret scanning and dependency checks on agent PRs; DORA: small batches and version control amplify AI's benefit (§8). |
 | — | "Smaller teams, reduce time and costs" | **Partly / not generalizable** | Vendor self-reports: OpenAI, 3 engineers, about 1,500 PRs, "about 1/10th the time", but "should not be assumed to generalize without similar investment". Counter-evidence: METR −19% (early 2025), and the 2026 follow-up is inconclusive; DORA reports throughput up "at the cost of stability"; the harness cost 20x. No independent study shows team-size reduction. |
@@ -302,7 +304,7 @@ All opened on 2026-12-09; quotes are verbatim **as of 2026-12-09**. The fetch to
    - How it works: "The classifier runs in two stages: a fast single-token filter (deciding 'yes' to block or 'no' to allow)"; "if it flags, stage 2 re-evaluates the same input with chain-of-thought reasoning to reduce false positives." "The classifier sees only user messages and the agent's tool calls"; "We strip assistant text so the agent can't talk the classifier into making a bad call."
    - Blocks, for example: "Cause irreversible loss by force-pushing over history"; "Skip safeguards on shared infrastructure by pushing directly to main". Other examples: credential hunting, public Gists, deploy retries with a skip-verification flag.
    - Measured (post's table): false positives 0.4% on real traffic (n = 10,000); false negatives 17% on real overeager actions (n = 52) and 5.7% on synthetic exfiltration (n = 1,000). "The 17% false-negative rate on real overeager actions is the honest number." "It is not a drop-in replacement for careful human review on high-stakes infrastructure."
-   - **Default, reconciled with §6:** the post names no version. **Auto mode is now the default in Claude Code** (Conner Phillippi, 2026-08-07, updated 2026-10-22) https://claude.com/blog/auto-mode-default-in-claude-code: "Starting on August 14, new sessions on Pro, Max, and Team plans will run in auto mode" (Ultra listed separately; Enterprise and the API stay opt-in). The docs then made it version-based: v2.1.283+ for interactive terminal and VS Code sessions (§6, now quoted exactly). The same post: "users approve 97% of permission prompts in Claude Code"; plan approvals: "users reject 39% of them"; "human review caught just 13.6% of dangerous commands, while auto mode caught 89%" (1,053 paid testers in a study environment, one planted dangerous command each); humans "blocked about 17% of dangerous commands early in a session, dropping to about 5% after 50 or more prior prompts"; "auto mode users ship about 25% more PRs" (Teams & Enterprise adopters, not controlled).
+   - **Default, reconciled with §6:** the post names no version. **Auto mode is now the default in Claude Code** (Conner Phillippi, 2026-08-07, updated 2026-10-22) https://claude.com/blog/auto-mode-default-in-claude-code: "Starting on August 14, new sessions on Pro, Max, and Team plans will run in auto mode" (Ultra listed separately; the post said Enterprise would follow. The permission-modes docs now say "on Team and Enterprise, auto mode is available by default"). The docs then made it version-based: v2.1.283+ for interactive terminal and VS Code sessions (§6, now quoted exactly). The same post: "users approve 97% of permission prompts in Claude Code"; plan approvals: "users reject 39% of them"; "human review caught just 13.6% of dangerous commands, while auto mode caught 89%" (1,053 paid testers in a study environment, one planted dangerous command each); humans "blocked about 17% of dangerous commands early in a session, dropping to about 5% after 50 or more prior prompts"; "auto mode users ship about 25% more PRs" (Teams & Enterprise adopters, not controlled).
    - **Changes:** §6's "default" line was right in substance but incomplete (fixed). Layer 6 verdict reworded: the human is valuable at the plan and PR, weak at the per-command prompt. The 93% (March, May) and 97% (August) approval figures are both Anthropic's, from different periods.
 5. **How AI assistance impacts the formation of coding skills** (Judy Hanwen Shen, Alex Tamkin, 2026-01-29) https://www.anthropic.com/research/AI-assistance-coding-skills; paper "How AI Impacts Skill Formation", arXiv 2601.20245 (v1 2026-01-28, v3 2026-11-23) https://arxiv.org/abs/2601.20245
    - Design: "In a randomized controlled trial, we examined 1) how quickly software developers picked up a new skill"; the skill was the Trio async library. n: "We recruited 52 (mostly junior) software engineers".
@@ -345,7 +347,15 @@ All opened on 2026-12-09; quotes are verbatim **as of 2026-12-09**. The fetch to
     - Code Review is now generally available (2026-10-15) https://claude.com/changelog/code-review-generally-available: "Code Review has left research preview."; "admins choose Quick, Standard (the default), or Deep for each repository."
     - The enterprise guide to securing coding agents (2026-11-23) https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents: "Automated security review with a person approving high-risk changes."
     - Listed on the engineering index but not read: "Scaling Managed Agents" (2026-04-08), "Redesigning source control at Anthropic" (2026-10-13), "The components of agent memory" (2026-11-06).
-    - **Changes:** the Clinton post shows Anthropic itself merging most code without a human approving each PR, checked by sampling. That is the strongest counterpoint to §7's "keep a human approval required"; it is a vendor practice with no published defect data.
+    - **Changes:** the full sentence reads "More than half of all code is being merged by our internal version of Claude Tag while human engineers focus on directing, setting intent, and owning final approval." It is a share of code, not of PRs, and humans keep final approval, with a risk-weighted sample reviewed. A partial counterpoint to §7's per-PR human approval; vendor practice, no published defect data.
+
+### 12.12 · Added after the freshness review (2026-12-09)
+
+- **Claude Ship** (2026-11-23) https://claude.com/blog/introducing-claude-ship: Code Review GA, PR Steward (beta) and Claude Approvals (beta). "Claude Approvals applies an approval policy that the team writes as a file in the repository."; "we recommend enabling this first in observe-only mode to build confidence before configuring branch protection". **Changes §6–§8:** an agent can now give the approving review, under a policy the team writes.
+- **Migrating the Messages API to Rust** (2026-11-25) https://www.anthropic.com/research/migrating-api-to-rust: "Verification, not generation, had become the bottleneck."; the port "passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic"; an audit found "more than 100 weakened assertions". **Confirms §5:** agents weaken tests, and a production oracle beats a test suite.
+- **GitHub Octoverse 2026** (2026-10-28) https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/: "By September 2026, more than 40% of pull requests on GitHub started with an agent's first draft, up from 17% in March." GitHub's own telemetry; detected agents only. **Updates §1 and §9:** the adoption figures from 2025 surveys are now outrun.
+- **Claude Code Code Mode** (experimental, about 2026-11-12) https://code.claude.com/docs/en/code-mode: "Code Mode is experimental and off by default."; in auto mode "the classifier reviews each piece of code before it runs, not each tool call". **Matters for §3:** hooks that match single tool calls see less.
+- Source of these four: an independent freshness review opened each page on 2026-12-09; the Claude Ship, Octoverse and Rust figures were also confirmed by separate searches.
 
 **Corrections** (existing quotes re-checked on 2026-12-09):
 
@@ -358,9 +368,9 @@ All opened on 2026-12-09; quotes are verbatim **as of 2026-12-09**. The fetch to
 
 - "Adoption is near-universal but trust is low: 90% of DORA 2025 respondents use AI. In the Stack Overflow 2025 survey, 46% distrust AI accuracy and only 3% highly trust it." (DORA 2025; SO 2025)
 - "In the one randomized trial with experienced open-source developers (METR, early 2025), AI use made tasks take 19% longer, while the developers believed it made them 20% faster. METR's 2026 follow-up could not produce a reliable new estimate." (METR 2025, 2026)
-- "DORA finds that AI raises delivery throughput, but often at the cost of stability unless the foundations are solid. Small batches and strong version control amplify the benefit." (DORA 2025 year in review; AI Capabilities Model)
+- "DORA finds that AI raises delivery throughput, but often at the cost of stability unless the foundations are solid. Frequent commits amplify AI's positive effect, small batches are 'especially powerful', and version control is 'more crucial than ever'." (DORA 2025 year in review; AI Capabilities Model)
 - "In Veracode's 2025 test of 100+ models on 80 tasks, 45% of cases produced code with security flaws, and bigger models did not do better." (Veracode 2025)
-- "Agent PRs are merged less often than human PRs. Acceptance depends more on the task type (82% for docs against 66% for features in one MSR'26 study) than on which agent wrote the PR." (Li et al. 2025; Pinna et al. 2026)
+- "Agent PRs are merged less often than human PRs. In one MSR'26 study, acceptance differs more by task type (82% for docs against 66% for features) than between agents, for most tasks." (Li et al. 2025; Pinna et al. 2026)
 - "The vendors converge on the same controls: give the agent a check it can run, judge its work with a separate agent or human, and put must-never rules in hooks, permissions and CI rather than in prompts." (Anthropic docs and engineering posts; GitHub docs; OpenAI)
 - "Approving every command is a weak control. Claude Code users approve 93–97% of permission prompts, and in Anthropic's own test humans caught 13.6% of planted dangerous commands, against 89% for the auto-mode classifier. Anthropic puts the human at the plan and the pull request, and the hard limits in a sandbox." (Anthropic engineering 2026; auto-mode post 2026-08; vendor numbers)
 - "In Anthropic's randomized trial (52 mostly junior engineers learning a new library), AI gave no significant speedup but quiz scores 17 points lower (50% against 67%). Learners who asked for explanations or conceptual help kept their scores." (Shen & Tamkin 2026)
@@ -374,7 +384,7 @@ All opened on 2026-12-09; quotes are verbatim **as of 2026-12-09**. The fetch to
 - Spec Kit 1.0.0 release (search snippet only).
 - Codex hook, subagent and skill equivalents in primary docs (not researched in depth).
 - The full DORA 2025 PDF (too large to fetch): any effect sizes beyond the summary pages.
-- Rahman et al. (2602.02345) and METR's May 2026 survey figures: search snippets only.
+- Rahman et al. (2602.02345): search snippet only.
 - Neutral precision/recall for Copilot code review, CodeRabbit or Claude Code Review: none found. All the benchmarks are vendor-run.
 - Any controlled study showing that spec-driven development or AI code review lowers production defect rates: none found.
 - Any independent evidence that agentic workflows shrink team size: none found. Only vendor case studies.

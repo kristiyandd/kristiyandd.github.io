@@ -11,8 +11,8 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - SP 800-218 v1.1 is final.
   - **SSDF v1.2** (SP 800-218 Rev. 1) has been an *initial public draft* since 2025-12-17. No final version was found.
   - The generative-AI profile **SP 800-218A** has been final since July 2024.
-- **OWASP SAMM v2** (5 business functions, 15 practices) is the maturity model. **CISA Secure by Design** has three principles. **SLSA v1.2** (Nov 2025) added a **Source track** that covers how source code is authored and reviewed. That is the part of the supply chain that coding agents now touch.
-- DORA now uses **five** delivery metrics. The fifth is **deployment rework rate**. "The four software delivery performance metrics became five" in 2025.
+- **OWASP SAMM v2.x (latest 2.2.0)** (5 business functions, 15 practices) is the maturity model. **CISA Secure by Design** has three principles. **SLSA v1.2** (Nov 2025) added a **Source track** that covers how source code is authored and reviewed. That is the part of the supply chain that coding agents now touch.
+- DORA now uses **five** delivery metrics. The fifth is **deployment rework rate**, introduced with the 2024 report. DORA's 2025 year in review says: "We have also officially evolved the four software delivery performance metrics into five metrics."
 - When agents write the code, the SDLC phases stay the same. What moves is the bottleneck: from writing code to specifying, reviewing and verifying it. The controls that keep quality are mostly old ones (small batches, version control, review, CI gates, provenance), now applied to a much larger volume of code. The table at the end maps each phase.
 
 ## 0.1 · Life-cycle standard: ISO/IEC/IEEE 12207
@@ -44,7 +44,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - Implementation: Secure Build, Secure Deployment, Defect Management.
   - Verification: Architecture Assessment, Requirements-driven Testing, Security Testing.
   - Operations: Incident Management, Environment Management, Operational Management.
-- **Version:** the model page presents v2 ("Version 2.0 builds on that foundation"). It does not say whether a later version exists.
+- **Version:** SAMM v2.x, latest 2.2.0. The OWASP project page lists "Latest Version 2.2.0" with no release date https://owasp.org/www-project-samm/ The model page still describes v2 ("Version 2.0 builds on that foundation").
 
 ## 0.4 · CISA Secure by Design
 
@@ -55,7 +55,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
 ## 0.5 · SLSA (supply-chain integrity)
 
 - **SLSA v1.2:** announced "24 Nov 2025" and backwards compatible with v1.1. It introduces the Source Track: "The Source Track covers threats from the authoring and reviewing and management of source code." https://slsa.dev/blog/2025/11/announce-slsa-v1.2
-- **Build track:** provenance about how an artifact was built. Build L1 requires provenance. This comes from the spec index https://slsa.dev/spec/v1.2/build-track-basics; only the search snippet was read, not the full page.
+- **Build track:** provenance about how an artifact was built. At Build L1 the build platform must "Automatically generate provenance describing how the artifact was built", and the producer must "Distribute provenance to consumers". Source: the "Build: Track Basics" page https://slsa.dev/spec/v1.2/build-track-basics
 - **Why it matters for agents:** an agent is a new author of source code. A source-track control (who authored a change, who reviewed it, which branch protections applied) is exactly the evidence an organization needs to show for agent-written commits. This is an inference, not a SLSA statement.
 
 ## 0.6 · Measurement: the DORA metrics
@@ -67,8 +67,7 @@ Every source below was opened and read on 2026-12-09, and every quote is **as of
   - Change fail rate: "The ratio of deployments that require immediate intervention following a deployment."
   - Deployment rework rate: "The ratio of deployments that are unplanned but happen as a result of an incident in production."
 - **Grouping:** "metrics that show the throughput of software changes, and metrics that show instability of software changes". Throughput covers lead time, deployment frequency and recovery time. Instability covers change fail rate and rework rate (same URL).
-- **When the fifth metric arrived:** DORA's 2025 year in review says "The four software delivery performance metrics became five" (January 7, 2026) https://dora.dev/insights/dora-2025-year-in-review/ The guide page also notes that MTTR was renamed "failed deployment recovery time".
-- **Not confirmed:** the exact report that first introduced rework rate. It is often attributed to the 2024 report, but no DORA page that says so was found.
+- **When the fifth metric arrived:** DORA's metrics history says "The most significant structural change to the metrics occurred in 2024": change failure rate had acted as a proxy for rework, so "they introduced a fifth metric: deployment rework rate", and it links the Accelerate State of DevOps 2024 report (January 2, 2026) https://dora.dev/insights/dora-metrics-history/ DORA's 2025 year in review adds: "We have also officially evolved the four software delivery performance metrics into five metrics." (January 7, 2026) https://dora.dev/insights/dora-2025-year-in-review/ The guide page also notes that MTTR was renamed "failed deployment recovery time".
 
 ## 0.7 · Mapping: SDLC phase → what changes with coding agents → the control that keeps quality
 
@@ -92,5 +91,4 @@ Sources for the "control" column are in `adlc-research.md` (section numbers in b
 
 - The ISO-side record for 12207:2026 (iso.org returned 403). The IEEE record is confirmed.
 - What changes in SSDF v1.2 compared with v1.1, and whether v1.2 has gone final since the closed comment period. Not found on 2026-12-09.
-- Which DORA report first introduced rework rate.
-- Whether SAMM has a version after 2.0.
+- Closed: rework rate came with the 2024 report (DORA metrics history), and SAMM's latest version is 2.2.0 (OWASP project page).
