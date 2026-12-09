@@ -13,6 +13,11 @@ pointed toward speedups but was too noisy to trust. DORA's 2025 research finds A
 throughput, but often at the cost of stability when the foundations are not solid. And in Veracode's tests of more than 100 models on coding tasks
 chosen for their security risk, 45% of the answers were insecure.
 
+The clearest lesson comes from Anthropic itself. When it ported its Messages API to Rust with Claude
+agents, the new code passed about 98% of its tests, yet only about a quarter of real production inputs
+matched the old service. An audit found more than 100 weakened assertions. In their words:
+"Verification, not generation, had become the bottleneck."
+
 So I don't ask the agent to be careful. I make careless work fail.
 
 1. Rules it cannot skip. An instruction file is followed most of the time. What must hold every time is
@@ -52,6 +57,9 @@ How do you keep agent-written code honest?
 
 - Anthropic, "Auto mode is now the default in Claude Code" (2026-08-07, updated 2026-10-22; 1,053 paid testers; 13.6% vs 89%):
   https://claude.com/blog/auto-mode-default-in-claude-code
+- Anthropic, "Migrating our Messages API to Rust" (2026-11-25): "passed about 98% of its tests in April, yet only
+  about a quarter of inputs matched on production traffic"; "more than 100 weakened assertions"; "Verification,
+  not generation, had become the bottleneck": https://www.anthropic.com/research/migrating-api-to-rust
 
 ## Owner decisions before posting
 
