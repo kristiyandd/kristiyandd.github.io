@@ -15,7 +15,7 @@ insight:
 stages:
   - name: Plan
     hard: One long prompt cannot run a 20-step job reliably.
-    did: 'Plan-and-execute flow in LangGraph: the agent writes a plan, then executes and.'
+    did: 'Plan-and-execute flow in LangGraph: the agent writes a plan, then executes it.'
   - name: Tools
     hard: Loose tool definitions produce malformed calls.
     did: 100+ typed tools with Zod schemas for inventory, dispatch, invoicing and analytics such as stockout prediction.
