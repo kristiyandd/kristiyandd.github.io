@@ -1,0 +1,61 @@
+order: 9
+name: Building software with coding agents
+cards:
+  - title: Rules the agent cannot skip
+    problem: An agent follows written instructions most of the time, not every time.
+    steps:
+      - text: A rule that must hold every time becomes a hook or a check, not a sentence in a prompt
+      - text: A commit with --no-verify, or a force push, is refused before it runs
+      - text: A file over 400 lines is flagged right after the edit and fails the commit or the build
+      - text: The agent commits or pushes only when the owner asks
+    where: 'Every project: Claude Code hooks shared across the workspace, plus each repo''s own length check.'
+  - title: No code before a sourced plan
+    problem: An agent builds confidently on a library API or a price it remembers, not one it checked.
+    steps:
+      - text: A plan names the rules it follows and the facts it checked, or says why none apply
+      - text: Each listed fact cites a primary source, with an “as of” date no older than 90 days
+      - text: Edits to product code through the agent's edit tools are refused until the session holds such a plan
+    where: 'Geo POI resolver: a plan hook and seven rule documents, each rule with an audit status.'
+  - title: Architecture a linter enforces
+    problem: An agent puts code wherever it compiles, and the layers blur one shortcut at a time.
+    steps:
+      - text: Five bounded contexts, each with domain, application and adapter layers
+      - text: 24 import contracts fail the commit when code imports across a boundary
+      - text: On this site, domain code may not touch the browser, the network, the clock or random numbers
+    where: 'Geo POI resolver: import-linter. This site: ESLint boundaries per feature slice.'
+  - title: One command decides “done”
+    problem: An agent reports a task as finished when only part of it works.
+    steps:
+      - text: File length, lint with zero warnings and a duplicate-code check
+      - text: Type check, unit tests with a coverage floor on domain code, then the build
+      - text: Browser tests at phone, tablet and desktop sizes
+      - text: A failing step means the task is not done
+    where: 'This site: npm run verify, the same steps the deploy runs.'
+  - title: A second reader who did not write it
+    problem: The agent that wrote the change shares its own blind spots when it reviews it.
+    steps:
+      - text: A fresh-context reviewer reads every new number, claim and line of copy
+      - text: Each finding is fixed or reported to the owner
+      - text: The commit is refused unless a review record names that exact staged change
+    where: 'Geo POI resolver: a pre-commit check keyed to a hash of the staged diff.'
+  - title: The LLM parts have their own gate
+    problem: A prompt change can pass every unit test and still make the answers worse.
+    steps:
+      - text: Evaluations run on a committed fixture, with no paid calls
+      - text: Scores are compared with stored baselines in CI
+      - text: Live red-team runs are capped in code and run by the owner
+    where: 'Geo POI resolver: an evaluation package outside the product, with a regression gate in CI.'
+  - title: The owner keeps the irreversible steps
+    problem: Some changes cannot be undone by the next commit.
+    steps:
+      - text: Editing an existing migration, or adding one that drops or rewrites data, blocks the commit
+      - text: Changes to CI, dependencies, labels and baselines are listed for the owner
+      - text: By rule, only the owner decides to lift a block
+    where: 'Geo POI resolver: an escalation check in pre-commit.'
+  - title: Say what the gates have not proved
+    problem: A gate that has never fired is a promise, not evidence.
+    steps:
+      - text: The plan gate has not yet stopped a real session
+      - text: In a blind test of 18 textbook cases, the agent caught all 12 planted problems with or without the rules skill
+      - text: Review records stay local, outside version control, for now
+    where: 'Geo POI resolver: an audit of the process itself, kept as notes for the next change.'
