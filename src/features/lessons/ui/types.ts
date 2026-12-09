@@ -33,6 +33,7 @@ export interface CardView {
   readonly incident?: string | undefined;
   readonly alternatives?: AlternativesView | undefined;
   readonly checklist?: ChecklistView | undefined;
+  readonly source?: { readonly name: string; readonly url: string } | undefined;
 }
 
 export interface LessonView {

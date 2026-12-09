@@ -134,6 +134,8 @@ export const lesson = z.object({
         incident: incidentRef.optional(),
         alternatives: text.optional(),
         checklist: text.optional(),
+        /** The primary source a card's claim rests on, shown as a link under "where". */
+        source: z.object({ name: text, url }).optional(),
       }),
     )
     .min(1),

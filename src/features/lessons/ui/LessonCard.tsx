@@ -61,6 +61,25 @@ function Steps({ card, onHold }: Pick<Props, 'card' | 'onHold'>) {
   );
 }
 
+function Where({ card, fallback }: { readonly card: CardView; readonly fallback: string }) {
+  return (
+    <p className="m-0">
+      <b className="telemetry mb-1 block text-signal">{card.whereLabel ?? fallback}</b>
+      {card.where}
+      {card.source ? (
+        <a
+          href={card.source.url}
+          className="telemetry mt-1 block text-signal underline-offset-4 hover:underline"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {card.source.name}
+        </a>
+      ) : null}
+    </p>
+  );
+}
+
 export function LessonCard({ card, lessonNumber, cardNumber, labels, onHold, live }: Props) {
   const action = 'telemetry border border-signal/60 px-3 py-1.5 text-signal hover:bg-signal/10';
   return (
@@ -75,10 +94,7 @@ export function LessonCard({ card, lessonNumber, cardNumber, labels, onHold, liv
       <h3 className="m-0 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold">{card.title}</h3>
       <p className="m-0 text-ice">{card.problem}</p>
       <Steps key={card.title} card={card} onHold={onHold} />
-      <p className="m-0">
-        <b className="telemetry mb-1 block text-signal">{card.whereLabel ?? labels.whereDefault}</b>
-        {card.where}
-      </p>
+      <Where card={card} fallback={labels.whereDefault} />
       {card.alternatives ? (
         <Alternatives
           data={card.alternatives}

@@ -6,7 +6,9 @@ cards:
     steps:
       - text: A rule that must hold every time becomes a hook or a check, not a sentence in a prompt
       - text: A commit with --no-verify, or a force push, is refused before it runs
+        ref: delivery/Security
       - text: A file over 400 lines is flagged right after the edit and fails the commit or the build
+        ref: delivery/Build
       - text: The agent commits or pushes only when the owner asks
     where: 'Every project: Claude Code hooks shared across the workspace, plus each repo''s own length check.'
   - title: No code before a sourced plan
@@ -15,12 +17,14 @@ cards:
       - text: A plan names the rules it follows and the facts it checked, or says why none apply
       - text: Each listed fact cites a primary source, with an “as of” date no older than 90 days
       - text: Edits to product code through the agent's edit tools are refused until the session holds such a plan
+        ref: delivery/Requirements
     where: 'Geo POI resolver: a plan hook and seven rule documents, each rule with an audit status.'
   - title: Architecture a linter enforces
     problem: An agent puts code wherever it compiles, and the layers blur one shortcut at a time.
     steps:
       - text: Five bounded contexts, each with domain, application and adapter layers
       - text: 24 import contracts fail the commit when code imports across a boundary
+        ref: delivery/Design
       - text: On this site, domain code may not touch the browser, the network, the clock or random numbers
     where: 'Geo POI resolver: import-linter. This site: ESLint boundaries per feature slice.'
   - title: One command decides “done”
@@ -30,6 +34,7 @@ cards:
       - text: Type check, unit tests with a coverage floor on domain code, then the build
       - text: Browser tests at phone, tablet and desktop sizes
       - text: A failing step means the task is not done
+        ref: delivery/Testing
     where: 'This site: npm run verify, the same steps the deploy runs.'
   - title: A second reader who did not write it
     problem: The agent that wrote the change shares its own blind spots when it reviews it.
@@ -37,6 +42,7 @@ cards:
       - text: A fresh-context reviewer reads every new number, claim and line of copy
       - text: Each finding is fixed or reported to the owner
       - text: The commit is refused unless a review record names that exact staged change
+        ref: delivery/Review
     where: 'Geo POI resolver: a pre-commit check keyed to a hash of the staged diff.'
   - title: The LLM parts have their own gate
     problem: A prompt change can pass every unit test and still make the answers worse.
@@ -49,6 +55,7 @@ cards:
     problem: Some changes cannot be undone by the next commit.
     steps:
       - text: Editing an existing migration, or adding one that drops or rewrites data, blocks the commit
+        ref: delivery/Release
       - text: Changes to CI, dependencies, labels and baselines are listed for the owner
       - text: By rule, only the owner decides to lift a block
     where: 'Geo POI resolver: an escalation check in pre-commit.'
@@ -58,4 +65,6 @@ cards:
       - text: The plan gate has not yet stopped a real session
       - text: In a blind test of 18 textbook cases, the agent caught all 12 planted problems with or without the rules skill
       - text: Review records stay local, outside version control, for now
+      - text: Change-failure rate is not tracked yet
+        ref: delivery/Operation
     where: 'Geo POI resolver: an audit of the process itself, kept as notes for the next change.'

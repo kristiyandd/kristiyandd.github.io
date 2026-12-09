@@ -38,6 +38,17 @@ test('every lesson card renders without empty references', async ({ page }) => {
   }
 });
 
+test('an evidence card links to its source, and a lesson step opens a life-cycle stage', async ({ page }) => {
+  const lessons = await ready(page.locator('#lessons'));
+  await lessons.getByRole('button', { name: 'Stop auto-play' }).click();
+  await lessons.locator('.lesson-pick').filter({ hasText: 'What the evidence says about coding agents' }).click();
+  const source = lessons.getByRole('link', { name: /Migrating our Messages API to Rust/ });
+  await expect(source).toHaveAttribute('href', 'https://www.anthropic.com/research/migrating-api-to-rust');
+  await lessons.locator('.lesson-pick').filter({ hasText: 'Building software with coding agents' }).click();
+  await lessons.getByRole('button', { name: /A commit with --no-verify/ }).click();
+  await expect(lessons.getByText(/secret scanning on every commit/)).toBeVisible();
+});
+
 test('every mission opens and shows its goal', async ({ page }) => {
   const play = await ready(page.locator('#play'));
   const cards = play.locator('.mission-card');

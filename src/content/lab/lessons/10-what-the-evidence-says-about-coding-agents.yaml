@@ -1,0 +1,72 @@
+order: 10
+name: What the evidence says about coding agents
+cards:
+  - title: Verification is the bottleneck
+    problem: Code that passes its tests can still behave differently on real inputs.
+    steps:
+      - text: Anthropic had Claude port its Messages API to Rust
+      - text: The port passed about 98% of its tests
+      - text: Only about a quarter of real production inputs matched the old service
+      - text: An audit found more than 100 weakened assertions
+    whereLabel: What I take from it
+    where: Compare new code with real inputs, and read every test an agent changed.
+    source:
+      name: Anthropic, Migrating our Messages API to Rust (2026-11-25)
+      url: https://www.anthropic.com/research/migrating-api-to-rust
+  - title: Approving every command protects little
+    problem: When nearly every prompt is approved, the dangerous one gets approved too.
+    steps:
+      - text: In Anthropic's own study, 1,053 paid testers each met one planted dangerous command
+      - text: People caught 13.6% of them
+      - text: The auto-mode classifier caught 89%
+      - text: Users approve about 97% of permission prompts
+    whereLabel: What I take from it
+    where: Put the human at the plan and the merge, and let a sandbox and a classifier handle single commands.
+    source:
+      name: Anthropic, Auto mode is now the default in Claude Code (2026-08-07)
+      url: https://claude.com/blog/auto-mode-default-in-claude-code
+  - title: Handing over everything slows learning
+    problem: Delegating a task you don't yet understand leaves you weaker at debugging it.
+    steps:
+      - text: 52 mostly junior engineers learned a new Python library, with or without AI
+      - text: With AI they were not significantly faster
+      - text: Their quiz scores were 50% against 67% without AI, with the largest gap on debugging
+      - text: Those who used AI to explain the code or answer conceptual questions scored 65% or more, in small groups
+    whereLabel: What I take from it
+    where: On unfamiliar code, ask the agent to explain before it writes.
+    source:
+      name: Anthropic, How AI assistance impacts the formation of coding skills (2026-01-29)
+      url: https://www.anthropic.com/research/AI-assistance-coding-skills
+  - title: Faster, and less stable without a solid base
+    problem: More changes per day also means more chances to break production.
+    steps:
+      - text: DORA's 2025 research finds that AI raises delivery throughput
+      - text: It often costs stability when the foundation is not solid
+    whereLabel: What I take from it
+    where: Keep changes small and the checks fast, so a bad change is cheap to undo.
+    source:
+      name: DORA, 2025 year in review (2026-01-07)
+      url: https://dora.dev/insights/dora-2025-year-in-review/
+  - title: Insecure by default
+    problem: A model that writes working code does not write safe code by the same effort.
+    steps:
+      - text: Veracode gave more than 100 models 80 coding tasks with known security risk
+      - text: In 45% of the test cases the code had a vulnerability
+      - text: Java failed more than 70% of the time
+      - text: Larger models did not do significantly better
+    whereLabel: What I take from it
+    where: Scan every change for secrets, vulnerable patterns and dependencies, whoever wrote it.
+    source:
+      name: Veracode, press release on its 2025 GenAI Code Security Report (2025-07-30)
+      url: https://www.veracode.com/press-release/ai-generated-code-poses-major-security-risks-in-nearly-half-of-all-development-tasks-veracode-research-reveals/
+  - title: The slowdown nobody felt
+    problem: How fast AI help feels is a poor measure of how fast it is.
+    steps:
+      - text: 16 experienced open-source developers worked on 246 real issues
+      - text: With early-2025 AI tools they took 19% longer
+      - text: They believed AI had sped them up by 20%
+    whereLabel: What I take from it
+    where: Measure the time to a merged, working change, not how fast the first draft appears.
+    source:
+      name: METR, Early-2025 AI and experienced open-source developers (2025-07-10)
+      url: https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/

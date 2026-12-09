@@ -1,0 +1,68 @@
+name: Delivery
+title: The software life cycle when agents write the code
+intro: >-
+  The phases of the software life cycle stay the same when coding agents write most of the code. What changes is where the risk
+  sits: code is cheap to produce, so checking it becomes the work.
+where:
+  - Geo POI resolver
+  - This site
+phases:
+  - name: Before code
+    cadence: once per change
+    from: 0
+    to: 2
+    result: >-
+      Result: the change has a plan that names its rules and checked facts, and an architecture the tools can enforce.
+  - name: Every change
+    cadence: on every edit and commit
+    from: 2
+    to: 6
+    result: >-
+      Result: the change is small, tested, read by a second reviewer and scanned before it can be committed.
+  - name: After merge
+    cadence: on every push, then in production
+    from: 6
+    to: 8
+    result: >-
+      Result: what reaches users passed the same checks again, and its LLM calls and their spend are traced.
+stages:
+  - name: Requirements
+    hard: An agent turns a short request into a confident plan, and some of its assumptions are wrong.
+    did: >-
+      In the backend, the agent's edit tools refuse product-code edits until the session's plan names the rules it follows and
+      cites a dated primary source for each outside fact.
+  - name: Design
+    hard: An agent copies whatever pattern it sees, so the layers drift one shortcut at a time.
+    did: >-
+      24 import contracts fail the commit when code imports across a boundary; on this site, ESLint keeps domain code away from
+      the browser, the network, the clock and random numbers.
+  - name: Build
+    hard: Code arrives faster than anyone can read it, and the batches grow.
+    did: >-
+      A file over 400 lines fails the checks, lint on this site allows zero warnings, and by rule the agent commits only when
+      the owner asks.
+  - name: Testing
+    hard: An agent reports a task as done when only part of it works, and can weaken a test until it passes.
+    did: >-
+      One command decides done on this site: lint, types, unit tests with a coverage floor, the build and browser tests at three
+      screen sizes. The backend fails below 85% coverage.
+  - name: Review
+    hard: The agent that wrote the change shares its own blind spots when it reviews it.
+    did: >-
+      A fresh-context reviewer reads every new number and claim, and the backend refuses a commit unless a review record names
+      that exact staged change.
+  - name: Security
+    hard: Generated code repeats insecure patterns, and an agent can be steered by text it reads.
+    did: >-
+      In every project, an agent's commit with --no-verify or a force push is refused. In the backend: secret scanning on every
+      commit, and a dependency audit and actions pinned to a commit hash in CI.
+  - name: Release
+    hard: Some changes cannot be undone by the next commit.
+    did: >-
+      This site deploys from main only, after the same checks run again. In the backend, a migration that drops data blocks the
+      commit until the owner decides.
+  - name: Operation
+    hard: More change means more chances to break what already works.
+    did: >-
+      The LLM gateway traces every call and records its spend, and a runbook covers daily operations. Change-failure rate is not
+      tracked yet.

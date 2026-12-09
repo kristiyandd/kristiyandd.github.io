@@ -9,7 +9,7 @@ Coding agents write most of my code now. Speed is not the hard part. Trust is.
 
 The evidence is mixed. In METR's controlled study, experienced open-source developers took 19% longer
 with early-2025 AI tools, while they believed AI had sped them up by 20%. METR now calls that out of date, and its 2026 follow-up
-pointed toward speedups but was too noisy to trust. DORA's 2025 research finds AI raises
+pointed toward speedups but could not give a trustworthy number: many developers would no longer work without AI. DORA's 2025 research finds AI raises
 throughput, but often at the cost of stability when the foundations are not solid. And in Veracode's tests of more than 100 models on coding tasks
 chosen for their security risk, 45% of the answers were insecure.
 
