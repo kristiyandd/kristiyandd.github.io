@@ -1,0 +1,22 @@
+---
+interface Props {
+  readonly title: string;
+  readonly text: string;
+  readonly href: string;
+  readonly button: string;
+}
+
+const { title, text, href, button } = Astro.props;
+---
+
+<aside class="gutter mx-auto max-w-[92rem] py-6 xl:pl-44">
+  <div class="plate grid gap-3 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+    <div class="grid gap-2">
+      <h2 class="m-0 text-2xl font-semibold">{title}</h2>
+      <p class="m-0 max-w-[62ch]">{text}</p>
+    </div>
+    <a href={href} class="g-button justify-self-start" data-primary="true">
+      {button}
+    </a>
+  </div>
+</aside>

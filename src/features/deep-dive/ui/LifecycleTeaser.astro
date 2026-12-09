@@ -1,0 +1,13 @@
+---
+import { labelsCopy } from '@shared/content/entries';
+import Teaser from '@shared/design/Teaser.astro';
+
+const { lifecycle } = await labelsCopy();
+---
+
+<Teaser
+  title={lifecycle.teaser.title}
+  text={lifecycle.teaser.text}
+  href="/lab/lifecycle/"
+  button={lifecycle.teaser.button}
+/>

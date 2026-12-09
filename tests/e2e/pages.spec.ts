@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, noHorizontalScroll, test } from './fixtures';
 
-for (const path of ['/', '/cv/', '/lab/']) {
+for (const path of ['/', '/cv/', '/lab/', '/lab/lifecycle/']) {
   test(`${path} renders cleanly, fits the screen and has no serious accessibility issues`, async ({ page, errors }) => {
     await page.goto(path);
     await expect(page.locator('h1')).toBeVisible();

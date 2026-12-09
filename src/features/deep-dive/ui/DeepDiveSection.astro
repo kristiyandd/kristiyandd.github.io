@@ -7,7 +7,7 @@ import { loadDeepDive } from './loadDeepDive';
 import './deep.css';
 
 const section = await sectionCopy('deep');
-const { intro, where, insight, ...props } = await loadDeepDive();
+const { title: _title, intro, where, insight, ...props } = await loadDeepDive();
 ---
 
 <Section id="deep">

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { AtlasTeaser } from '@features/atlas';
 import { ContactSection } from '@features/contact';
-import { DeepDiveSection } from '@features/deep-dive';
+import { DeepDiveSection, LifecycleTeaser } from '@features/deep-dive';
 import { LessonsSection } from '@features/lessons';
 import { MissionControlSection } from '@features/mission-control';
 import { MissionsSection } from '@features/missions';
@@ -26,6 +26,7 @@ const rail = railOf(sections, 'lab', { id: 'top', nav: lab.kicker }, { id: 'cont
       <p class="m-0 max-w-[58ch] text-[1.05rem]">{lab.intro}</p>
     </header>
     <AtlasTeaser />
+    <LifecycleTeaser />
     <DeepDiveSection />
     <LessonsSection />
     <MissionsSection>

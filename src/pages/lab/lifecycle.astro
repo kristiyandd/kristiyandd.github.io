@@ -1,0 +1,24 @@
+---
+import { ContactSection } from '@features/contact';
+import { LifecycleSection } from '@features/deep-dive';
+import { labelsCopy, profileCopy } from '@shared/content/entries';
+import Base from '../../layouts/Base.astro';
+
+const [profile, labels] = await Promise.all([profileCopy(), labelsCopy()]);
+const rail = [
+  { id: 'top', nav: labels.lifecycle.kicker },
+  { id: 'contact', nav: labels.nav.contact },
+];
+---
+
+<Base
+  title={`${profile.name}, ${labels.lifecycle.kicker}`}
+  description={labels.lifecycle.description}
+  path="lab/lifecycle/"
+  sections={rail}
+>
+  <main>
+    <LifecycleSection />
+    <ContactSection />
+  </main>
+</Base>

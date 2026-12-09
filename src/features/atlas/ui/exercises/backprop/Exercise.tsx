@@ -53,8 +53,11 @@ const EDGES: readonly Edge[] = [
   { param: 'v2', from: HID[1] ?? [0, 0], to: OUT },
 ];
 
-/** Where along an edge its label sits: weights into the same node are staggered so they do not overlap. */
-const AT: Readonly<Record<string, number>> = { w11: 0.3, w12: 0.7, w21: 0.7, w22: 0.3, v1: 0.5, v2: 0.5 };
+/**
+ * Where along an edge its label sits. The crossing weights sit on the input side, clear of the hidden nodes and their
+ * bias labels.
+ */
+const AT: Readonly<Record<string, number>> = { w11: 0.3, w12: 0.35, w21: 0.35, w22: 0.3, v1: 0.5, v2: 0.5 };
 
 function edgeLabel(direction: Direction, param: keyof Weights, w: Weights, back: Backward): string {
   return direction === 'forward' ? `${param} ${num(w[param])}` : `∂${param} ${num(back.grads[param])}`;
@@ -84,17 +87,14 @@ function nodes(direction: Direction, sample: Sample, pass: Pass, back: Backward)
   ];
 }
 
-function EdgeMark({ edge, direction, label }: { edge: Edge; direction: Direction; label: string }) {
+function EdgeLabel({ edge, label }: { edge: Edge; label: string }) {
   const t = AT[edge.param] ?? 0.5;
   const x = edge.from[0] + (edge.to[0] - edge.from[0]) * t;
   const y = edge.from[1] + (edge.to[1] - edge.from[1]) * t;
   return (
-    <g>
-      <line x1={edge.from[0]} y1={edge.from[1]} x2={edge.to[0]} y2={edge.to[1]} className={`bp-edge bp-${direction}`} />
-      <text x={x} y={y - 5} textAnchor="middle" className="bp-edge-label">
-        {label}
-      </text>
-    </g>
+    <text x={x} y={y - 5} textAnchor="middle" className="bp-edge-label">
+      {label}
+    </text>
   );
 }
 
@@ -105,11 +105,13 @@ function Diagram({ data, direction, label }: { data: BackpropData; direction: Di
   return (
     <svg viewBox="0 0 400 230" className="bp-net block h-auto w-full" role="img" aria-label={label}>
       {EDGES.map((e) => (
-        <EdgeMark
+        <line
           key={e.param}
-          edge={e}
-          direction={direction}
-          label={edgeLabel(direction, e.param, data.weights, back)}
+          x1={e.from[0]}
+          y1={e.from[1]}
+          x2={e.to[0]}
+          y2={e.to[1]}
+          className={`bp-edge bp-${direction}`}
         />
       ))}
       {nodes(direction, sample, pass, back).map((n) => (
@@ -127,6 +129,9 @@ function Diagram({ data, direction, label }: { data: BackpropData; direction: Di
             </text>
           ) : null}
         </g>
+      ))}
+      {EDGES.map((e) => (
+        <EdgeLabel key={e.param} edge={e} label={edgeLabel(direction, e.param, data.weights, back)} />
       ))}
     </svg>
   );

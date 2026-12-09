@@ -91,6 +91,27 @@ lab:
   title: What I learned building AI systems
   intro: The RAG pipeline stage by stage, lessons from the systems I built, missions you can play right here and real problems to solve in Mission control.
   description: The RAG pipeline stage by stage, lessons and real problems from AI systems Kristiyan Dimitrov built, and missions you can play in the browser.
+lifecycle:
+  kicker: Life cycle
+  description: >-
+    How Kristiyan Dimitrov runs the software life cycle when coding agents write most of the code: what gets harder in each
+    phase and the checks that keep the work honest.
+  back: Back to the AI Lab
+  teaser:
+    title: The software life cycle with coding agents
+    text: >-
+      Eight phases from requirements to operation: what gets harder when agents write the code, and the checks I run in
+      each one.
+    button: Open the life cycle
+  trace: Follow one change
+  stop: Stop
+  hard: What gets harder
+  did: What I do
+  evidence:
+    title: Why these checks
+    text: >-
+      Lesson 09 walks through these checks one by one. Lesson 10 shows the studies behind them, each with its source.
+    button: Read the lessons
 cv:
   title: Full CV
   back: Back to the home page

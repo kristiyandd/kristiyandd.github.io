@@ -114,6 +114,21 @@ for (const { title, steps } of WINS) {
       }),
     );
     expect(clipped, 'no chart label is cut off at the edge').toEqual([]);
+    const overlapping = await atlas.locator('article svg').evaluateAll((charts) =>
+      charts.flatMap((chart) => {
+        const boxes = [...chart.querySelectorAll('text')]
+          .map((label) => ({ text: label.textContent, r: label.getBoundingClientRect() }))
+          .filter(({ r }) => r.width > 0);
+        return boxes.flatMap((a, i) =>
+          boxes.slice(i + 1).flatMap((b) => {
+            const wide = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+            const tall = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+            return wide > 1 && tall > 1 ? [`${a.text} | ${b.text}`] : [];
+          }),
+        );
+      }),
+    );
+    expect(overlapping, 'no two chart labels overlap').toEqual([]);
     for (const step of steps) {
       await step(atlas);
     }

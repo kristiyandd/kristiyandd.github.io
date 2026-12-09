@@ -126,7 +126,7 @@ function DeepDiveBody({ stages, phases, glossary, example, tracePhase, labels }:
             {trace.running ? labels.stop : labels.trace}
           </button>
         </div>
-        <p className="m-0 border-l-2 border-signal/60 bg-signal/5 px-4 py-3 text-fg">{example}</p>
+        {example ? <p className="m-0 border-l-2 border-signal/60 bg-signal/5 px-4 py-3 text-fg">{example}</p> : null}
         <Phases phases={phases} stages={stages} current={current} onChoose={choose} onKey={onKey} labels={labels} />
       </div>
       {stage ? (

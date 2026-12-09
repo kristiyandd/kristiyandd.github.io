@@ -21,7 +21,8 @@
   fill: var(--color-fg);
   paint-order: stroke;
   stroke: var(--color-void);
-  stroke-width: 3px;
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 
 .bp-node {

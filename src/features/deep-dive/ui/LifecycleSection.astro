@@ -1,0 +1,53 @@
+---
+import { labelsCopy } from '@shared/content/entries';
+import { DeepDive } from './DeepDive';
+import { loadPipeline } from './loadDeepDive';
+import './deep.css';
+
+/** The phase the trace walks: the checks every change passes. */
+const TRACE_PHASE = 'Every change';
+
+const { lifecycle } = await labelsCopy();
+const {
+  title,
+  intro,
+  where,
+  insight: _insight,
+  ...props
+} = await loadPipeline('delivery', TRACE_PHASE, (deep) => ({
+  ...deep,
+  trace: lifecycle.trace,
+  stop: lifecycle.stop,
+  hard: lifecycle.hard,
+  did: lifecycle.did,
+}));
+---
+
+<header id="top" class="gutter mx-auto grid max-w-[92rem] scroll-mt-16 gap-4 pt-24 pb-8 xl:pl-44">
+  <a href="/lab/" class="telemetry text-signal">
+    ← {lifecycle.back}
+  </a>
+  <p class="telemetry m-0 flex items-center gap-2 text-signal">
+    <span class="size-2 rounded-full bg-signal" aria-hidden="true"></span>
+    {lifecycle.kicker}
+  </p>
+  <h1 class="m-0 max-w-[22ch] text-[clamp(2.4rem,5.2vw,4.4rem)] leading-[0.98] font-semibold">{title}</h1>
+  <p class="m-0 max-w-[62ch] text-[1.05rem]">{intro}</p>
+  <ul class="telemetry m-0 flex list-none flex-wrap gap-2 p-0">
+    {where.map((w) => (
+      <li class="border border-hairline px-2.5 py-1">{w}</li>
+    ))}
+  </ul>
+</header>
+<section id="phases" class="gutter mx-auto max-w-[92rem] scroll-mt-16 pb-12 xl:pl-44">
+  <DeepDive client:visible {...props} />
+  <aside class="plate mt-6 grid gap-3 p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
+    <div class="grid gap-2">
+      <h2 class="m-0 text-2xl font-semibold">{lifecycle.evidence.title}</h2>
+      <p class="m-0 max-w-[62ch]">{lifecycle.evidence.text}</p>
+    </div>
+    <a href="/lab/#lessons" class="g-button justify-self-start">
+      {lifecycle.evidence.button}
+    </a>
+  </aside>
+</section>

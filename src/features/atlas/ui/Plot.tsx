@@ -28,7 +28,7 @@ export function Plot({
         {f.xTicks.map((t) => (
           <g key={`x${String(t)}`}>
             <line x1={f.x(t)} x2={f.x(t)} y1={f.top} y2={f.bottom} className="atlas-grid" />
-            <text x={f.x(t)} y={f.bottom + 16} textAnchor="middle">
+            <text x={f.x(t)} y={f.bottom + 18} textAnchor="middle">
               {t}
             </text>
           </g>
